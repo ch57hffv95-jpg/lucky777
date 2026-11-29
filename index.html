@@ -1815,10 +1815,19 @@ async function saveState() {
       const staffCommCost = staffCommEnabled ? Math.round(drawRevenue * (staffCommPct / 100)) : 0;
       const staffCommPaid = Boolean(pool.staffCommPaid);
 
-      const totalExpense = takenLossCost + buybackCashTotal + arTotalCost + storeCommCost + staffCommCost;
-      const netProfit = drawRevenue - totalExpense;
-      const progressPct = Math.min(100, Math.round((soldDraws / totalDraws) * 100));
-      const breakevenDraws = calcBreakevenDraws(totalPutInCost, totalDraws, promoDraws, promoPrice, regularPrice);
+         const totalPutInMarket = entries.reduce((s, e) => s + Number(e.cardMarketPrice ?? e.cardCost ?? 0), 0);
+
+   // 客人拎走卡不扣可用現金流；現金流只計回卡、AR回收、店佣及員佣
+   const cashExpense = buybackCashTotal + arTotalCost + storeCommCost + staffCommCost;
+   const cashNetProfit = drawRevenue - cashExpense;
+
+   // 帳面總支出與盈利（包含客人領取卡成本，方便清楚列明 Pool 盈利）
+   const totalExpense = takenLossCost + cashExpense;
+   const netProfit = drawRevenue - totalExpense;
+
+   const progressPct = Math.min(100, Math.round((soldDraws / totalDraws) * 100));
+   const breakevenDraws = calcBreakevenDraws(totalPutInCost, totalDraws, promoDraws, promoPrice, regularPrice);
+
 
       return {
         totalDraws, promoDraws, regularDraws, promoPrice, regularPrice,
@@ -1828,7 +1837,9 @@ async function saveState() {
         arUnitPrice, arCount, arTotalCost,
         storeCommEnabled, storeCommPct, storeCommCost,
         staffCommEnabled, staffName, staffCommPct, staffCommCost, staffCommPaid,
-        totalExpense, netProfit, progressPct, breakevenDraws
+                totalPutInMarket,
+        cashExpense, cashNetProfit, totalExpense, netProfit, progressPct, breakevenDraws
+
       };
     }
 
@@ -3243,10 +3254,8 @@ async function saveState() {
                   </div>
                 ` : ''}
 
-                <div class="num flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs">
+                                <div class="num flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs">
                   <span class="text-white">抽獎總流水 <strong>${fmtHKD(m.drawRevenue)}</strong></span>
-                  <span class="text-slate-600">−</span>
-                  <span class="text-rose-300">領取損耗 ${fmtHKD(m.takenLossCost)}</span>
                   <span class="text-slate-600">−</span>
                   <span class="text-gold-400">客人回卡 ${fmtHKD(m.buybackCashTotal)}</span>
                   <span class="text-slate-600">−</span>
@@ -3254,8 +3263,10 @@ async function saveState() {
                   ${m.storeCommEnabled ? `<span class="text-slate-600">−</span><span class="text-purple-300">店佣 ${fmtHKD(m.storeCommCost)}</span>` : ''}
                   ${m.staffCommEnabled ? `<span class="text-slate-600">−</span><span class="text-emerald-300">員佣 (${m.staffName ? escHtml(m.staffName) + ' ' : ''}${m.staffCommPct}%) ${fmtHKD(m.staffCommCost)}</span>` : ''}
                   <span class="text-slate-500">＝</span>
-                  <span class="rounded-lg px-2.5 py-1 font-black ${m.netProfit >= 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">推算淨盈虧 ${fmtSignedHKD(m.netProfit)}</span>
+                  <span class="rounded-lg px-2.5 py-1 font-black ${m.cashNetProfit >= 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">現金盈虧 ${fmtSignedHKD(m.cashNetProfit)}</span>
+                  <span class="rounded-lg border border-borderline bg-cardbg px-2.5 py-1 font-bold ${m.netProfit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">Pool 盈利（扣領卡 ${fmtHKD(m.takenLossCost)}）：${fmtSignedHKD(m.netProfit)}</span>
                 </div>
+
               </div>
 
               ${isActive ? `
@@ -3349,8 +3360,14 @@ async function saveState() {
                     <div class="font-black text-white">${fmtHKD(m.drawRevenue)}</div>
                   </div>
                   <div>
-                    <div class="text-[10px] text-slate-500">${isActive ? '推算淨盈虧' : '埋數淨現金流'}</div>
-                    <div class="font-black ${m.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedHKD(m.netProfit)}</div>
+                                      <div class="text-[10px] text-slate-500">${isActive ? '現金盈虧' : '埋數現金流'}</div>
+                  <div class="font-black ${m.cashNetProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedHKD(m.cashNetProfit)}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-slate-500">Pool 帳面盈利</div>
+                  <div class="font-black ${m.netProfit >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${fmtSignedHKD(m.netProfit)}</div>
+
+                    
                   </div>
                 </div>
                 ${isActive
