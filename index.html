@@ -361,6 +361,27 @@
           <div id="kpiStockCount" class="num mt-1 font-mono text-[11px] text-slate-400">總成本 HK$ 0 · 0 張在庫</div>
         </div>
       </div>
+<div class="panel border-amber-500/30 p-4 sm:p-5">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <h2 class="text-sm font-extrabold text-white sm:text-base">🤝 抽佣分帳明細（已埋數待分佣金）</h2>
+      <span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-amber-300">獨立於可用現金流</span>
+    </div>
+    <div class="text-[11px] text-slate-400">按下「完結 POOL 並埋數」即鎖定打入，不計入公司可用現金流</div>
+  </div>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
+      <div class="text-[11px] font-semibold text-slate-400">👤 員工抽佣（已埋數）</div>
+      <div id="kpiSettledStaffComm" class="num mt-1 font-mono text-xl font-black text-amber-300">HK$ 0</div>
+      <div class="mt-0.5 text-[10px] text-slate-500">需分發予員工之抽佣金額</div>
+    </div>
+    <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
+      <div class="text-[11px] font-semibold text-slate-400">🏪 店舖抽佣（已埋數）</div>
+      <div id="kpiSettledStoreComm" class="num mt-1 font-mono text-xl font-black text-amber-300">HK$ 0</div>
+      <div class="mt-0.5 text-[10px] text-slate-500">需分發予格仔舖／店舖之抽佣金額</div>
+    </div>
+  </div>
+</div>
 
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
       <div class="panel border-emerald-500/30 p-5 sm:p-6">
@@ -2029,7 +2050,8 @@ async function saveState() {
                 </div>
               </div>
 
-              <!-- 3 個獨立計算匯總數字 -->
+    
+          <!-- 3 個獨立計算匯總數字 -->
               <div class="num grid grid-cols-3 gap-2.5 font-mono text-xs">
                 <div class="rounded-xl border border-purple-500/30 bg-cardbg px-3 py-2">
                   <div class="text-[10px] text-purple-300">已完結埋數應出</div>
@@ -2173,7 +2195,23 @@ async function saveState() {
       const manualRentAndMiscNet = loggedRentNet + manualMiscNet;
 
       // 核心公式：可用現金流 = Trade Card 現金淨流 + 已確認收款 POOL 淨現金流 ± 手動租金與雜項
-      const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet;
+      
+let settledStaffCommTotal = 0;
+let settledStoreCommTotal = 0;
+for (const p of state.pools) {
+  if (p.status === 'completed') {
+    const _m = calcPoolMetrics(p);
+    settledStaffCommTotal += Number(p.settledStaffComm ?? _m.staffCommCost ?? 0);
+    settledStoreCommTotal += Number(p.settledStoreComm ?? _m.storeCommCost ?? 0);
+  }
+}
+const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet - settledStaffCommTotal - settledStoreCommTotal;
+
+const staffCommEl = document.getElementById('kpiSettledStaffComm');
+if (staffCommEl) staffCommEl.textContent = fmtHKD(settledStaffCommTotal);
+const storeCommEl = document.getElementById('kpiSettledStoreComm');
+if (storeCommEl) storeCommEl.textContent = fmtHKD(settledStoreCommTotal);
+
 
       const totalRev = tradeRev + poolRev;
       const totalCostAndComm = tradeCost + poolExpense + loggedRentExpense;
@@ -3030,6 +3068,10 @@ async function saveState() {
           pool.status = 'completed';
           pool.cashReleased = false;
           pool.completedAt = todayISO();
+const _settledM = calcPoolMetrics(pool);
+pool.settledStaffComm = Number(_settledM.staffCommCost || 0);
+pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
+
           pool.receivedAt = '';
           expandedPoolIds.delete(pool.id);
 
