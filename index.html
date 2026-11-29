@@ -2140,13 +2140,13 @@ async function saveState() {
         // 2. 已埋數但仍在 7-14 日數期等待過數 (completed + !cashReleased) -> 數期中待收款（不計入可用現金流）
         // 3. 進行中未埋數 (active) -> 進行中暫計（不計入可用現金流）
         if (p.status === 'completed' && p.cashReleased) {
-          receivedPoolCash += m.netProfit;
+          receivedPoolCash += m.cashNetProfit;
           receivedPoolCount += 1;
         } else if (p.status === 'completed' && !p.cashReleased) {
-          pendingPayoutCash += m.netProfit;
+          pendingPayoutCash += m.cashNetProfit;
           pendingPayoutCount += 1;
         } else {
-          unsettledPoolCash += m.netProfit;
+          unsettledPoolCash += m.cashNetProfit;
           unsettledPoolCount += 1;
         }
 
