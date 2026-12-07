@@ -9635,14 +9635,13 @@ async function saveState() {
           });
         }
 
-        const isSettled = pool.status === 'completed';
-        if (!m.staffCommEnabled && !isSettled) continue;
+              const isSettled = pool.status === 'completed';
+      if (!m.staffCommEnabled) continue;
 
-        const nameKey = String(m.staffName || pool.staffName || '').trim() || '未命名員工';
-        const effectivePct = m.staffCommEnabled ? m.staffCommPct : (Number(pool.staffCommPct) || 5);
-        const commAmt = m.staffCommEnabled
-          ? m.staffCommCost
-          : Math.round(m.drawRevenue * (effectivePct / 100));
+      const nameKey = String(m.staffName || pool.staffName || '').trim() || '未命名員工';
+      const effectivePct = Math.max(0, Number(m.staffCommPct ?? 5));
+      const commAmt = m.staffCommCost;
+
 
         const isPendingCollection = isSettled && !pool.cashReceived && pool.payoutStatus !== 'paid' && !pool.settledAt;
 
