@@ -375,171 +375,164 @@
 
 
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
-      <div class="panel border-emerald-500/30 p-5 sm:p-6">
-        <div class="flex flex-col justify-between gap-3 border-b border-borderline pb-4 lg:flex-row lg:items-center">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base font-extrabold text-white">💵 可用現金流計算明細 &amp; 手動租金／雜項加減</h2>
-              <span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">先埋數退卡 → 確認收款先入帳 · 租金純手動</span>
-            </div>
-            <p class="mt-0.5 text-xs text-slate-400">公式：可用現金流 ＝ Trade Card 現金淨流 ＋ 已確認收款 POOL 淨現金流 ± 手動場地租金與雜項調整（數期中及進行中池均不計入）。</p>
-          </div>
-          <button type="button" onclick="switchTab('pools')" class="self-start rounded-xl border border-purple-500/45 bg-purple-500/15 px-3.5 py-2 text-xs font-extrabold text-purple-200 hover:bg-purple-500/25 lg:self-auto">🎰 前往福袋 POOL 結算釋放 →</button>
-        </div>
+      <div class="panel border-emerald-500/35 p-4 sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <h2 class="text-sm font-extrabold text-white sm:text-base">可用現金流明細 &amp; 手動加減</h2>
+      <span class="rounded-md border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">僅計已確認入帳</span>
+    </div>
+    <button type="button" onclick="switchTab('pools')" class="rounded-xl border border-purple-500/45 bg-purple-500/15 px-3 py-1.5 text-xs font-bold text-purple-200 transition hover:bg-purple-500/25">前往 POOL 結算 →</button>
+  </div>
 
-        <!-- 4 格組成拆解 -->
-        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
-            <div class="text-[11px] font-semibold text-slate-400">① Trade Card 現金淨流</div>
-            <div id="cfBreakTrade" class="num mt-1 font-mono text-lg font-black text-sky-400">+HK$ 0</div>
-            <div class="mt-0.5 text-[10px] text-slate-500">散卡售出淨利 ＋ 換卡現金差價</div>
-          </div>
-          <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
-            <div class="text-[11px] font-semibold text-slate-400">② 已確認收款 POOL 現金</div>
-            <div id="cfBreakPoolSettled" class="num mt-1 font-mono text-lg font-black text-purple-400">+HK$ 0</div>
-            <div id="cfBreakPoolCount" class="mt-0.5 font-mono text-[10px] text-slate-500">共 0 個已收款入帳 POOL</div>
-          </div>
-          <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
-            <div class="text-[11px] font-semibold text-slate-400">③ 手動場地租金 &amp; 雜項淨調整</div>
-            <div id="cfBreakManualRentMisc" class="num mt-1 font-mono text-lg font-black text-rose-400">-HK$ 0</div>
-            <div class="mt-0.5 text-[10px] text-slate-500">僅計算手動按掣登記之租金與雜項</div>
-          </div>
-          <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5">
-            <div class="text-[11px] font-extrabold text-emerald-300">＝ 手頭可用現金流</div>
-            <div id="cfBreakFinalTotal" class="num mt-1 font-mono text-xl font-black text-emerald-400">HK$ 0</div>
-            <div id="cfBreakPendingPayoutNote" class="mt-0.5 font-mono text-[10px] font-bold text-amber-300">⏳ 數期中待收款：0 池 (HK$ 0)</div>
-            <div id="cfBreakUnsettledNote" class="mt-0.5 font-mono text-[10px] text-slate-400">🎰 進行中未埋數：0 池 (HK$ 0)</div>
-          </div>
-        </div>
+  <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-borderline bg-obsidian p-3">
+      <div class="text-[11px] font-semibold text-slate-400">① Trade Card 現金淨流</div>
+      <div id="cfBreakTrade" class="num mt-1 font-mono text-base font-black text-sky-400">+HK$ 0</div>
+    </div>
+    <div class="rounded-xl border border-borderline bg-obsidian p-3">
+      <div class="text-[11px] font-semibold text-slate-400">② 已確認收款 POOL 現金</div>
+      <div id="cfBreakPoolSettled" class="num mt-1 font-mono text-base font-black text-purple-400">+HK$ 0</div>
+      <div id="cfBreakPoolCount" class="num mt-0.5 font-mono text-[10px] text-slate-500">共 0 個已收款入帳 POOL</div>
+    </div>
+    <div class="rounded-xl border border-borderline bg-obsidian p-3">
+      <div class="text-[11px] font-semibold text-slate-400">③ 手動租金 &amp; 雜項調整</div>
+      <div id="cfBreakManualRentMisc" class="num mt-1 font-mono text-base font-black text-rose-400">–HK$ 0</div>
+    </div>
+    <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/[0.06] p-3">
+      <div class="text-[11px] font-extrabold text-emerald-300">= 手頭可用現金流</div>
+      <div id="cfBreakFinalTotal" class="num mt-1 font-mono text-lg font-black text-emerald-400">HK$ 0</div>
+      <div id="cfBreakPendingPayoutNote" class="mt-0.5 font-mono text-[10px] font-bold text-amber-300">數期中待收款：0 池 (HK$ 0)</div>
+      <div id="cfBreakUnsettledNote" class="mt-0.5 font-mono text-[10px] text-slate-400">進行中未埋數：0 池 (HK$ 0)</div>
+    </div>
+  </div>
 
-        <!-- 手動場地租金 / 雜項快速加減表單 -->
-        <div class="mt-4 rounded-xl border border-gold-500/30 bg-obsidian p-4">
-          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-gold-400">✍️ 手動加減場地租金／雜項（即時更新可用現金流並寫入流水紀錄）</span>
-            <span class="text-[11px] text-slate-400">場地租金不會自動扣數，按實際每週／每期交租或雜項手動加減</span>
-          </div>
-          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
-            <div class="sm:col-span-3">
-              <select id="dashAdjCategory" class="v-input w-full px-3 py-2 text-xs font-bold">
-                <option value="場地／格仔舖租金">🏢 場地／格仔舖租金</option>
-                <option value="雜項支出／耗材">📦 雜項支出／卡套耗材</option>
-                <option value="評級費／運費">📮 評級費／運費</option>
-                <option value="其他現金調整">✍️ 其他現金調整</option>
-              </select>
-            </div>
-            <div class="sm:col-span-3">
-              <input id="dashAdjNote" type="text" placeholder="備註（如：旺角格仔本週租金 / 石門C8）" class="v-input w-full px-3 py-2 text-xs" />
-            </div>
-            <div class="sm:col-span-2">
-              <input id="dashAdjAmount" type="number" min="0" step="any" placeholder="金額 HK$" class="v-input-gold num w-full px-3 py-2 font-mono text-xs font-black" />
-            </div>
-            <div class="sm:col-span-2">
-              <button type="button" onclick="quickAdjustCashFlow('expense')" class="w-full rounded-xl bg-rose-600 px-3 py-2 text-xs font-black text-white shadow hover:bg-rose-500">➖ 手動扣除支出</button>
-            </div>
-            <div class="sm:col-span-2">
-              <button type="button" onclick="quickAdjustCashFlow('income')" class="w-full rounded-xl bg-emerald-500 px-3 py-2 text-xs font-black text-obsidian shadow hover:bg-emerald-400">➕ 手動加入收入</button>
-            </div>
-          </div>
-        </div>
+  <div class="mt-3.5 rounded-xl border border-gold-500/30 bg-obsidian p-3.5">
+    <div class="mb-2.5 flex flex-wrap items-center justify-between gap-1">
+      <span class="text-xs font-extrabold text-gold-400">手動加減租金 / 雜項</span>
+      <span class="text-[11px] text-slate-400">即時更新現金流並寫入流水</span>
+    </div>
+    <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+      <div class="sm:col-span-3">
+        <select id="dashAdjCategory" class="v-input w-full px-3 py-2 text-xs font-bold">
+          <option value="場地 / 格仔舖租金">場地 / 格仔舖租金</option>
+          <option value="雜項支出 / 卡套耗材">雜項支出 / 卡套耗材</option>
+          <option value="評級費 / 運費">評級費 / 運費</option>
+          <option value="其他現金調整">其他現金調整</option>
+        </select>
       </div>
+      <div class="sm:col-span-3">
+        <input id="dashAdjNote" type="text" placeholder="備註（如：旺角格仔本週租金）" class="v-input w-full px-3 py-2 text-xs" />
+      </div>
+      <div class="sm:col-span-2">
+        <input id="dashAdjAmount" type="number" min="0" step="any" placeholder="金額 HK$" class="v-input-gold num w-full px-3 py-2 font-mono text-xs font-black" />
+      </div>
+      <div class="sm:col-span-2">
+        <button type="button" onclick="quickAdjustCashFlow('expense')" class="w-full rounded-xl bg-rose-600 px-3 py-2 text-xs font-black text-white shadow transition hover:bg-rose-500">- 扣支出</button>
+      </div>
+      <div class="sm:col-span-2">
+        <button type="button" onclick="quickAdjustCashFlow('income')" class="w-full rounded-xl bg-emerald-500 px-3 py-2 text-xs font-black text-obsidian shadow transition hover:bg-emerald-400">+ 加收入</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
       <!-- 雙業務佔比分析 -->
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-4">
-          <div>
-            <h2 class="text-base font-extrabold text-white">📊 雙業務佔比分析：🔄 Trading 散卡買賣 vs 🎰 福袋 POOL</h2>
-            <p class="mt-0.5 text-xs text-slate-400">一眼睇清兩邊業務分別佔咗幾多成營業額同淨利潤。</p>
-          </div>
-          <div class="flex items-center gap-4 text-xs font-bold">
-            <span class="flex items-center gap-1.5 text-emerald-400"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Trading 散卡買賣</span>
-            <span class="flex items-center gap-1.5 text-purple-400"><span class="h-2.5 w-2.5 rounded-full bg-purple-500"></span> 福袋 POOL</span>
-          </div>
-        </div>
+      <div class="panel p-4 sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
+    <h2 class="text-sm font-extrabold text-white sm:text-base">雙業務佔比分析</h2>
+    <div class="flex items-center gap-3 text-[11px] font-bold">
+      <span class="flex items-center gap-1.5 text-emerald-400"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Trading</span>
+      <span class="flex items-center gap-1.5 text-purple-400"><span class="h-2 w-2 rounded-full bg-purple-500"></span>福袋 POOL</span>
+    </div>
+  </div>
 
-        <div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <div class="rounded-xl border border-borderline bg-obsidian p-4">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-slate-300">營業額佔比 (%)</span>
-              <div class="num flex items-center gap-2.5 font-mono">
-                <span id="barRevTradeLabel" class="text-emerald-400">Trading 0%</span>
-                <span class="text-slate-600">|</span>
-                <span id="barRevPoolLabel" class="text-purple-400">POOL 0%</span>
-              </div>
-            </div>
-            <div class="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div id="barRevTrade" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
-              <div id="barRevPool" class="h-full bg-purple-500 transition-all duration-500" style="width: 50%"></div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-borderline bg-obsidian p-4">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-slate-300">淨利潤貢獻佔比 (%)</span>
-              <div class="num flex items-center gap-2.5 font-mono">
-                <span id="barProfitTradeLabel" class="text-emerald-400">Trading 0%</span>
-                <span class="text-slate-600">|</span>
-                <span id="barProfitPoolLabel" class="text-purple-400">POOL 0%</span>
-              </div>
-            </div>
-            <div class="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div id="barProfitTrade" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
-              <div id="barProfitPool" class="h-full bg-purple-500 transition-all duration-500" style="width: 50%"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div class="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/[0.07] to-obsidian p-5">
-            <div class="flex items-center justify-between border-b border-borderline pb-3">
-              <h3 class="text-sm font-black text-emerald-400">🔄 Trading 散卡買賣</h3>
-              <button type="button" onclick="switchTab('trade')" class="text-[11px] font-bold text-emerald-300 hover:underline">前往管理 →</button>
-            </div>
-            <div class="mt-4 grid grid-cols-2 gap-3">
-              <div class="rounded-xl border border-borderline bg-cardbg p-3.5">
-                <div class="text-[11px] text-slate-400">Trading 營業額</div>
-                <div id="dashTradeRev" class="num mt-1 font-mono text-lg font-black text-white">HK$ 0</div>
-                <div id="dashTradeRevPct" class="num mt-0.5 font-mono text-[11px] font-bold text-emerald-400">佔 0%</div>
-              </div>
-              <div class="rounded-xl border border-borderline bg-cardbg p-3.5">
-                <div class="text-[11px] text-slate-400">Trading 淨利潤</div>
-                <div id="dashTradeProfit" class="num mt-1 font-mono text-lg font-black text-emerald-400">+HK$ 0</div>
-                <div id="dashTradeProfitPct" class="num mt-0.5 font-mono text-[11px] font-bold text-emerald-300">佔 0%</div>
-              </div>
-              <div class="rounded-xl border border-borderline bg-cardbg p-3.5">
-                <div class="text-[11px] text-slate-400">成交宗數</div>
-                <div id="dashTradeCount" class="num mt-1 font-mono text-base font-black text-white">0 宗</div>
-              </div>
-              <div class="rounded-xl border border-borderline bg-cardbg p-3.5">
-                <div class="text-[11px] text-slate-400">平均每宗淨利</div>
-                <div id="dashTradeAvg" class="num mt-1 font-mono text-base font-black text-emerald-300">HK$ 0</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-purple-500/25 bg-gradient-to-br from-purple-500/[0.08] to-obsidian p-5">
-            <div class="flex items-center justify-between border-b border-borderline pb-3">
-              <h3 class="text-sm font-black text-purple-400">🎰 福袋 POOL 業務</h3>
-              <button type="button" onclick="switchTab('pools')" class="text-[11px] font-bold text-purple-300 hover:underline">前往管理 →</button>
-            </div>
-            <div class="mt-4 grid grid-cols-2 gap-3">
-              <div class="rounded-xl border border-borderline bg-cardbg p-3.5">
-                <div class="text-[11px] text-slate-400">POOL 總流水營收</div>
-                <div id="dashPoolRev" class="num mt-1 font-mono text-lg font-black text-white">HK$ 0</div>
-                <div id="dashPoolRevPct" class="num mt-0.5 font-mono text-[11px] font-bold text-purple-400">佔 0%</div>
-              </div>
-              <div class="rounded-xl border border-borderline bg-cardbg p-3.5">
-                <div class="text-[11px] text-slate-400">POOL 總淨利潤</div>
-                <div id="dashPoolProfit" class="num mt-1 font-mono text-lg font-black text-emerald-400">+HK$ 0</div>
-                <div id="dashPoolProfitPct" class="num mt-0.5 font-mono text-[11px] font-bold text-purple-300">佔 0%</div>
-              </div>
-            </div>
-            <div class="mt-4">
-              <div class="mb-2 text-[11px] font-bold text-slate-400">📍 各場地累計盈虧表現</div>
-              <div id="dashVenueSummary" class="space-y-2"></div>
-            </div>
-          </div>
+  <div class="mt-3.5 grid grid-cols-1 gap-3 lg:grid-cols-2">
+    <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
+      <div class="flex items-center justify-between gap-2 text-xs font-bold">
+        <span class="text-slate-300">營業額佔比 (%)</span>
+        <div class="num flex items-center gap-2 font-mono">
+          <span id="barRevTradeLabel" class="text-emerald-400">Trading 0%</span>
+          <span class="text-slate-600">|</span>
+          <span id="barRevPoolLabel" class="text-purple-400">POOL 0%</span>
         </div>
       </div>
+      <div class="mt-2.5 flex h-3 w-full overflow-hidden rounded-full bg-white/10">
+        <div id="barRevTrade" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
+        <div id="barRevPool" class="h-full bg-purple-500 transition-all duration-500" style="width: 50%"></div>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
+      <div class="flex items-center justify-between gap-2 text-xs font-bold">
+        <span class="text-slate-300">淨利潤貢獻佔比 (%)</span>
+        <div class="num flex items-center gap-2 font-mono">
+          <span id="barProfitTradeLabel" class="text-emerald-400">Trading 0%</span>
+          <span class="text-slate-600">|</span>
+          <span id="barProfitPoolLabel" class="text-purple-400">POOL 0%</span>
+        </div>
+      </div>
+      <div class="mt-2.5 flex h-3 w-full overflow-hidden rounded-full bg-white/10">
+        <div id="barProfitTrade" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
+        <div id="barProfitPool" class="h-full bg-purple-500 transition-all duration-500" style="width: 50%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+        <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+  <div class="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/[0.07] to-obsidian p-4">
+    <div class="flex items-center justify-between gap-2 border-b border-borderline pb-2.5">
+      <h3 class="text-sm font-black text-emerald-400">Trading 散卡買賣</h3>
+      <button type="button" onclick="switchTab('trade')" class="text-[11px] font-bold text-emerald-300 hover:underline">前往管理 →</button>
+    </div>
+    <div class="mt-3 grid grid-cols-2 gap-2.5">
+      <div class="rounded-xl border border-borderline bg-cardbg p-3">
+        <div class="text-[11px] text-slate-400">Trading 營業額</div>
+        <div id="dashTradeRev" class="num mt-1 font-mono text-base font-black text-white">HK$ 0</div>
+        <div id="dashTradeRevPct" class="num mt-0.5 font-mono text-[10px] font-bold text-emerald-400">佔 0%</div>
+      </div>
+      <div class="rounded-xl border border-borderline bg-cardbg p-3">
+        <div class="text-[11px] text-slate-400">Trading 淨利潤</div>
+        <div id="dashTradeProfit" class="num mt-1 font-mono text-base font-black text-emerald-400">+HK$ 0</div>
+        <div id="dashTradeProfitPct" class="num mt-0.5 font-mono text-[10px] font-bold text-emerald-400">佔 0%</div>
+      </div>
+      <div class="rounded-xl border border-borderline bg-cardbg p-3">
+        <div class="text-[11px] text-slate-400">成交宗數</div>
+        <div id="dashTradeCount" class="num mt-1 font-mono text-sm font-black text-white">0 宗</div>
+      </div>
+      <div class="rounded-xl border border-borderline bg-cardbg p-3">
+        <div class="text-[11px] text-slate-400">平均每宗淨利</div>
+        <div id="dashTradeAvg" class="num mt-1 font-mono text-sm font-black text-emerald-400">HK$ 0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-purple-500/25 bg-gradient-to-br from-purple-500/[0.08] to-obsidian p-4">
+    <div class="flex items-center justify-between gap-2 border-b border-borderline pb-2.5">
+      <h3 class="text-sm font-black text-purple-400">福袋 POOL 業務</h3>
+      <button type="button" onclick="switchTab('pools')" class="text-[11px] font-bold text-purple-300 hover:underline">前往管理 →</button>
+    </div>
+    <div class="mt-3 grid grid-cols-2 gap-2.5">
+      <div class="rounded-xl border border-borderline bg-cardbg p-3">
+        <div class="text-[11px] text-slate-400">POOL 總流水營收</div>
+        <div id="dashPoolRev" class="num mt-1 font-mono text-base font-black text-white">HK$ 0</div>
+        <div id="dashPoolRevPct" class="num mt-0.5 font-mono text-[10px] font-bold text-purple-400">佔 0%</div>
+      </div>
+      <div class="rounded-xl border border-borderline bg-cardbg p-3">
+        <div class="text-[11px] text-slate-400">POOL 總淨利潤</div>
+        <div id="dashPoolProfit" class="num mt-1 font-mono text-base font-black text-emerald-400">+HK$ 0</div>
+        <div id="dashPoolProfitPct" class="num mt-0.5 font-mono text-[10px] font-bold text-purple-300">佔 0%</div>
+      </div>
+    </div>
+    <div class="mt-3">
+      <div class="mb-1.5 text-[11px] font-bold text-slate-400">各場地累計盈虧表現</div>
+      <div id="dashVenueSummary" class="space-y-1.5"></div>
+    </div>
+  </div>
+</div>
+
 
       <!-- ================================================================= -->
       <!-- NEW FEATURE：👤 員工佣金待結算彙總表（逐個 POOL 獨立核算＋出糧追蹤）  -->
@@ -547,42 +540,41 @@
       
 
       <!-- 卡牌資產流向狀態 (5 張卡) -->
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3.5">
-          <div>
-            <h2 class="text-base font-extrabold text-white">🧭 卡牌資產流向狀態（我啲卡去咗邊？）</h2>
-            <p class="mt-0.5 text-xs text-slate-400">兩邊業務共用資產庫，點擊任一卡片即時篩選查看。</p>
-          </div>
-          <button type="button" onclick="switchTab('inventory')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">前往卡牌資產庫 →</button>
-        </div>
+<div class="panel p-4 sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
+    <h2 class="text-sm font-extrabold text-white sm:text-base">卡牌資產流向狀態</h2>
+    <button type="button" onclick="switchTab('inventory')" class="text-[11px] font-bold text-emerald-400 hover:underline">前往卡牌庫 →</button>
+  </div>
 
-        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          <button type="button" onclick="jumpToInventoryFilter('在庫中')" class="rounded-xl border border-emerald-500/30 bg-obsidian p-4 text-left transition hover:border-emerald-400">
-            <div class="text-xs font-bold text-emerald-400">🟢 在庫中</div>
-            <div id="flowInStockCount" class="num mt-2 font-mono text-xl font-black text-white">0 張</div>
-            <div id="flowInStockCost" class="num mt-0.5 font-mono text-[11px] text-slate-400">總成本 HK$ 0</div>
-          </button>
-          <button type="button" onclick="jumpToInventoryFilter('已放 POOL')" class="rounded-xl border border-purple-500/30 bg-obsidian p-4 text-left transition hover:border-purple-400">
-            <div class="text-xs font-bold text-purple-400">🎰 已放指定 POOL</div>
-            <div id="flowInPoolCount" class="num mt-2 font-mono text-xl font-black text-white">0 張</div>
-            <div id="flowInPoolCost" class="num mt-0.5 font-mono text-[11px] text-slate-400">總成本 HK$ 0</div>
-          </button>
-          <button type="button" onclick="jumpToInventoryFilter('Trading 售出')" class="rounded-xl border border-sky-500/30 bg-obsidian p-4 text-left transition hover:border-sky-400">
-            <div class="text-xs font-bold text-sky-400">🔄 Trading 售出</div>
-            <div id="flowTradeOutCount" class="num mt-2 font-mono text-xl font-black text-white">0 張</div>
-            <div id="flowTradeOutCost" class="num mt-0.5 font-mono text-[11px] text-slate-400">總成本 HK$ 0</div>
-          </button>
-          <button type="button" onclick="jumpToInventoryFilter('POOL 客領取')" class="rounded-xl border border-gold-500/30 bg-obsidian p-4 text-left transition hover:border-gold-400">
-            <div class="text-xs font-bold text-gold-400">📦 POOL 客領取損耗</div>
-            <div id="flowTakenCount" class="num mt-2 font-mono text-xl font-black text-white">0 張</div>
-            <div id="flowTakenCost" class="num mt-0.5 font-mono text-[11px] text-slate-400">損耗成本 HK$ 0</div>
-          </button>
-          <button type="button" onclick="jumpToInventoryFilter('在庫中')" class="col-span-2 rounded-xl border border-amber-400/35 bg-obsidian p-4 text-left transition hover:border-amber-300 sm:col-span-1">
-            <div class="text-xs font-bold text-amber-300">♻️ 客回卡重返庫存</div>
-            <div id="flowBuybackCount" class="num mt-2 font-mono text-xl font-black text-white">0 次</div>
-            <div id="flowBuybackCash" class="num mt-0.5 font-mono text-[11px] text-slate-400">回卡現金 HK$ 0</div>
-          </button>
-        </div>
+  <div class="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+    <button type="button" onclick="jumpToInventoryFilter('在庫中')" class="rounded-xl border border-emerald-500/30 bg-obsidian p-3.5 text-left transition hover:border-emerald-400">
+      <div class="text-xs font-bold text-emerald-400">在庫中</div>
+      <div id="flowInStockCount" class="num mt-1.5 font-mono text-lg font-black text-white">0 張</div>
+      <div id="flowInStockCost" class="num mt-0.5 font-mono text-[10px] text-slate-400">總成本 HK$ 0</div>
+    </button>
+    <button type="button" onclick="jumpToInventoryFilter('已放 POOL')" class="rounded-xl border border-purple-500/30 bg-obsidian p-3.5 text-left transition hover:border-purple-400">
+      <div class="text-xs font-bold text-purple-400">已放指定 POOL</div>
+      <div id="flowInPoolCount" class="num mt-1.5 font-mono text-lg font-black text-white">0 張</div>
+      <div id="flowInPoolCost" class="num mt-0.5 font-mono text-[10px] text-slate-400">總成本 HK$ 0</div>
+    </button>
+    <button type="button" onclick="jumpToInventoryFilter('Trading 售出')" class="rounded-xl border border-sky-500/30 bg-obsidian p-3.5 text-left transition hover:border-sky-400">
+      <div class="text-xs font-bold text-sky-400">Trading 售出</div>
+      <div id="flowTradeOutCount" class="num mt-1.5 font-mono text-lg font-black text-white">0 張</div>
+      <div id="flowTradeOutCost" class="num mt-0.5 font-mono text-[10px] text-slate-400">總成本 HK$ 0</div>
+    </button>
+    <button type="button" onclick="jumpToInventoryFilter('POOL 客領取')" class="rounded-xl border border-gold-500/30 bg-obsidian p-3.5 text-left transition hover:border-gold-400">
+      <div class="text-xs font-bold text-gold-400">POOL 客領取損耗</div>
+      <div id="flowTakenCount" class="num mt-1.5 font-mono text-lg font-black text-white">0 張</div>
+      <div id="flowTakenCost" class="num mt-0.5 font-mono text-[10px] text-slate-400">損耗成本 HK$ 0</div>
+    </button>
+    <button type="button" onclick="jumpToInventoryFilter('在庫中')" class="col-span-2 rounded-xl border border-amber-400/35 bg-obsidian p-3.5 text-left transition hover:border-amber-300 sm:col-span-1">
+      <div class="text-xs font-bold text-amber-300">客回卡重返庫存</div>
+      <div id="flowBuybackCount" class="num mt-1.5 font-mono text-lg font-black text-white">0 次</div>
+      <div id="flowBuybackCash" class="num mt-0.5 font-mono text-[10px] text-slate-400">回卡現金 HK$ 0</div>
+    </button>
+  </div>
+</div>
+
       </div>
     </section>
 
@@ -590,88 +582,89 @@
     <!-- 分頁 2：🎴 卡牌資產庫（嚴格只保留 6 個入庫欄位）                      -->
     <!-- =================================================================== -->
     <section id="view-inventory" class="hidden space-y-6">
-      <div class="panel p-5 sm:p-6">
-        <div class="border-b border-borderline pb-3.5">
-          <h2 class="text-base font-extrabold text-white">➕ 購入新卡入庫登記</h2>
-          <p class="mt-0.5 text-xs text-slate-400">Trading 與福袋 POOL 共用卡牌源頭，入庫自動記入交易流水（買入支出）。</p>
-        </div>
+      <div class="panel p-4 sm:p-5">
+  <div class="border-b border-borderline pb-3">
+    <h2 class="text-sm font-extrabold text-white sm:text-base">購入新卡入庫登記</h2>
+    <p class="mt-0.5 text-[11px] text-slate-400">Trading 與 POOL 共用卡源，入庫自動記為買入支出</p>
+  </div>
 
-        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
-          <div class="md:col-span-3">
-            <label for="intakeNumber" class="mb-1.5 block text-xs font-semibold text-slate-300">卡牌編號</label>
-            <input id="intakeNumber" type="text" placeholder="例如：227/S-P、057/072" class="v-input w-full px-3.5 py-2.5 font-mono text-sm font-bold placeholder-slate-500" />
+  <div class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-12">
+    <div class="md:col-span-3">
+      <label for="intakeNumber" class="mb-1 block text-xs font-semibold text-slate-300">卡牌編號</label>
+      <input id="intakeNumber" type="text" placeholder="例如：227/S-P、057/072" class="v-input w-full px-3 py-2 font-mono text-xs font-bold placeholder-slate-500" />
+    </div>
+    <div class="md:col-span-3">
+      <label for="intakeGrade" class="mb-1 block text-xs font-semibold text-slate-300">評級</label>
+      <select id="intakeGrade" class="v-input w-full px-3 py-2 text-xs font-bold">
+        <option value="PSA 10">PSA 10</option>
+        <option value="PSA 9">PSA 9</option>
+        <option value="BGS 9.5">BGS 9.5</option>
+        <option value="裸卡">裸卡</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+    <div class="md:col-span-2">
+      <label for="intakeQty" class="mb-1 block text-xs font-semibold text-slate-300">入庫張數</label>
+      <input id="intakeQty" type="number" min="1" step="1" value="1" class="v-input w-full px-3 py-2 font-mono text-xs font-bold" />
+    </div>
+    <div class="sm:col-span-1 md:col-span-2">
+      <label for="intakeCost" class="mb-1 block text-xs font-semibold text-emerald-400">買入成本 (HK$)</label>
+      <input id="intakeCost" type="number" min="0" step="any" placeholder="0" class="v-input-emerald num w-full px-3 py-2 font-mono text-xs font-extrabold placeholder-emerald-500/40" />
+    </div>
+    <div class="sm:col-span-1 md:col-span-2">
+      <label for="intakeMarket" class="mb-1 block text-xs font-semibold text-purple-400">當下市價 (HK$)</label>
+      <input id="intakeMarket" type="number" min="0" step="any" placeholder="0" class="v-input-purple num w-full px-3 py-2 font-mono text-xs font-extrabold placeholder-purple-400/40" />
+    </div>
+
+    <div class="sm:col-span-2 md:col-span-6">
+      <label class="mb-1 block text-xs font-semibold text-slate-300">上傳卡片圖片</label>
+      <div
+        id="intakeDropzone"
+        onclick="document.getElementById('intakeImgFile').click()"
+        ondragover="handleDragOver(event, 'intakeDropzone')"
+        ondragleave="handleDragLeave(event, 'intakeDropzone')"
+        ondrop="handleDrop(event, 'intake', 'intakeDropzone')"
+        class="flex min-h-[76px] cursor-pointer items-center justify-between gap-2.5 rounded-xl border border-dashed border-borderline bg-inputbg px-3.5 py-2.5 transition hover:border-emerald-400/60"
+      >
+        <div class="flex items-center gap-2.5">
+          <img id="intakeImgPreview" src="" alt="卡片預覽" class="hidden h-14 w-11 shrink-0 rounded-lg border border-borderline object-cover" />
+          <div id="intakeImgPlaceholder" class="flex h-12 w-10 shrink-0 items-center justify-center rounded-lg border border-borderline bg-cardbg text-base">🖼️</div>
+          <div>
+            <div class="text-xs font-bold text-slate-200">點擊上傳、拖放或按 <span class="font-mono text-emerald-400">⌘V</span> 貼上</div>
+            <div class="mt-0.5 text-[10px] text-slate-500">自動壓縮儲存於本機</div>
           </div>
-          <div class="md:col-span-3">
-            <label for="intakeGrade" class="mb-1.5 block text-xs font-semibold text-slate-300">評級</label>
-            <select id="intakeGrade" class="v-input w-full px-3.5 py-2.5 text-sm font-bold">
-              <option value="PSA 10">PSA 10</option>
-              <option value="PSA 9">PSA 9</option>
-              <option value="BGS 9.5">BGS 9.5</option>
-              <option value="裸卡">裸卡</option>
-              <option value="其他">其他</option>
-            </select>
-          </div>
-<div class="md:col-span-2">
-  <label for="intakeQty" class="mb-1.5 block text-xs font-semibold text-slate-300">入庫張數</label>
-  <input id="intakeQty" type="number" min="1" step="1" value="1" class="v-input w-full px-3.5 py-2 font-mono text-sm font-bold" />
+        </div>
+        <button type="button" id="intakeClearImgBtn" onclick="event.stopPropagation(); clearTempImage('intake')" class="hidden shrink-0 rounded-lg border border-borderline bg-white/5 px-2 py-1 text-[11px] font-bold text-slate-300 hover:text-rose-400">清除</button>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-3 sm:col-span-2 md:col-span-6">
+      <div>
+        <label for="intakeNotes" class="mb-1 block text-xs font-semibold text-slate-300">來源 / 備註</label>
+        <input id="intakeNotes" type="text" placeholder="例如：日版批發 / 門市收卡" class="v-input w-full px-3 py-2 text-xs placeholder-slate-500" />
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="clearIntakeForm()" class="rounded-xl border border-borderline bg-obsidian px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-white/5">清空表單</button>
+        <button type="button" onclick="registerNewCard()" class="rounded-xl bg-emerald-500 px-5 py-2 text-xs font-black text-obsidian shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">+ 登記入庫</button>
+      </div>
+    </div>
+  </div>
 </div>
 
-          <div class="md:col-span-3">
-            <label for="intakeCost" class="mb-1.5 block text-xs font-semibold text-emerald-400">買入成本 (HK$)</label>
-            <input id="intakeCost" type="number" min="0" step="any" placeholder="0" class="v-input-emerald num w-full px-3.5 py-2.5 font-mono text-sm font-extrabold placeholder-emerald-500/40" />
-          </div>
-          <div class="md:col-span-3">
-            <label for="intakeMarket" class="mb-1.5 block text-xs font-semibold text-purple-400">當下市價 (HK$)</label>
-            <input id="intakeMarket" type="number" min="0" step="any" placeholder="0" class="v-input-purple num w-full px-3.5 py-2.5 font-mono text-sm font-extrabold placeholder-purple-400/40" />
-          </div>
 
-          <div class="md:col-span-6">
-            <label class="mb-1.5 block text-xs font-semibold text-slate-300">上傳卡片圖片</label>
-            <div
-              id="intakeDropzone"
-              onclick="document.getElementById('intakeImgFile').click()"
-              ondragover="handleDragOver(event, 'intakeDropzone')"
-              ondragleave="handleDragLeave(event, 'intakeDropzone')"
-              ondrop="handleDrop(event, 'intake', 'intakeDropzone')"
-              class="flex min-h-[84px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-borderline bg-inputbg px-4 py-3 transition hover:border-emerald-400/60"
-            >
-              <div class="flex items-center gap-3">
-                <img id="intakeImgPreview" src="" alt="卡片預覽" class="hidden h-16 w-12 shrink-0 rounded-lg border border-borderline object-cover" />
-                <div id="intakeImgPlaceholder" class="flex h-14 w-11 shrink-0 items-center justify-center rounded-lg border border-borderline bg-cardbg text-lg">🖼️</div>
-                <div>
-                  <div class="text-xs font-bold text-slate-200">點擊上傳、拖放圖片，或直接按 <span class="font-mono text-emerald-400">⌘V / Ctrl+V</span> 貼上截圖</div>
-                  <div class="mt-0.5 text-[11px] text-slate-500">自動壓縮為輕量縮圖儲存在本機</div>
-                </div>
-              </div>
-              <button type="button" id="intakeClearImgBtn" onclick="event.stopPropagation(); clearTempImage('intake')" class="hidden shrink-0 rounded-lg border border-borderline bg-white/5 px-2.5 py-1.5 text-[11px] font-bold text-slate-300 hover:text-rose-400">清除</button>
-            </div>
-          </div>
+      <div class="panel p-4 sm:p-5">
+  <div class="flex flex-col justify-between gap-2.5 border-b border-borderline pb-3 lg:flex-row lg:items-center">
+    <div>
+      <h2 class="text-sm font-extrabold text-white sm:text-base">卡牌資產庫清單</h2>
+      <div id="invFilterBar" class="mt-2 flex flex-wrap items-center gap-1.5"></div>
+    </div>
+    <div class="w-full lg:w-72">
+      <input id="invSearchInput" type="text" oninput="renderInventory()" placeholder="搜尋卡牌編號、評級或備註..." class="v-input w-full px-3 py-2 text-xs placeholder-slate-500" />
+    </div>
+  </div>
+  <div id="inventoryListContainer" class="mt-3.5 space-y-2.5"></div>
+</div>
 
-          <div class="flex flex-col justify-between md:col-span-6">
-            <div>
-              <label for="intakeNotes" class="mb-1.5 block text-xs font-semibold text-slate-300">來源 / 備註</label>
-              <input id="intakeNotes" type="text" placeholder="例如：日版批發 / 門市收卡 / 見返り美人皮卡丘" class="v-input w-full px-3.5 py-2.5 text-sm placeholder-slate-500" />
-            </div>
-            <div class="mt-4 flex items-center justify-end gap-2.5">
-              <button type="button" onclick="clearIntakeForm()" class="rounded-xl border border-borderline bg-obsidian px-5 py-2.5 text-xs font-bold text-slate-300 hover:bg-white/5">清空表單</button>
-              <button type="button" onclick="registerNewCard()" class="rounded-xl bg-emerald-500 px-6 py-2.5 text-xs font-black text-obsidian shadow-lg shadow-emerald-500/20 hover:bg-emerald-400">+ 登記入庫</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-col justify-between gap-3 border-b border-borderline pb-4 lg:flex-row lg:items-center">
-          <div>
-            <h2 class="text-base font-extrabold text-white">📦 卡牌資產庫清單</h2>
-            <div id="invFilterBar" class="mt-2.5 flex flex-wrap items-center gap-1.5"></div>
-          </div>
-          <div class="w-full lg:w-72">
-            <input id="invSearchInput" type="text" oninput="renderInventory()" placeholder="🔍 搜尋卡牌編號、評級或備註..." class="v-input w-full px-3.5 py-2 text-xs placeholder-slate-500" />
-          </div>
-        </div>
-        <div id="inventoryListContainer" class="mt-4 space-y-3"></div>
-      </div>
     </section>
 
     <!-- =================================================================== -->
@@ -679,524 +672,534 @@
     <!-- =================================================================== -->
     <section id="view-pools" class="space-y-5">
 
-      <!-- A. 🏢 場地與固定租金管理（預設收合，省位清爽） -->
-      <div class="panel p-4">
-        <div onclick="toggleVenueDrawer()" class="flex cursor-pointer flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="text-sm font-black text-white">🏢 場地列表與手動交租記帳</span>
-            <span id="venueDrawerSummaryBadge" class="num rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-300">共 3 個場地 · 租金純手動記帳</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="event.stopPropagation(); jumpToStaffCommissionSummary()" class="rounded-lg border border-gold-500/40 bg-gold-500/15 px-3 py-1.5 text-xs font-extrabold text-gold-400 hover:bg-gold-500/25">👤 員工佣金結算表 →</button>
-            <button type="button" id="venueDrawerToggleBtn" class="rounded-lg border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-purple-500/60 hover:text-white">展開設定 ▼</button>
-          </div>
+      <!-- A. 場地與固定租金管理（預設收合） -->
+<div class="panel p-4">
+  <div onclick="toggleVenueDrawer()" class="flex cursor-pointer flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm font-black text-white">場地列表與手動交租記帳</span>
+      <span id="venueDrawerSummaryBadge" class="num rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">共 3 個場地 · 租金純手動記帳</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="event.stopPropagation(); jumpToStaffCommissionSummary()" class="rounded-lg border border-gold-500/40 bg-gold-500/15 px-2.5 py-1 text-xs font-extrabold text-gold-400 hover:bg-gold-500/25">員工佣金結算表 →</button>
+      <button type="button" id="venueDrawerToggleBtn" class="rounded-lg border border-borderline bg-obsidian px-2.5 py-1 text-xs font-bold text-slate-300 hover:border-purple-500/60 hover:text-white">展開設定 ▼</button>
+    </div>
+  </div>
+
+  <div id="venueDrawerBody" class="mt-3.5 hidden space-y-3.5 border-t border-borderline pt-3.5">
+    <div id="venueListContainer" class="space-y-2"></div>
+
+    <div class="rounded-xl border border-purple-500/30 bg-obsidian p-3">
+      <div class="mb-2 text-xs font-extrabold text-purple-300">+ 新增場地與固定租金</div>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
+        <div class="sm:col-span-4">
+          <input id="newVenueName" type="text" placeholder="場地名稱（如：旺角兆萬 B12）" class="v-input w-full px-3 py-2 text-xs font-bold" />
         </div>
-
-        <div id="venueDrawerBody" class="mt-4 hidden space-y-4 border-t border-borderline pt-4">
-          <div id="venueListContainer" class="space-y-2.5"></div>
-
-          <div class="rounded-xl border border-purple-500/30 bg-obsidian p-3.5">
-            <div class="mb-2.5 text-xs font-extrabold text-purple-300">+ 新增場地與固定租金</div>
-            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
-              <div class="sm:col-span-4">
-                <input id="newVenueName" type="text" placeholder="場地名稱（如：旺角兆萬 B12）" class="v-input w-full px-3 py-2 text-xs font-bold" />
-              </div>
-              <div class="sm:col-span-3">
-                <input id="newVenueRent" type="number" min="0" step="any" placeholder="固定租金 (HK$)" class="v-input-emerald num w-full px-3 py-2 font-mono text-xs font-bold" />
-              </div>
-              <div class="sm:col-span-2">
-                <select id="newVenueCycle" onchange="toggleNewVenueCustomCycle()" class="v-input-purple w-full px-2.5 py-2 text-xs font-bold">
-                  <option value="1">1個月</option>
-                  <option value="3">3個月</option>
-                  <option value="6">6個月</option>
-                  <option value="12">12個月</option>
-                  <option value="custom">自訂月數</option>
-                </select>
-              </div>
-              <div id="newVenueCustomWrap" class="hidden sm:col-span-1">
-                <input id="newVenueCustomMonths" type="number" min="1" value="2" class="v-input-purple num w-full px-2 py-2 text-center font-mono text-xs font-bold" title="自訂月數" />
-              </div>
-              <div class="sm:col-span-2">
-                <button type="button" onclick="addVenueFromDrawer()" class="w-full rounded-xl bg-purple-600 px-3 py-2 text-xs font-black text-white hover:bg-purple-500">+ 新增場地</button>
-              </div>
-            </div>
-          </div>
+        <div class="sm:col-span-3">
+          <input id="newVenueRent" type="number" min="0" step="any" placeholder="固定租金 (HK$)" class="v-input-emerald num w-full px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+        <div class="sm:col-span-2">
+          <select id="newVenueCycle" onchange="toggleNewVenueCustomCycle()" class="v-input-purple w-full px-2.5 py-2 text-xs font-bold">
+            <option value="1">1個月</option>
+            <option value="3">3個月</option>
+            <option value="6">6個月</option>
+            <option value="12">12個月</option>
+            <option value="custom">自訂月數</option>
+          </select>
+        </div>
+        <div id="newVenueCustomWrap" class="hidden sm:col-span-1">
+          <input id="newVenueCustomMonths" type="number" min="1" value="2" class="v-input-purple num w-full px-2 py-2 text-center font-mono text-xs font-bold" title="自訂月數" />
+        </div>
+        <div class="sm:col-span-2">
+          <button type="button" onclick="addVenueFromDrawer()" class="w-full rounded-xl bg-purple-600 px-3 py-2 text-xs font-black text-white transition hover:bg-purple-500">+ 新增場地</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
 
-      <!-- B. ✨ 開立新福袋 POOL（預設展開！完整 4 大區塊靜態呈現，收合不清空資料） -->
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-4">
+
+      <!-- B. 開立新福袋 POOL -->
+<div class="panel p-4 sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
+    <div>
+      <h2 class="text-sm font-extrabold text-white sm:text-base">開立新福袋 POOL</h2>
+      <p class="mt-0.5 text-[11px] text-slate-400">點選場地、設定抽數與優惠價、自訂抽佣，並從資產庫挑選獎品卡上架</p>
+    </div>
+    <button type="button" id="createPoolToggleBtn" onclick="toggleCreatePoolForm()" class="rounded-xl border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-purple-500/60 hover:text-white">收合 ▲</button>
+  </div>
+
+  <div id="createPoolBody" class="mt-4 space-y-4">
+    <!-- 區塊 1：場地與基本資料 -->
+    <div class="rounded-xl border border-borderline bg-obsidian/70 p-3.5 sm:p-4">
+      <h3 class="text-xs font-extrabold text-white sm:text-sm">場地與基本資料</h3>
+
+      <div id="cpVenuePills" class="mt-2.5 flex flex-wrap items-center gap-2"></div>
+
+      <div id="cpQuickAddVenueRow" class="mt-2.5 hidden flex-wrap items-center gap-2 rounded-xl border border-purple-500/40 bg-cardbg p-2.5">
+        <input id="cpQuickAddVenueName" type="text" placeholder="輸入新場地名稱..." class="v-input flex-1 px-3 py-1.5 text-xs font-bold" />
+        <input id="cpQuickAddVenueRent" type="number" min="0" step="any" placeholder="固定租金 (選填)" class="v-input-emerald num w-32 px-2.5 py-1.5 font-mono text-xs font-bold" />
+        <button type="button" onclick="confirmQuickAddVenue()" class="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-black text-obsidian hover:bg-emerald-400">確認新增</button>
+        <button type="button" onclick="toggleQuickAddVenue(false)" class="rounded-lg border border-borderline bg-obsidian px-2.5 py-1.5 text-xs font-bold text-slate-400 hover:text-white">取消</button>
+      </div>
+
+      <div class="mt-3">
+        <label for="cpName" class="mb-1 block text-xs font-semibold text-slate-300">POOL 名稱 / 期數</label>
+        <input id="cpName" type="text" placeholder="例如：第 15 期 皮卡丘狂歡池" class="v-input w-full px-3 py-2 text-xs font-bold placeholder-slate-500" />
+      </div>
+    </div>
+
+    <!-- 區塊 2：抽數與定價設定 -->
+    <div class="rounded-xl border border-borderline bg-obsidian/70 p-3.5 sm:p-4">
+      <h3 class="text-xs font-extrabold text-white sm:text-sm">抽數與定價設定</h3>
+
+      <div class="mt-3 space-y-3">
+        <div class="max-w-xs">
+          <label for="cpTotalDraws" class="mb-1 block text-xs font-bold text-white">總抽數</label>
+          <input id="cpTotalDraws" type="number" min="1" value="100" oninput="onDrawSettingInput('total')" class="v-input num w-full px-3 py-2 font-mono text-sm font-black" />
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 rounded-xl border border-gold-500/25 bg-gold-500/[0.04] p-3 sm:grid-cols-2">
           <div>
-            <h2 class="text-base font-extrabold text-white">✨ 開立新福袋 POOL</h2>
-            <p class="mt-0.5 text-xs text-slate-400">點選場地、設定抽數與優惠價、自訂抽佣，並從資產庫挑選獎品卡上架。</p>
+            <label for="cpPromoDraws" class="mb-1 block text-xs font-bold text-gold-400">優惠抽數</label>
+            <input id="cpPromoDraws" type="number" min="0" value="30" oninput="onDrawSettingInput('promo')" class="v-input-gold num w-full px-3 py-2 font-mono text-xs font-black" />
           </div>
-          <button type="button" id="createPoolToggleBtn" onclick="toggleCreatePoolForm()" class="rounded-xl border border-borderline bg-obsidian px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:border-purple-500/60 hover:text-white">收合 ▲</button>
+          <div>
+            <label for="cpPromoPrice" class="mb-1 block text-xs font-bold text-gold-400">優惠每抽售價 (HK$)</label>
+            <input id="cpPromoPrice" type="number" min="0" step="any" value="88" oninput="recalcCreatePoolSummary()" class="v-input-gold num w-full px-3 py-2 font-mono text-xs font-black" />
+          </div>
         </div>
 
-        <div id="createPoolBody" class="mt-5 space-y-5">
-
-          <!-- 區塊 1：場地與基本資料 -->
-          <div class="rounded-2xl border border-borderline bg-obsidian/70 p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold text-white">場地與基本資料</h3>
-
-            <div id="cpVenuePills" class="mt-3 flex flex-wrap items-center gap-2"></div>
-
-            <div id="cpQuickAddVenueRow" class="mt-3 hidden flex-wrap items-center gap-2 rounded-xl border border-purple-500/40 bg-cardbg p-3">
-              <input id="cpQuickVenueName" type="text" placeholder="輸入新場地名稱..." class="v-input flex-1 px-3 py-2 text-xs font-bold" />
-              <input id="cpQuickVenueRent" type="number" min="0" step="any" placeholder="固定租金 (選填)" class="v-input-emerald num w-36 px-3 py-2 font-mono text-xs font-bold" />
-              <button type="button" onclick="confirmQuickAddVenue()" class="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-black text-obsidian hover:bg-emerald-400">確認新增</button>
-              <button type="button" onclick="toggleQuickAddVenue(false)" class="rounded-lg border border-borderline bg-obsidian px-3 py-2 text-xs font-bold text-slate-400 hover:text-white">取消</button>
-            </div>
-
-            <div class="mt-3.5">
-              <label for="cpName" class="mb-1.5 block text-xs font-semibold text-slate-300">POOL 名稱 / 期數</label>
-              <input id="cpName" type="text" placeholder="例如：第 15 期 皮卡丘狂歡池" class="v-input w-full px-3.5 py-2.5 text-sm font-bold placeholder-slate-500" />
-            </div>
+        <div class="grid grid-cols-1 gap-3 rounded-xl border border-purple-500/25 bg-purple-500/[0.04] p-3 sm:grid-cols-2">
+          <div>
+            <label for="cpRegularDraws" class="mb-1 block text-xs font-bold text-purple-400">正價抽數</label>
+            <input id="cpRegularDraws" type="number" min="0" value="70" oninput="onDrawSettingInput('regular')" class="v-input-purple num w-full px-3 py-2 font-mono text-xs font-black" />
           </div>
-
-          <!-- 區塊 2：抽數與定價設定 -->
-          <div class="rounded-2xl border border-borderline bg-obsidian/70 p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold text-white">抽數與定價設定</h3>
-
-            <div class="mt-3.5 space-y-3.5">
-              <div class="max-w-xs">
-                <label for="cpTotalDraws" class="mb-1.5 block text-xs font-bold text-white">總抽數</label>
-                <input id="cpTotalDraws" type="number" min="1" value="100" oninput="onDrawSettingInput('total')" class="v-input num w-full px-3.5 py-2.5 font-mono text-base font-black" />
-              </div>
-
-              <div class="grid grid-cols-1 gap-3.5 rounded-xl border border-gold-500/25 bg-gold-500/[0.04] p-3.5 sm:grid-cols-2">
-                <div>
-                  <label for="cpPromoDraws" class="mb-1.5 block text-xs font-bold text-gold-400">優惠抽數</label>
-                  <input id="cpPromoDraws" type="number" min="0" value="30" oninput="onDrawSettingInput('promo')" class="v-input-gold num w-full px-3.5 py-2.5 font-mono text-sm font-black" />
-                </div>
-                <div>
-                  <label for="cpPromoPrice" class="mb-1.5 block text-xs font-bold text-gold-400">優惠每抽售價 (HK$)</label>
-                  <input id="cpPromoPrice" type="number" min="0" step="any" value="88" oninput="recalcCreatePoolSummary()" class="v-input-gold num w-full px-3.5 py-2.5 font-mono text-sm font-black" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 gap-3.5 rounded-xl border border-purple-500/25 bg-purple-500/[0.04] p-3.5 sm:grid-cols-2">
-                <div>
-                  <label for="cpRegularDraws" class="mb-1.5 block text-xs font-bold text-purple-400">正價抽數</label>
-                  <input id="cpRegularDraws" type="number" min="0" value="70" oninput="onDrawSettingInput('regular')" class="v-input-purple num w-full px-3.5 py-2.5 font-mono text-sm font-black" />
-                </div>
-                <div>
-                  <label for="cpRegularPrice" class="mb-1.5 block text-xs font-bold text-purple-400">正價每抽售價 (HK$)</label>
-                  <input id="cpRegularPrice" type="number" min="0" step="any" value="108" oninput="recalcCreatePoolSummary()" class="v-input-purple num w-full px-3.5 py-2.5 font-mono text-sm font-black" />
-                </div>
-              </div>
-
-              <div id="cpPricingSummaryBar" class="num flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 font-mono text-xs font-bold text-emerald-200">
-                <span>滿抽預計總營收：<strong class="text-white">HK$ 10,200</strong></span>
-                <span>平均每抽單價：<strong class="text-gold-400">HK$ 102.0</strong></span>
-              </div>
-            </div>
+          <div>
+            <label for="cpRegularPrice" class="mb-1 block text-xs font-bold text-purple-400">正價每抽售價 (HK$)</label>
+            <input id="cpRegularPrice" type="number" min="0" step="any" value="108" oninput="recalcCreatePoolSummary()" class="v-input-purple num w-full px-3 py-2 font-mono text-xs font-black" />
           </div>
+        </div>
 
-          <!-- 區塊 3：抽佣設定 (選填) -->
-          <div class="rounded-2xl border border-borderline bg-obsidian/70 p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold text-white">抽佣設定 (選填)</h3>
-            <div class="mt-3.5 grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-cardbg p-3.5">
-                <label class="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-200">
-                  <input id="cpStoreCommToggle" type="checkbox" onchange="toggleCpCommInputs()" class="h-4 w-4 accent-purple-500" />
-                  <span>🏪 店舖抽佣</span>
-                  <span class="text-[11px] font-normal text-slate-400">(按總流水計算)</span>
-                </label>
-                <div id="cpStoreCommWrap" class="flex items-center gap-1.5 opacity-40">
-                  <input id="cpStoreCommPct" type="number" min="0" max="100" step="0.5" value="5" oninput="recalcCreatePoolSummary()" class="v-input-purple num w-16 px-2 py-1 text-center font-mono text-xs font-black" />
-                  <span class="font-mono text-xs font-bold text-purple-400">%</span>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-cardbg p-3.5">
-                <label class="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-200">
-                  <input id="cpStaffCommToggle" type="checkbox" onchange="toggleCpCommInputs()" class="h-4 w-4 accent-emerald-500" />
-                  <span>👤 員工佣金</span>
-                  <span class="text-[11px] font-normal text-slate-400">(按總流水計算)</span>
-                </label>
-                <div id="cpStaffCommWrap" class="flex flex-wrap items-center gap-1.5 opacity-40">
-                  <input id="cpStaffName" type="text" placeholder="員工姓名" class="v-input w-24 px-2.5 py-1 text-xs font-semibold" />
-                  <input id="cpStaffCommPct" type="number" min="0" max="100" step="0.5" value="5" oninput="recalcCreatePoolSummary()" class="v-input-emerald num w-16 px-2 py-1 text-center font-mono text-xs font-black" />
-                  <span class="font-mono text-xs font-bold text-emerald-400">%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 區塊 4：從卡牌資產庫挑選獎品卡 -->
-          <div class="rounded-2xl border border-borderline bg-obsidian/70 p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-white">從卡牌資產庫挑選獎品卡</h3>
-              <span id="cpAvailableCount" class="num rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300">在庫可選：0 張</span>
-            </div>
-
-            <div class="mt-3.5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-              <div class="w-full lg:w-72">
-                <input id="cpCardSearch" type="text" oninput="renderCreatePoolPicker()" placeholder="🔍 搜尋卡牌編號或備註..." class="v-input w-full px-3.5 py-2 text-xs placeholder-slate-500" />
-              </div>
-              <div id="cpGradeChips" class="flex flex-wrap items-center gap-1.5"></div>
-            </div>
-
-            <div id="cpVisualGrid" class="mt-3.5 grid max-h-72 grid-cols-2 gap-3 overflow-y-auto rounded-xl border border-borderline bg-obsidian p-3 sm:grid-cols-3 lg:grid-cols-4"></div>
-
-            <div class="mt-4 rounded-xl border border-emerald-500/30 bg-cardbg p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
-                <h4 class="text-xs font-black text-emerald-400">🛒 已選入本 POOL 獎品清單</h4>
-                <div id="cpCartMetrics" class="num flex flex-wrap items-center gap-3 font-mono text-xs font-bold text-slate-200">
-                  <span>已選 <strong class="text-purple-400">0</strong> 張</span>
-                  <span>｜投入卡牌總成本 <strong class="text-emerald-400">HK$ 0</strong></span>
-                  <span>｜推算回本抽數 <strong class="text-gold-400">0 抽</strong></span>
-                </div>
-              </div>
-              <div id="cpSelectedCartList" class="mt-3 space-y-2"></div>
-            </div>
-
-            <div class="mt-5 flex justify-end">
-              <button type="button" onclick="confirmCreatePool()" class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-emerald-500 px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-purple-600/25 transition hover:opacity-95 sm:w-auto">
-                🚀 正式開立福袋 POOL
-              </button>
-            </div>
-          </div>
-
+        <div id="cpPricingSummaryBar" class="num flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 font-mono text-xs font-bold text-emerald-200">
+          <span>滿抽預計總營收：<strong class="text-white">HK$ 10,200</strong></span>
+          <span>平均每抽單價：<strong class="text-gold-400">HK$ 102.0</strong></span>
         </div>
       </div>
+    </div>
 
-      <!-- C. POOL 追蹤清單篩選列（順序：🟢 進行中 → 🏁 已完結埋數 → 全部狀態） -->
-      <div class="flex flex-col justify-between gap-3 rounded-2xl border border-borderline bg-cardbg p-3.5 lg:flex-row lg:items-center">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="poolSfActive" onclick="setPoolStatusFilter('active')" class="rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-obsidian transition">🟢 進行中</button>
-          <button type="button" id="poolSfPendingPayout" onclick="setPoolStatusFilter('pending_payout')" class="rounded-xl border border-borderline bg-obsidian px-3.5 py-1.5 text-xs font-bold text-amber-300 hover:text-white transition">⏳ 待收款（數期中）</button>
-          <button type="button" id="poolSfCompleted" onclick="setPoolStatusFilter('completed')" class="rounded-xl border border-borderline bg-obsidian px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white transition">💵 已收款入帳</button>
-          <button type="button" id="poolSfAll" onclick="setPoolStatusFilter('ALL')" class="rounded-xl border border-borderline bg-obsidian px-3.5 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition">全部狀態</button>
+    <!-- 區塊 3：抽佣設定（選填） -->
+    <div class="rounded-xl border border-borderline bg-obsidian/70 p-3.5 sm:p-4">
+      <h3 class="text-xs font-extrabold text-white sm:text-sm">抽佣設定（選填）</h3>
+      <div class="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-cardbg p-3">
+          <label class="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-200">
+            <input id="cpStoreCommToggle" type="checkbox" onchange="toggleCpCommInputs()" class="h-4 w-4 accent-purple-500" />
+            <span>店舖抽佣</span>
+            <span class="text-[10px] font-normal text-slate-400">(按總流水計算)</span>
+          </label>
+          <div id="cpStoreCommWrap" class="flex items-center gap-1.5 opacity-40">
+            <input id="cpStoreCommPct" type="number" min="0" max="100" step="0.5" value="5" oninput="recalcCreatePoolSummary()" class="v-input-purple num w-16 px-2 py-1 text-center font-mono text-xs font-black" />
+            <span class="font-mono text-xs font-bold text-purple-400">%</span>
+          </div>
         </div>
 
-        <div id="poolVenueFilterPills" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-cardbg p-3">
+          <label class="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-200">
+            <input id="cpStaffCommToggle" type="checkbox" onchange="toggleCpCommInputs()" class="h-4 w-4 accent-emerald-500" />
+            <span>員工佣金</span>
+            <span class="text-[10px] font-normal text-slate-400">(按總流水計算)</span>
+          </label>
+          <div id="cpStaffCommWrap" class="flex flex-wrap items-center gap-1.5 opacity-40">
+            <input id="cpStaffName" type="text" placeholder="員工姓名" class="v-input w-24 px-2 py-1 text-xs font-semibold" />
+            <input id="cpStaffCommPct" type="number" min="0" max="100" step="0.5" value="5" oninput="recalcCreatePoolSummary()" class="v-input-emerald num w-16 px-2 py-1 text-center font-mono text-xs font-black" />
+            <span class="font-mono text-xs font-bold text-emerald-400">%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 區塊 4：從卡牌資產庫挑選獎品卡 -->
+    <div class="rounded-xl border border-borderline bg-obsidian/70 p-3.5 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-xs font-extrabold text-white sm:text-sm">從卡牌資產庫挑選獎品卡</h3>
+        <span id="cpAvailableCount" class="num rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">在庫可選：0 張</span>
       </div>
 
-      <!-- 手風琴 POOL 列表 -->
-      <div id="poolsListContainer" class="space-y-3.5"></div>
+      <div class="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        <div class="w-full lg:w-72">
+          <input id="cpCardSearch" type="text" oninput="renderCreatePoolPicker()" placeholder="搜尋卡牌編號或備註..." class="v-input w-full px-3 py-2 text-xs placeholder-slate-500" />
+        </div>
+        <div id="cpGradeChips" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <div id="cpVisualGrid" class="mt-3 grid max-h-72 grid-cols-2 gap-2.5 overflow-y-auto rounded-xl border border-borderline bg-obsidian p-2.5 sm:grid-cols-3 lg:grid-cols-4"></div>
+
+      <div class="mt-3.5 rounded-xl border border-emerald-500/30 bg-cardbg p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-2.5">
+          <h4 class="text-xs font-black text-emerald-400">已選入本 POOL 獎品清單</h4>
+          <div id="cpCartMetrics" class="num flex flex-wrap items-center gap-2.5 font-mono text-[11px] font-bold text-slate-200">
+            <span>已選 <strong class="text-purple-400">0</strong> 張</span>
+            <span>| 投入卡牌總成本 <strong class="text-emerald-400">HK$ 0</strong></span>
+            <span>| 推算回本抽數 <strong class="text-gold-400">0</strong> 抽</span>
+          </div>
+        </div>
+        <div id="cpSelectedCartList" class="mt-2.5 space-y-2"></div>
+      </div>
+    </div>
+
+    <div class="flex justify-end">
+      <button type="button" onclick="confirmCreatePool()" class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-emerald-500 px-5 py-3 text-xs font-black text-white shadow-lg shadow-purple-600/25 transition hover:opacity-95 sm:w-auto">正式開立福袋 POOL</button>
+    </div>
+  </div>
+</div>
+
+
+      <!-- C. POOL 追蹤清單篩選列 -->
+<div class="flex flex-col justify-between gap-2.5 rounded-2xl border border-borderline bg-cardbg p-3.5 lg:flex-row lg:items-center">
+  <div class="flex flex-wrap items-center gap-1.5">
+    <button type="button" id="poolSfActive" onclick="setPoolStatusFilter('active')" class="rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-black text-obsidian transition">進行中</button>
+    <button type="button" id="poolSfPendingPayout" onclick="setPoolStatusFilter('pending_payout')" class="rounded-xl border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:text-white">待收款（數期中）</button>
+    <button type="button" id="poolSfCompleted" onclick="setPoolStatusFilter('completed')" class="rounded-xl border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white">已收款入帳</button>
+    <button type="button" id="poolSfAll" onclick="setPoolStatusFilter('ALL')" class="rounded-xl border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-400 transition hover:text-white">全部狀態</button>
+  </div>
+
+  <div id="poolVenueFilterPills" class="flex flex-wrap items-center gap-1.5"></div>
+</div>
+
+<!-- 手風琴 POOL 列表 -->
+<div id="poolsListContainer" class="mt-3.5 space-y-2.5"></div>
+
     </section>
 
     <!-- =================================================================== -->
     <!-- 分頁 4：🔄 Trade Card 管理                                           -->
     <!-- =================================================================== -->
     <section id="view-trade" class="hidden space-y-6">
-      <div class="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        <div class="panel p-4 sm:p-5">
-          <div class="text-[11px] font-semibold text-slate-400">Trading 總營業額 (HK$)</div>
-          <div id="tradeKpiRev" class="num mt-1.5 font-mono text-xl font-black text-white sm:text-2xl">HK$ 0</div>
-        </div>
-        <div class="panel p-4 sm:p-5">
-          <div class="text-[11px] font-semibold text-slate-400">出卡總成本 (HK$)</div>
-          <div id="tradeKpiCost" class="num mt-1.5 font-mono text-xl font-black text-slate-300 sm:text-2xl">HK$ 0</div>
-        </div>
-        <div class="panel p-4 sm:p-5">
-          <div class="text-[11px] font-semibold text-slate-400">Trading 總淨利潤 (HK$)</div>
-          <div id="tradeKpiProfit" class="num mt-1.5 font-mono text-xl font-black text-emerald-400 sm:text-2xl">+HK$ 0</div>
-        </div>
-        <div class="panel p-4 sm:p-5">
-          <div class="text-[11px] font-semibold text-slate-400">成交宗數</div>
-          <div id="tradeKpiCount" class="num mt-1.5 font-mono text-xl font-black text-purple-400 sm:text-2xl">0 宗</div>
-        </div>
+      <div class="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+  <div class="panel p-3.5 sm:p-4">
+    <div class="text-[11px] font-semibold text-slate-400">Trading 總營業額 (HK$)</div>
+    <div id="tradeKpiRev" class="num mt-1 font-mono text-lg font-black text-white sm:text-xl">HK$ 0</div>
+  </div>
+  <div class="panel p-3.5 sm:p-4">
+    <div class="text-[11px] font-semibold text-slate-400">出卡總成本 (HK$)</div>
+    <div id="tradeKpiCost" class="num mt-1 font-mono text-lg font-black text-slate-300 sm:text-xl">HK$ 0</div>
+  </div>
+  <div class="panel p-3.5 sm:p-4">
+    <div class="text-[11px] font-semibold text-slate-400">Trading 總淨利潤 (HK$)</div>
+    <div id="tradeKpiProfit" class="num mt-1 font-mono text-lg font-black text-emerald-400 sm:text-xl">+HK$ 0</div>
+  </div>
+  <div class="panel p-3.5 sm:p-4">
+    <div class="text-[11px] font-semibold text-slate-400">成交宗數</div>
+    <div id="tradeKpiCount" class="num mt-1 font-mono text-lg font-black text-purple-400 sm:text-xl">0 宗</div>
+  </div>
+</div>
+
+
+      <div class="panel p-4 sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-borderline pb-3.5">
+    <div>
+      <h2 class="text-sm font-extrabold text-white sm:text-base">新增 Trade Card 交易（源頭：卡牌資產庫）</h2>
+      <p class="mt-0.5 text-[11px] text-slate-400">選擇在庫卡牌進行散卡出售，或以卡換卡自動將新卡登記入庫</p>
+    </div>
+    <div class="flex flex-wrap gap-1 rounded-xl border border-borderline bg-obsidian p-1">
+      <button type="button" id="tradeModeSaleBtn" onclick="setTradeMode('sale')" class="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-black text-obsidian transition">散卡出售</button>
+      <button type="button" id="tradeModeSwapBtn" onclick="setTradeMode('swap')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 transition hover:text-white">以卡換卡（補差價）</button>
+      <button type="button" id="tradeModeBuybackBtn" onclick="setTradeMode('buyback')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 transition hover:text-white">散卡回收</button>
+    </div>
+  </div>
+
+  <!-- 模式 1：散卡出售 -->
+  <div id="tradePanelSale" class="mt-4 space-y-3.5">
+    <div class="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
+      <div class="space-y-2 lg:col-span-6">
+        <label for="saleCardSearch" class="block text-xs font-semibold text-slate-300">搜尋並選擇在庫卡牌</label>
+        <input id="saleCardSearch" type="text" oninput="renderTradeSelectOptions()" placeholder="篩選編號 / 備註..." class="v-input w-full px-3 py-2 text-xs" />
+        <select id="saleCardSelect" onchange="onSaleCardChange()" class="v-input w-full px-3 py-2 text-xs font-bold"></select>
+        <div id="saleCardPreview" class="hidden items-center gap-3 rounded-xl border border-borderline bg-obsidian p-2.5"></div>
       </div>
 
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderline pb-4">
+      <div class="space-y-3 lg:col-span-6">
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <h2 class="text-base font-extrabold text-white">🔄 新增 Trade Card 交易（源頭：卡牌資產庫）</h2>
-            <p class="mt-0.5 text-xs text-slate-400">選擇在庫卡牌進行散卡出售，或以卡換卡自動將新卡登記入庫。</p>
+            <label for="salePriceInput" class="mb-1 block text-xs font-semibold text-emerald-400">出售價 (HK$)</label>
+            <input id="salePriceInput" type="number" min="0" step="any" placeholder="0" oninput="previewTradeSaleProfit()" class="v-input-emerald num w-full px-3 py-2 font-mono text-sm font-black" />
           </div>
-          <div class="flex gap-1.5 rounded-xl border border-borderline bg-obsidian p-1">
-            <button type="button" id="tradeModeSaleBtn" onclick="setTradeMode('sale')" class="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-black text-obsidian transition">💰 散卡出售</button>
-            <button type="button" id="tradeModeSwapBtn" onclick="setTradeMode('swap')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">🔄 以卡換卡 (補差價)</button>
-            <button type="button" id="tradeModeBuybackBtn" onclick="setTradeMode('buyback')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">♻️ 散卡回收</button>
-          </div>
-        </div>
-
-        <!-- 模式 1：散卡出售 -->
-        <div id="tradePanelSale" class="mt-5 space-y-4">
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div class="space-y-2.5 lg:col-span-6">
-              <label for="saleCardSearch" class="block text-xs font-semibold text-slate-300">搜尋並選擇在庫卡牌</label>
-              <input id="saleCardSearch" type="text" oninput="renderTradeSelectOptions()" placeholder="🔍 篩選編號 / 備註..." class="v-input w-full px-3 py-2 text-xs" />
-              <select id="saleCardSelect" onchange="onSaleCardChange()" class="v-input w-full px-3.5 py-2.5 text-sm font-bold"></select>
-              <div id="saleCardPreview" class="hidden items-center gap-3 rounded-xl border border-borderline bg-obsidian p-3"></div>
-            </div>
-            <div class="space-y-3.5 lg:col-span-6">
-              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label for="salePriceInput" class="mb-1.5 block text-xs font-semibold text-emerald-400">出售價 (HK$)</label>
-                  <input id="salePriceInput" type="number" min="0" step="any" placeholder="0" oninput="previewTradeSaleProfit()" class="v-input-emerald num w-full px-3.5 py-2.5 font-mono text-base font-black" />
-                </div>
-                <div>
-                  <label for="saleBuyerInput" class="mb-1.5 block text-xs font-semibold text-slate-300">買家 / 備註</label>
-                  <input id="saleBuyerInput" type="text" placeholder="如：Carousell 旺角交收 / IG 熟客" class="v-input w-full px-3.5 py-2.5 text-sm" />
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                <div>
-                  <div class="text-[11px] font-semibold text-emerald-300">本筆出售預估淨利潤</div>
-                  <div id="saleProfitPreview" class="num font-mono text-xl font-black text-emerald-400">+HK$ 0</div>
-                </div>
-                <button type="button" onclick="confirmTradeSale()" class="rounded-xl bg-emerald-500 px-6 py-2.5 text-xs font-black text-obsidian shadow-lg shadow-emerald-500/20 hover:bg-emerald-400">✅ 確認出售並入帳</button>
-              </div>
-            </div>
+          <div>
+            <label for="saleBuyerInput" class="mb-1 block text-xs font-semibold text-slate-300">買家 / 備註</label>
+            <input id="saleBuyerInput" type="text" placeholder="如：Carousell 旺角交收 / IG 熟客" class="v-input w-full px-3 py-2 text-xs" />
           </div>
         </div>
 
-        <!-- 模式 2：以卡換卡 -->
-        <div id="tradePanelSwap" class="mt-5 hidden space-y-4">
-          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div class="space-y-2.5 rounded-xl border border-borderline bg-obsidian p-4 lg:col-span-5">
-              <div class="text-xs font-extrabold text-purple-300">選擇換出的在庫卡牌（我們給出）</div>
-              <input id="swapCardSearch" type="text" oninput="renderTradeSelectOptions()" placeholder="🔍 篩選在庫卡號..." class="v-input w-full px-3 py-2 text-xs" />
-              <select id="swapOutCardSelect" onchange="onSwapOutCardChange()" class="v-input w-full px-3.5 py-2.5 text-sm font-bold"></select>
-              <div id="swapOutCardPreview" class="hidden items-center gap-3 rounded-xl border border-borderline bg-cardbg p-3"></div>
-            </div>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
+          <div>
+            <div class="text-[11px] font-semibold text-emerald-300">本筆出售預估淨利潤</div>
+            <div id="saleProfitPreview" class="num font-mono text-lg font-black text-emerald-400 sm:text-xl">+HK$ 0</div>
+          </div>
+          <button type="button" onclick="confirmTradeSale()" class="rounded-xl bg-emerald-500 px-5 py-2 text-xs font-black text-obsidian shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">確認出售並入帳</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            <div class="space-y-3.5 rounded-xl border border-borderline bg-obsidian p-4 lg:col-span-7">
-              <div class="text-xs font-extrabold text-emerald-400">換入新卡資料（自動入庫為「在庫中」）</div>
-              <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div class="col-span-2">
-                  <label class="mb-1 block text-[11px] font-semibold text-slate-300">換入新卡編號</label>
-                  <input id="swapInNumber" type="text" placeholder="如：199/165" class="v-input w-full px-3 py-2 font-mono text-xs font-bold" />
-                </div>
-                <div>
-                  <label class="mb-1 block text-[11px] font-semibold text-slate-300">評級</label>
-                  <select id="swapInGrade" class="v-input w-full px-2.5 py-2 text-xs font-bold">
-                    <option value="PSA 10">PSA 10</option>
-                    <option value="PSA 9">PSA 9</option>
-                    <option value="BGS 9.5">BGS 9.5</option>
-                    <option value="裸卡">裸卡</option>
-                    <option value="其他">其他</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="mb-1 block text-[11px] font-semibold text-purple-400">估算市價 (HK$)</label>
-                  <input id="swapInMarket" type="number" min="0" step="any" placeholder="0" oninput="previewTradeSwap()" class="v-input-purple num w-full px-3 py-2 font-mono text-xs font-bold" />
-                </div>
-              </div>
+  <!-- 模式 2：以卡換卡 -->
+  <div id="tradePanelSwap" class="mt-4 hidden space-y-3.5">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div class="space-y-2 rounded-xl border border-borderline bg-obsidian p-3.5 lg:col-span-5">
+        <div class="text-xs font-extrabold text-purple-300">選擇換出的在庫卡牌（我們給出）</div>
+        <input id="swapCardSearch" type="text" oninput="renderTradeSelectOptions()" placeholder="篩選在庫卡號..." class="v-input w-full px-3 py-1.5 text-xs" />
+        <select id="swapOutCardSelect" onchange="onSwapOutCardChange()" class="v-input w-full px-3 py-2 text-xs font-bold"></select>
+        <div id="swapOutCardPreview" class="hidden items-center gap-3 rounded-xl border border-borderline bg-cardbg p-2.5"></div>
+      </div>
 
-              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label class="mb-1 block text-[11px] font-semibold text-gold-400">現金差價 (HK$，正數=收客人現金 / 負數=我補現金)</label>
-                  <input id="swapCashDiff" type="number" step="any" value="0" oninput="previewTradeSwap()" class="v-input-gold num w-full px-3 py-2 font-mono text-xs font-bold" />
-                </div>
-                <div>
-                  <label class="mb-1 block text-[11px] font-semibold text-slate-300">備註（選填）</label>
-                  <input id="swapNotes" type="text" placeholder="如：旺角面交補差價" class="v-input w-full px-3 py-2 text-xs" />
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-500/35 bg-purple-500/10 p-3.5">
-                <div>
-                  <div class="text-[11px] font-semibold text-purple-300">本筆換卡帳面淨盈虧（新卡估值 + 差價 − 舊卡成本）</div>
-                  <div id="swapProfitPreview" class="num font-mono text-lg font-black text-emerald-400">+HK$ 0</div>
-                </div>
-                <button type="button" onclick="confirmTradeSwap()" class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-black text-white shadow-lg shadow-purple-600/20 hover:bg-purple-500">🔄 確認換卡並入庫</button>
-              </div>
-            </div>
+      <div class="space-y-3 rounded-xl border border-borderline bg-obsidian p-3.5 lg:col-span-7">
+        <div class="text-xs font-extrabold text-emerald-400">換入新卡資料（自動入庫為「在庫中」）</div>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+          <div class="sm:col-span-2">
+            <label for="swapInNumber" class="mb-1 block text-[11px] font-semibold text-slate-300">換入新卡編號</label>
+            <input id="swapInNumber" type="text" placeholder="如：199/165" class="v-input w-full px-3 py-1.5 font-mono text-xs" />
+          </div>
+          <div>
+            <label for="swapInGrade" class="mb-1 block text-[11px] font-semibold text-slate-300">評級</label>
+            <select id="swapInGrade" class="v-input w-full px-2.5 py-1.5 text-xs font-bold">
+              <option value="PSA 10">PSA 10</option>
+              <option value="PSA 9">PSA 9</option>
+              <option value="BGS 9.5">BGS 9.5</option>
+              <option value="裸卡">裸卡</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div>
+            <label for="swapInMarket" class="mb-1 block text-[11px] font-semibold text-purple-400">估算市價 (HK$)</label>
+            <input id="swapInMarket" type="number" min="0" step="any" placeholder="0" oninput="previewTradeSwap()" class="v-input-purple num w-full px-3 py-1.5 font-mono text-xs" />
           </div>
         </div>
 
-        <!-- 模式 3：散卡回收（直接入庫「在庫中」並直接扣可用現金流） -->
-        <div id="tradePanelBuyback" class="mt-5 hidden space-y-4">
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
-            <div class="md:col-span-3">
-              <label for="buybackNumber" class="mb-1.5 block text-xs font-semibold text-slate-300">卡牌編號／名稱</label>
-              <input id="buybackNumber" type="text" placeholder="例如：227/S-P 或 見返り美人皮卡丘" class="v-input w-full px-3.5 py-2.5 font-mono text-sm font-bold placeholder-slate-500" />
-            </div>
-            <div class="md:col-span-3">
-              <label for="buybackGrade" class="mb-1.5 block text-xs font-semibold text-slate-300">評級</label>
-              <select id="buybackGrade" class="v-input w-full px-3.5 py-2.5 text-sm font-bold">
-                <option value="PSA 10">PSA 10</option>
-                <option value="PSA 9">PSA 9</option>
-                <option value="BGS 9.5">BGS 9.5</option>
-                <option value="裸卡">裸卡</option>
-                <option value="其他">其他</option>
-              </select>
-            </div>
-            <div class="md:col-span-3">
-              <label for="buybackCost" class="mb-1.5 block text-xs font-semibold text-emerald-400">買入成本 / 回收金額 (HK$)</label>
-              <input id="buybackCost" type="number" min="0" step="any" placeholder="0" class="v-input-emerald num w-full px-3.5 py-2.5 font-mono text-sm font-extrabold placeholder-emerald-500/40" />
-            </div>
-            <div class="md:col-span-3">
-              <label for="buybackMarket" class="mb-1.5 block text-xs font-semibold text-purple-400">當下市價 (HK$)</label>
-              <input id="buybackMarket" type="number" min="0" step="any" placeholder="0" class="v-input-purple num w-full px-3.5 py-2.5 font-mono text-sm font-extrabold placeholder-purple-400/40" />
-            </div>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div>
+            <label for="swapCashDiff" class="mb-1 block text-[11px] font-semibold text-gold-400">現金差價（HK$，正數=收客人現金 / 負數=我補現金）</label>
+            <input id="swapCashDiff" type="number" step="any" value="0" oninput="previewTradeSwap()" class="v-input-gold num w-full px-3 py-1.5 font-mono text-xs" />
+          </div>
+          <div>
+            <label for="swapNotes" class="mb-1 block text-[11px] font-semibold text-slate-300">備註（選填）</label>
+            <input id="swapNotes" type="text" placeholder="如：旺角面交補差價" class="v-input w-full px-3 py-1.5 text-xs" />
+          </div>
+        </div>
 
-            <div class="md:col-span-6">
-              <label class="mb-1.5 block text-xs font-semibold text-slate-300">上傳卡片圖片</label>
-              <div
-                id="buybackDropzone"
-                onclick="document.getElementById('buybackImgFile').click()"
-                ondragover="handleDragOver(event, 'buybackDropzone')"
-                ondragleave="handleDragLeave(event, 'buybackDropzone')"
-                ondrop="handleDrop(event, 'buyback', 'buybackDropzone')"
-                class="flex min-h-[84px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-borderline bg-inputbg px-4 py-3 transition hover:border-emerald-400/60"
-              >
-                <div class="flex items-center gap-3">
-                  <img id="buybackImgPreview" src="" alt="卡片預覽" class="hidden h-16 w-12 shrink-0 rounded-lg border border-borderline object-cover" />
-                  <div id="buybackImgPlaceholder" class="flex h-14 w-11 shrink-0 items-center justify-center rounded-lg border border-borderline bg-cardbg text-lg">🖼️</div>
-                  <div>
-                    <div class="text-xs font-bold text-slate-200">點擊上傳、拖放圖片，或直接按 <span class="font-mono text-emerald-400">⌘V / Ctrl+V</span> 貼上截圖</div>
-                    <div class="mt-0.5 text-[11px] text-slate-500">自動壓縮為輕量縮圖儲存在本機</div>
-                  </div>
-                </div>
-                <button type="button" id="buybackClearImgBtn" onclick="event.stopPropagation(); clearTempImage('buyback')" class="hidden shrink-0 rounded-lg border border-borderline bg-white/5 px-2.5 py-1.5 text-[11px] font-bold text-slate-300 hover:text-rose-400">清除</button>
-              </div>
-            </div>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-purple-500/35 bg-purple-500/10 p-3">
+          <div>
+            <div class="text-[11px] font-semibold text-purple-300">本筆換卡帳面淨盈虧（新卡估值 + 差價 − 舊卡成本）</div>
+            <div id="swapProfitPreview" class="num font-mono text-base font-black text-emerald-400 sm:text-lg">+HK$ 0</div>
+          </div>
+          <button type="button" onclick="confirmTradeSwap()" class="rounded-xl bg-purple-600 px-4 py-2 text-xs font-black text-white shadow-lg shadow-purple-600/20 transition hover:bg-purple-500">確認換卡並入庫</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            <div class="flex flex-col justify-between md:col-span-6">
-              <div>
-                <label for="buybackNotes" class="mb-1.5 block text-xs font-semibold text-slate-300">備註（例如卡號）</label>
-                <input id="buybackNotes" type="text" placeholder="例如：卡號 / 散卡回收" class="v-input w-full px-3.5 py-2.5 text-sm placeholder-slate-500" />
-              </div>
-              <div class="mt-4 flex items-center justify-end gap-2.5">
-                <button type="button" onclick="clearBuybackForm()" class="rounded-xl border border-borderline bg-obsidian px-5 py-2.5 text-xs font-bold text-slate-300 hover:bg-white/5">清空表單</button>
-                <button type="button" onclick="confirmTradeBuyback()" class="rounded-xl bg-amber-500 px-6 py-2.5 text-xs font-black text-obsidian shadow-lg shadow-amber-500/20 hover:bg-amber-400">♻️ 確認散卡回收並扣現金</button>
-              </div>
+  <!-- 模式 3：散卡回收 -->
+  <div id="tradePanelBuyback" class="mt-4 hidden space-y-3.5">
+    <div class="grid grid-cols-1 gap-3.5 md:grid-cols-12">
+      <div class="md:col-span-3">
+        <label for="buybackNumber" class="mb-1 block text-xs font-semibold text-slate-300">卡牌編號 / 名稱</label>
+        <input id="buybackNumber" type="text" placeholder="例如：227/S-P 或 見返美人皮卡丘" class="v-input w-full px-3 py-2 font-mono text-xs font-bold placeholder-slate-500" />
+      </div>
+      <div class="md:col-span-3">
+        <label for="buybackGrade" class="mb-1 block text-xs font-semibold text-slate-300">評級</label>
+        <select id="buybackGrade" class="v-input w-full px-3 py-2 text-xs font-bold">
+          <option value="PSA 10">PSA 10</option>
+          <option value="PSA 9">PSA 9</option>
+          <option value="BGS 9.5">BGS 9.5</option>
+          <option value="裸卡">裸卡</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="md:col-span-3">
+        <label for="buybackCost" class="mb-1 block text-xs font-semibold text-emerald-400">買入成本 / 回收金額 (HK$)</label>
+        <input id="buybackCost" type="number" min="0" step="any" placeholder="0" class="v-input-emerald num w-full px-3 py-2 font-mono text-xs font-extrabold placeholder-emerald-500/40" />
+      </div>
+      <div class="md:col-span-3">
+        <label for="buybackMarket" class="mb-1 block text-xs font-semibold text-purple-400">當下市價 (HK$)</label>
+        <input id="buybackMarket" type="number" min="0" step="any" placeholder="0" class="v-input-purple num w-full px-3 py-2 font-mono text-xs font-extrabold placeholder-purple-400/40" />
+      </div>
+
+      <div class="md:col-span-6">
+        <label class="mb-1 block text-xs font-semibold text-slate-300">上傳卡片圖片</label>
+        <div
+          id="buybackDropzone"
+          onclick="document.getElementById('buybackImgFile').click()"
+          ondragover="handleDragOver(event, 'buybackDropzone')"
+          ondragleave="handleDragLeave(event, 'buybackDropzone')"
+          ondrop="handleDrop(event, 'buyback', 'buybackDropzone')"
+          class="flex min-h-[76px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-borderline bg-inputbg px-3.5 py-2.5 transition hover:border-emerald-400/60"
+        >
+          <div class="flex items-center gap-3">
+            <img id="buybackImgPreview" src="" alt="卡片預覽" class="hidden h-14 w-11 shrink-0 rounded-lg border border-borderline object-cover" />
+            <div id="buybackImgPlaceholder" class="flex h-14 w-11 shrink-0 items-center justify-center rounded-lg border border-borderline bg-cardbg text-base">IMG</div>
+            <div>
+              <div class="text-xs font-bold text-slate-200">點擊上傳、拖放圖片，或直接按 <span class="font-mono text-emerald-400">⌘V / Ctrl+V</span> 貼上截圖</div>
+              <div class="mt-0.5 text-[11px] text-slate-500">自動壓縮為輕量縮圖儲存在本機</div>
             </div>
           </div>
+          <button type="button" id="buybackClearImgBtn" onclick="event.stopPropagation(); clearTempImage('buyback')" class="hidden shrink-0 rounded-lg border border-borderline bg-white/5 px-2 py-1 text-[11px] font-bold text-slate-300 hover:text-rose-400">清除</button>
         </div>
       </div>
 
-      <div class="panel p-5 sm:p-6">
-        <div class="border-b border-borderline pb-3.5">
-          <h2 class="text-base font-extrabold text-white">📋 Trading 歷史交易紀錄</h2>
+      <div class="flex flex-col justify-between md:col-span-6">
+        <div>
+          <label for="buybackNotes" class="mb-1 block text-xs font-semibold text-slate-300">備註（例如卡號）</label>
+          <input id="buybackNotes" type="text" placeholder="例如：卡號 / 散卡回收" class="v-input w-full px-3 py-2 text-xs placeholder-slate-500" />
         </div>
-        <div id="tradeHistoryContainer" class="mt-4 space-y-2.5"></div>
+        <div class="mt-3 flex items-center justify-end gap-2">
+          <button type="button" onclick="clearBuybackForm()" class="rounded-xl border border-borderline bg-obsidian px-4 py-2 text-xs font-bold text-slate-300 hover:bg-white/5">清空表單</button>
+          <button type="button" onclick="confirmTradeBuyback()" class="rounded-xl bg-amber-500 px-5 py-2 text-xs font-black text-obsidian shadow-lg shadow-amber-500/20 transition hover:bg-amber-400">確認散卡回收並扣現金</button>
+        </div>
       </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="panel p-4 sm:p-5">
+  <div class="border-b border-borderline pb-3">
+    <h2 class="text-sm font-extrabold text-white sm:text-base">Trading 歷史交易紀錄</h2>
+  </div>
+  <div id="tradeHistoryContainer" class="mt-3 space-y-2.5"></div>
+</div>
+
     </section>
 
        <!-- =================================================================== -->
     <!-- 分頁 5：👤 員工佣金/ 店鋪佣金                                      -->
     <!-- =================================================================== -->
     <section id="view-commissions" class="hidden space-y-6">
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-col justify-between gap-3 border-b border-borderline pb-4 lg:flex-row lg:items-center">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base font-extrabold text-white">👤 員工佣金/ 店鋪佣金</h2>
-              <span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">埋數不預扣員佣 · 手動出糧歸零</span>
-            </div>
-            <p class="mt-0.5 text-xs text-slate-400">每個 POOL 埋數時唔會預先扣走員工佣金，成條淨數打落可用現金流；呢度按員工名分開顯示「現時未出糧佣金」、「按月明細」同「長期累積佣金」，手動出糧後未出糧歸零並扣可用現金流。</p>
-          </div>
-          <div class="num rounded-xl border border-gold-500/35 bg-gold-500/10 px-3.5 py-2 font-mono text-xs font-black text-gold-400">
-            全場現時未出糧員工佣金：<span id="staffTotalUnpaidBadge" class="text-white">HK$ 0</span>
-          </div>
+        <div class="panel p-4 sm:p-5">
+    <div class="flex flex-col justify-between gap-2.5 border-b border-borderline pb-3.5 lg:flex-row lg:items-center">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-extrabold text-white sm:text-base">員工佣金/ 店舖佣金</h2>
+          <span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">埋數不預扣員佣・手動出糧歸零</span>
         </div>
-
-        <div id="staffCommissionContainer" class="mt-4 space-y-4"></div>
+        <p class="mt-0.5 text-[11px] text-slate-400">每個 POOL 埋數時唔會預先扣走員工佣金，成條淨數打落可用現金流；呢度按員工名分開顯示「現時未出糧佣金」、「按月明細」同「長期累積佣金」，手動出糧後未出糧歸零並扣可用現金流。</p>
       </div>
-
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3.5">
-          <div>
-            <h3 class="text-base font-extrabold text-white">🏪 店舖佣金明細</h3>
-            <p class="mt-0.5 text-xs text-slate-400">按 POOL 顯示各場地／店舖佣金金額。</p>
-          </div>
-          <div class="num font-mono text-xs font-black text-purple-300">
-            累計店舖佣金：<span id="storeCommTotalBadge" class="text-white">HK$ 0</span>
-          </div>
-        </div>
-        <div id="storeCommissionContainer" class="mt-4"></div>
+      <div class="num shrink-0 rounded-xl border border-gold-500/35 bg-gold-500/10 px-3 py-1.5 font-mono text-xs font-black text-gold-400">
+        全場現時未出糧員工佣金：<span id="staffTotalUnpaidBadge" class="text-white">HK$ 0</span>
       </div>
+    </div>
+
+    <div id="staffCommissionContainer" class="mt-3.5 space-y-3.5"></div>
+  </div>
+
+  <div class="panel p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
+      <div>
+        <h3 class="text-sm font-extrabold text-white">店舖佣金明細</h3>
+        <p class="mt-0.5 text-[11px] text-slate-400">按 POOL 顯示各場地 / 店舖佣金金額。</p>
+      </div>
+      <div class="num font-mono text-xs font-black text-purple-300">
+        累計店舖佣金：<span id="storeCommTotalBadge" class="text-white">HK$ 0</span>
+      </div>
+    </div>
+    <div id="storeCommissionContainer" class="mt-3"></div>
+  </div>
+
     </section>
 
     <section id="view-ledger" class="hidden space-y-6">
-      <div class="rounded-2xl border border-purple-500/35 bg-gradient-to-r from-purple-500/15 via-cardbg to-emerald-500/15 p-4 text-xs leading-relaxed text-slate-200">
-        <strong class="text-purple-300">📌 交易流水資料來源：</strong>
-        本表自動彙總 4 大來源的所有現金流入與流出：
-        <span class="font-bold text-emerald-400">🎴 卡牌資產庫</span>、
-        <span class="font-bold text-sky-400">🔄 Trade Card</span>、
-        <span class="font-bold text-purple-400">🎰 福袋 POOL</span>、
-        <span class="font-bold text-gold-400">✍️ 手動雜項</span>。
-      </div>
+        <div class="rounded-xl border border-purple-500/35 bg-gradient-to-r from-purple-500/15 via-cardbg to-emerald-500/15 p-3.5 text-xs leading-relaxed text-slate-200">
+    <strong class="text-purple-300">交易流水資料來源：</strong>
+    本表自動彙總 4 大來源的所有現金流入與流出：
+    <span class="font-bold text-emerald-400">卡牌資產庫</span>、
+    <span class="font-bold text-sky-400">Trade Card</span>、
+    <span class="font-bold text-purple-400">福袋 POOL</span>、
+    <span class="font-bold text-gold-400">手動雜項</span>。
+  </div>
 
-      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">總現金流入 (HK$)</div>
-          <div id="ledgerTotalIn" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">+HK$ 0</div>
-        </div>
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">總現金流出 (HK$)</div>
-          <div id="ledgerTotalOut" class="num mt-1.5 font-mono text-2xl font-black text-rose-400">-HK$ 0</div>
-        </div>
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">淨現金流 (HK$)</div>
-          <div id="ledgerNetCash" class="num mt-1.5 font-mono text-2xl font-black text-white">HK$ 0</div>
-        </div>
+  <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+    <div class="panel p-3.5 sm:p-4">
+      <div class="text-[11px] font-semibold text-slate-400">總現金流入 (HK$)</div>
+      <div id="ledgerTotalIn" class="num mt-1 font-mono text-xl font-black text-emerald-400">+HK$ 0</div>
+    </div>
+    <div class="panel p-3.5 sm:p-4">
+      <div class="text-[11px] font-semibold text-slate-400">總現金流出 (HK$)</div>
+      <div id="ledgerTotalOut" class="num mt-1 font-mono text-xl font-black text-rose-400">-HK$ 0</div>
+    </div>
+    <div class="panel p-3.5 sm:p-4">
+      <div class="text-[11px] font-semibold text-slate-400">淨現金流 (HK$)</div>
+      <div id="ledgerNetCash" class="num mt-1 font-mono text-xl font-black text-white">HK$ 0</div>
+    </div>
+  </div>
+
       </div>
 
       <!-- 手動雜項收支表單 -->
-      <div class="panel p-5 sm:p-6">
-        <h3 class="text-sm font-extrabold text-white">✍️ 新增手動雜項收支（格仔舖租金 / 評級費 / 卡套耗材）</h3>
-        <div class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-12">
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-[10px] text-slate-400">日期</label>
-            <input id="manualDate" type="date" class="v-input w-full px-2.5 py-2 font-mono text-xs" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-[10px] text-slate-400">類型</label>
-            <select id="manualFlowType" class="v-input w-full px-2.5 py-2 text-xs font-bold">
-              <option value="expense">💸 支出 (-)</option>
-              <option value="income">💰 收入 (+)</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-[10px] text-slate-400">分類</label>
-            <select id="manualCategory" class="v-input w-full px-2.5 py-2 text-xs font-bold">
-              <option value="格仔舖租金">格仔舖租金</option>
-              <option value="評級費">評級費</option>
-              <option value="卡套耗材">卡套耗材</option>
-              <option value="其他收支">其他收支</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-[10px] text-slate-400">金額 (HK$)</label>
-            <input id="manualAmount" type="number" min="0" step="any" placeholder="0" class="v-input num w-full px-3 py-2 font-mono text-xs font-bold" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-[10px] text-slate-400">備註</label>
-            <input id="manualNote" type="text" placeholder="項目說明" class="v-input w-full px-3 py-2 text-xs" />
-          </div>
-          <div class="flex items-end sm:col-span-2">
-            <button type="button" onclick="addManualLedger()" class="w-full rounded-xl bg-gold-500 px-3 py-2 text-xs font-black text-obsidian hover:bg-gold-400">+ 新增紀錄</button>
-          </div>
-        </div>
+        <div class="panel p-4 sm:p-5">
+    <h3 class="text-sm font-extrabold text-white">新增手動雜項收支（格仔舖租金 / 評級費 / 卡套耗材）</h3>
+    <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+      <div class="sm:col-span-2">
+        <label for="manualDate" class="mb-1 block text-[11px] font-semibold text-slate-400">日期</label>
+        <input id="manualDate" type="date" class="v-input w-full px-2.5 py-1.5 font-mono text-xs" />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="manualFlowType" class="mb-1 block text-[11px] font-semibold text-slate-400">類型</label>
+        <select id="manualFlowType" class="v-input w-full px-2.5 py-1.5 text-xs font-bold">
+          <option value="expense">支出 (−)</option>
+          <option value="income">收入 (+)</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="manualCategory" class="mb-1 block text-[11px] font-semibold text-slate-400">分類</label>
+        <select id="manualCategory" class="v-input w-full px-2.5 py-1.5 text-xs font-bold">
+          <option value="格仔舖租金">格仔舖租金</option>
+          <option value="評級費">評級費</option>
+          <option value="卡套耗材">卡套耗材</option>
+          <option value="其他收支">其他收支</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="manualAmount" class="mb-1 block text-[11px] font-semibold text-slate-400">金額 (HK$)</label>
+        <input id="manualAmount" type="number" min="0" step="any" placeholder="0" class="v-input num w-full px-2.5 py-1.5 font-mono text-xs font-bold" />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="manualNote" class="mb-1 block text-[11px] font-semibold text-slate-400">備註</label>
+        <input id="manualNote" type="text" placeholder="項目說明" class="v-input w-full px-2.5 py-1.5 text-xs" />
+      </div>
+      <div class="flex items-end sm:col-span-2">
+        <button type="button" onclick="addManualLedger()" class="w-full rounded-xl bg-gold-500 px-3 py-1.5 text-xs font-black text-obsidian transition hover:bg-gold-400">+ 新增紀錄</button>
+      </div>
+    </div>
+  </div>
+
       </div>
 
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderline pb-4">
-          <h3 class="text-base font-extrabold text-white">🧾 現金流水明細表</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-lf="ALL" onclick="setLedgerFilter('ALL')" class="ledger-f-btn rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-extrabold text-white">全部來源</button>
-            <button type="button" data-lf="inventory" onclick="setLedgerFilter('inventory')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-400">🎴 卡牌資產庫</button>
-            <button type="button" data-lf="trade" onclick="setLedgerFilter('trade')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-400">🔄 Trade Card</button>
-            <button type="button" data-lf="pool" onclick="setLedgerFilter('pool')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-400">🎰 福袋 POOL</button>
-            <button type="button" data-lf="manual" onclick="setLedgerFilter('manual')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-400">✍️ 手動雜項</button>
-          </div>
-        </div>
-
-        <div class="mt-4 overflow-x-auto">
-          <table class="w-full min-w-[640px] border-collapse text-left text-xs">
-            <thead>
-              <tr class="border-b border-borderline text-[11px] text-slate-400">
-                <th class="py-2.5 pr-3 font-semibold">日期</th>
-                <th class="py-2.5 pr-3 font-semibold">來源</th>
-                <th class="py-2.5 pr-3 font-semibold">項目摘要</th>
-                <th class="py-2.5 pr-3 font-semibold">類型</th>
-                <th class="py-2.5 pr-3 text-right font-semibold">金額 (HK$)</th>
-                <th class="py-2.5 text-right font-semibold">操作</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerTableBody" class="divide-y divide-borderline/60"></tbody>
-          </table>
-        </div>
+        <div class="panel p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-borderline pb-3">
+      <h3 class="text-sm font-extrabold text-white">現金流水明細表</h3>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-lf="ALL" onclick="setLedgerFilter('ALL')" class="ledger-f-btn rounded-lg bg-purple-600 px-2.5 py-1 text-xs font-extrabold text-white">全部來源</button>
+        <button type="button" data-lf="inventory" onclick="setLedgerFilter('inventory')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-2.5 py-1 text-xs font-bold text-slate-400">卡牌資產庫</button>
+        <button type="button" data-lf="trade" onclick="setLedgerFilter('trade')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-2.5 py-1 text-xs font-bold text-slate-400">Trade Card</button>
+        <button type="button" data-lf="pool" onclick="setLedgerFilter('pool')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-2.5 py-1 text-xs font-bold text-slate-400">福袋 POOL</button>
+        <button type="button" data-lf="manual" onclick="setLedgerFilter('manual')" class="ledger-f-btn rounded-lg border border-borderline bg-obsidian px-2.5 py-1 text-xs font-bold text-slate-400">手動雜項</button>
       </div>
+    </div>
+
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full min-w-[640px] border-collapse text-left text-xs">
+        <thead>
+          <tr class="border-b border-borderline text-[11px] text-slate-400">
+            <th class="py-2 pr-3 font-semibold">日期</th>
+            <th class="py-2 pr-3 font-semibold">來源</th>
+            <th class="py-2 pr-3 font-semibold">項目摘要</th>
+            <th class="py-2 pr-3 font-semibold">類型</th>
+            <th class="py-2 pr-3 text-right font-semibold">金額 (HK$)</th>
+            <th class="py-2 text-right font-semibold">操作</th>
+          </tr>
+        </thead>
+        <tbody id="ledgerTableBody" class="divide-y divide-borderline/60"></tbody>
+      </table>
+    </div>
+  </div>
+
     </section>
 
   </main>
