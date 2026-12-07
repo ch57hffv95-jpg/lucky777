@@ -9478,11 +9478,11 @@ async function saveState() {
       const storeCommPct = Math.max(0, Number(pool.storeCommPct ?? 5));
       const storeCommCost = storeCommEnabled ? Math.round(drawRevenue * (storeCommPct / 100)) : 0;
 
-            const hasStaffName = Boolean(String(pool.staffName || '').trim());
-      const staffCommEnabled = Boolean(pool.staffCommEnabled) || hasStaffName || pool.status === 'completed';
-      const staffName = String(pool.staffName || '').trim() || (staffCommEnabled ? '員工' : '');
-      const staffCommPct = Math.max(0, Number(pool.staffCommPct ?? 5)) || 5;
+                  const staffCommEnabled = Boolean(pool.staffCommEnabled);
+      const staffName = String(pool.staffName || '').trim();
+      const staffCommPct = staffCommEnabled ? Math.max(0, Number(pool.staffCommPct ?? 5)) : 0;
       const staffCommCost = staffCommEnabled ? Math.round(drawRevenue * (staffCommPct / 100)) : 0;
+
 
       const staffCommPaid = Boolean(pool.staffCommPaid);
 
