@@ -9632,7 +9632,7 @@ async function saveState() {
       const storeBadge = document.getElementById('storeCommTotalBadge');
       if (!container) return;
 
-      const staffMap = new Map();
+            const staffMap = new Map();
       let storeTotal = 0;
       const storeLines = [];
 
@@ -9651,13 +9651,22 @@ async function saveState() {
           });
         }
 
-        if (!m.staffCommEnabled) continue;
+        const isSettled = pool.status === 'completed';
+        if (!m.staffCommEnabled && !isSettled) continue;
 
-        const nameKey = m.staffName || '未命名員工';
+        const nameKey = String(m.staffName || pool.staffName || '').trim() || '未命名員工';
+        const effectivePct = m.staffCommEnabled ? m.staffCommPct : (Number(pool.staffCommPct) || 5);
+        const commAmt = m.staffCommEnabled
+          ? m.staffCommCost
+          : Math.round(m.drawRevenue * (effectivePct / 100));
+
+        const isPendingCollection = isSettled && !pool.cashReceived && pool.payoutStatus !== 'paid' && !pool.settledAt;
+
         if (!staffMap.has(nameKey)) {
           staffMap.set(nameKey, {
             staffName: nameKey,
             longTermEarned: 0,
+            pendingCollectionTotal: 0,
             paidOutTotal: 0,
             unpaidTotal: 0,
             monthMap: new Map(),
@@ -9666,10 +9675,12 @@ async function saveState() {
         }
 
         const rec = staffMap.get(nameKey);
-        const commAmt = m.staffCommCost;
         const monthKey = String(pool.completedAt || pool.createdAt || todayISO()).slice(0, 7);
 
         rec.longTermEarned += commAmt;
+        if (isPendingCollection) {
+          rec.pendingCollectionTotal += commAmt;
+        }
 
         if (!rec.monthMap.has(monthKey)) {
           rec.monthMap.set(monthKey, { month: monthKey, earned: 0, poolCount: 0 });
@@ -9684,10 +9695,11 @@ async function saveState() {
           location: pool.location,
           monthKey,
           status: pool.status,
+          isPendingCollection,
           soldDraws: m.soldDraws,
           totalDraws: m.totalDraws,
           drawRevenue: m.drawRevenue,
-          commPct: m.staffCommPct,
+          commPct: effectivePct,
           commAmount: commAmt
         });
       }
@@ -9701,7 +9713,6 @@ async function saveState() {
         rec.unpaidTotal = Math.max(0, rec.longTermEarned - paidOut);
         grandTotalUnpaid += rec.unpaidTotal;
       }
-
       if (unpaidBadge) unpaidBadge.textContent = fmtHKD(grandTotalUnpaid);
       if (storeBadge) storeBadge.textContent = fmtHKD(storeTotal);
 
@@ -9714,7 +9725,7 @@ async function saveState() {
       } else {
         const staffList = Array.from(staffMap.values()).sort((a, b) => b.unpaidTotal - a.unpaidTotal || b.longTermEarned - a.longTermEarned);
 
-        container.innerHTML = staffList.map(st => {
+                container.innerHTML = staffList.map(st => {
           const monthsSorted = Array.from(st.monthMap.values()).sort((a, b) => b.month.localeCompare(a.month));
           const monthsHtml = monthsSorted.map(mo => `
             <div class="rounded-xl border border-borderline bg-cardbg px-3.5 py-2.5">
@@ -9728,9 +9739,11 @@ async function saveState() {
 
           const linesHtml = st.poolLines.map(line => {
             const isDone = line.status === 'completed';
-            const statusBadge = isDone
-              ? `<span class="rounded-md bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold text-purple-300">🏁 已埋數</span>`
-              : `<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">🟢 進行中</span>`;
+            const statusBadge = line.isPendingCollection
+              ? `<span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">⏳ 待收款 · 未收款</span>`
+              : isDone
+                ? `<span class="rounded-md bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold text-purple-300">🏁 已埋數</span>`
+                : `<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">🟢 進行中</span>`;
 
             return `
               <tr class="hover:bg-white/[0.02]">
@@ -9757,6 +9770,7 @@ async function saveState() {
                     <div class="flex flex-wrap items-center gap-2">
                       <h3 class="text-sm font-black text-white sm:text-base">${escHtml(st.staffName)}</h3>
                       <span class="rounded bg-cardbg px-2 py-0.5 font-mono text-[10px] font-bold text-slate-400">共 ${st.poolLines.length} 個 POOL</span>
+                      ${st.pendingCollectionTotal > 0 ? `<span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-amber-300">⏳ 待收款：${fmtHKD(st.pendingCollectionTotal)}</span>` : ''}
                     </div>
                     <div class="num mt-0.5 font-mono text-[11px] text-slate-400">
                       已手動出糧：<strong class="text-emerald-300">${fmtHKD(st.paidOutTotal)}</strong>
@@ -9813,6 +9827,7 @@ async function saveState() {
             </div>
           `;
         }).join('');
+
       }
 
       if (storeContainer) {
