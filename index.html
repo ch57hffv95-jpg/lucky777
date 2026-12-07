@@ -341,26 +341,27 @@
           <div id="kpiPendingPayoutHint" class="num mt-1 font-mono text-[10px] font-bold text-amber-300">⏳ 數期中待收款：HK$ 0（未到帳）</div>
           <div id="kpiUnsettledPoolHint" class="num mt-0.5 font-mono text-[10px] font-semibold text-slate-400">🎰 進行中 POOL 暫計：HK$ 0</div>
         </div>
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">累計總營業額 (HK$)</div>
-          <div id="kpiTotalRev" class="num mt-1.5 font-mono text-2xl font-black text-white">HK$ 0</div>
-          <div class="mt-1 text-[11px] text-slate-500">Trading 成交額 ＋ 福袋 POOL 抽獎流水</div>
-        </div>
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">總成本與抽佣支出 (HK$)</div>
-          <div id="kpiTotalCostComm" class="num mt-1.5 font-mono text-2xl font-black text-rose-400">HK$ 0</div>
-          <div id="kpiMonthlyRentSub" class="num mt-1 font-mono text-[11px] text-slate-400">已手動記帳場地租金 HK$ 0</div>
-        </div>
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">累計總淨利潤 / ROI%</div>
-          <div id="kpiTotalProfit" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">+HK$ 0</div>
-          <div id="kpiTotalMargin" class="num mt-1 font-mono text-xs font-bold text-emerald-400">綜合回報率 0.0%</div>
-        </div>
-        <div class="panel p-5">
-          <div class="text-xs font-semibold text-slate-400">總在庫資產估算市值 (HK$)</div>
-          <div id="kpiStockMarket" class="num mt-1.5 font-mono text-2xl font-black text-purple-400">HK$ 0</div>
-          <div id="kpiStockCount" class="num mt-1 font-mono text-[11px] text-slate-400">總成本 HK$ 0 · 0 張在庫</div>
-        </div>
+              <div class="panel p-5">
+        <div class="text-xs font-semibold text-slate-400">本月總利潤 (HK$)</div>
+        <div id="kpiMonthProfit" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">HK$ 0</div>
+        <div id="kpiMonthProfitSub" class="mt-1 text-[11px] text-slate-500">Trading 已賣出 ＋ POOL 結算淨利</div>
+      </div>
+      <div class="panel p-5">
+        <div class="text-xs font-semibold text-slate-400">固定成本 &amp; 抽佣 (HK$)</div>
+        <div id="kpiFixedCostComm" class="num mt-1.5 font-mono text-2xl font-black text-rose-400">HK$ 0</div>
+        <div id="kpiMonthlyRentSub" class="num mt-1 text-[11px] text-slate-500">場地租金 ＋ 店舖/員工佣金</div>
+      </div>
+      <div class="panel p-5">
+        <div class="text-xs font-semibold text-slate-400">累計總淨利潤 (HK$)</div>
+        <div id="kpiTotalProfit" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">+HK$ 0</div>
+        <div id="kpiTotalMargin" class="num mt-1 text-xs font-bold text-emerald-400">Trading 已賣出 ＋ POOL 淨利</div>
+      </div>
+      <div class="panel p-5">
+        <div class="text-xs font-semibold text-slate-400">總在庫資產估算市值 (HK$)</div>
+        <div id="kpiStockMarket" class="num mt-1.5 font-mono text-2xl font-black text-purple-400">HK$ 0</div>
+        <div id="kpiStockCount" class="num mt-1 text-[11px] text-slate-400">總成本 HK$ 0 · 0 張在庫</div>
+      </div>
+
       </div>
 
 
@@ -10030,19 +10031,37 @@ const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet
         cfUnsettledNoteEl.textContent = `🎰 進行中未埋數：${unsettledPoolCount} 池 (${fmtSignedHKD(unsettledPoolCash)})`;
       }
 
-      document.getElementById('kpiTotalRev').textContent = fmtHKD(totalRev);
-      document.getElementById('kpiTotalCostComm').textContent = fmtHKD(totalCostAndComm);
-      document.getElementById('kpiMonthlyRentSub').textContent = `已手動記帳場地租金 ${fmtHKD(loggedRentExpense)}`;
+          const combinedRealizedProfit = Number(tradeProfit || 0) + Number(poolProfit || 0);
+    const mpEl = document.getElementById('kpiMonthProfit');
+    if (mpEl) {
+      mpEl.textContent = fmtSignedHKD(combinedRealizedProfit);
+      mpEl.className = `num mt-1.5 font-mono text-2xl font-black ${combinedRealizedProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+    const mpSubEl = document.getElementById('kpiMonthProfitSub');
+    if (mpSubEl) {
+      mpSubEl.textContent = `Trading ${fmtSignedHKD(tradeProfit || 0)} · POOL ${fmtSignedHKD(poolProfit || 0)}`;
+    }
 
-      const tpEl = document.getElementById('kpiTotalProfit');
-      tpEl.textContent = fmtSignedHKD(totalProfit);
-      tpEl.className = `num mt-1.5 font-mono text-2xl font-black ${totalProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      const tmEl = document.getElementById('kpiTotalMargin');
-      tmEl.textContent = `綜合 ROI ${totalRoi >= 0 ? '+' : ''}${totalRoi.toFixed(1)}%`;
-      tmEl.className = `num mt-1 font-mono text-xs font-bold ${totalProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    const fixedAndRent = Number(loggedRentExpense || 0);
+    const fccEl = document.getElementById('kpiFixedCostComm');
+    if (fccEl) {
+      fccEl.textContent = fmtHKD(fixedAndRent);
+    }
+    const rentSubEl = document.getElementById('kpiMonthlyRentSub');
+    if (rentSubEl) {
+      rentSubEl.textContent = `已手動記帳場地租金 ${fmtHKD(loggedRentExpense || 0)}`;
+    }
 
-      document.getElementById('kpiStockMarket').textContent = fmtHKD(inStockMarket);
-      document.getElementById('kpiStockCount').textContent = `總成本 ${fmtHKD(inStockCost)} · ${inStock.length} 張在庫`;
+    const tpEl = document.getElementById('kpiTotalProfit');
+    tpEl.textContent = fmtSignedHKD(combinedRealizedProfit);
+    tpEl.className = `num mt-1.5 font-mono text-2xl font-black ${combinedRealizedProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    const tmEl = document.getElementById('kpiTotalMargin');
+    tmEl.textContent = `Trading 已賣出 ＋ POOL 淨利`;
+    tmEl.className = `num mt-1 text-xs font-bold ${combinedRealizedProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+    document.getElementById('kpiStockMarket').textContent = fmtHKD(inStockMarket);
+    document.getElementById('kpiStockCount').textContent = `總成本 ${fmtHKD(inStockCost)} · ${inStock.length} 張在庫`;
+
 
       const revTradePct = totalRev > 0 ? Math.round((tradeRev / totalRev) * 100) : 0;
       const revPoolPct = totalRev > 0 ? (100 - revTradePct) : 0;
