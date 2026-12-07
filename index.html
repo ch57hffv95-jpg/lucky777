@@ -317,14 +317,14 @@
 
 
       <!-- 5 大主分頁導覽 -->
-      <nav class="flex gap-1.5 overflow-x-auto rounded-xl border border-borderline bg-obsidian p-1">
-        <button type="button" id="tab-dashboard" onclick="switchTab('dashboard')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">📊 總覽儀表板</button>
-        <button type="button" id="tab-inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🎴 卡牌資產庫</button>
-        <button type="button" id="tab-pools" onclick="switchTab('pools')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🎰 福袋 POOL 管理</button>
-                <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🔄 Trade Card 管理</button>
-        <button type="button" id="tab-commissions" onclick="switchTab('commissions')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">👤 員工佣金/ 店鋪佣金</button>
-        <button type="button" id="tab-ledger" onclick="switchTab('ledger')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🧾 交易流水紀錄</button>
-      </nav>
+      <nav class="flex gap-1.5 overflow-x-auto rounded-xl border border-borderline bg-obsidian/90 p-1.5">
+  <button type="button" id="tab-dashboard" onclick="switchTab('dashboard')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">總覽</button>
+  <button type="button" id="tab-inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">卡牌庫</button>
+  <button type="button" id="tab-pools" onclick="switchTab('pools')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">福袋 POOL</button>
+  <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">Trade Card</button>
+  <button type="button" id="tab-commissions" onclick="switchTab('commissions')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">佣金</button>
+  <button type="button" id="tab-ledger" onclick="switchTab('ledger')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">流水</button>
+</nav>
     </div>
   </header>
 
@@ -338,36 +338,38 @@
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
       <!-- 頂部 5 張核心 KPI（含獨立「可用現金流」欄位） -->
-      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-5">
-        <div class="panel relative overflow-hidden border-emerald-500/45 bg-gradient-to-br from-emerald-500/[0.12] via-cardbg to-cardbg p-5 shadow-lg shadow-emerald-500/10">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-emerald-300">💵 可用現金流 (HK$)</span>
-            <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-black text-emerald-300">已確認收款</span>
-          </div>
-          <div id="kpiAvailableCash" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">HK$ 0</div>
-          <div id="kpiPendingPayoutHint" class="num mt-1 font-mono text-[10px] font-bold text-amber-300">⏳ 數期中待收款：HK$ 0（未到帳）</div>
-          <div id="kpiUnsettledPoolHint" class="num mt-0.5 font-mono text-[10px] font-semibold text-slate-400">🎰 進行中 POOL 暫計：HK$ 0</div>
-        </div>
-              <div class="panel p-5">
-        <div class="text-xs font-semibold text-slate-400">本月總利潤 (HK$)</div>
-        <div id="kpiMonthProfit" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">HK$ 0</div>
-        <div id="kpiMonthProfitSub" class="mt-1 text-[11px] text-slate-500">Trading 已賣出 ＋ POOL 結算淨利</div>
-      </div>
-      <div class="panel p-5">
-        <div class="text-xs font-semibold text-slate-400">固定成本 &amp; 抽佣 (HK$)</div>
-        <div id="kpiFixedCostComm" class="num mt-1.5 font-mono text-2xl font-black text-rose-400">HK$ 0</div>
-        <div id="kpiMonthlyRentSub" class="num mt-1 text-[11px] text-slate-500">場地租金 ＋ 店舖/員工佣金</div>
-      </div>
-      <div class="panel p-5">
-        <div class="text-xs font-semibold text-slate-400">累計總淨利潤 (HK$)</div>
-        <div id="kpiTotalProfit" class="num mt-1.5 font-mono text-2xl font-black text-emerald-400">+HK$ 0</div>
-        <div id="kpiTotalMargin" class="num mt-1 text-xs font-bold text-emerald-400">Trading 已賣出 ＋ POOL 淨利</div>
-      </div>
-      <div class="panel p-5">
-        <div class="text-xs font-semibold text-slate-400">總在庫資產估算市值 (HK$)</div>
-        <div id="kpiStockMarket" class="num mt-1.5 font-mono text-2xl font-black text-purple-400">HK$ 0</div>
-        <div id="kpiStockCount" class="num mt-1 text-[11px] text-slate-400">總成本 HK$ 0 · 0 張在庫</div>
-      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+  <div class="panel relative overflow-hidden border-emerald-500/45 bg-gradient-to-br from-emerald-500/[0.12] via-cardbg to-cardbg p-4 shadow-lg shadow-emerald-500/10">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-extrabold text-emerald-300">可用現金流 (HK$)</span>
+      <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-black text-emerald-300">已確認收款</span>
+    </div>
+    <div id="kpiAvailableCash" class="num mt-2 font-mono text-2xl font-black text-emerald-400">HK$ 0</div>
+    <div id="kpiPendingPayoutHint" class="num mt-1.5 font-mono text-[10px] font-bold text-amber-300">數期中待收款：HK$ 0 (未到帳)</div>
+    <div id="kpiUnsettledPoolHint" class="num mt-0.5 font-mono text-[10px] font-semibold text-slate-400">進行中 POOL 暫計：HK$ 0</div>
+  </div>
+  <div class="panel p-4">
+    <div class="text-xs font-semibold text-slate-400">本月總利潤 (HK$)</div>
+    <div id="kpiMonthProfit" class="num mt-2 font-mono text-2xl font-black text-emerald-400">HK$ 0</div>
+    <div id="kpiMonthProfitSub" class="mt-1.5 text-[11px] text-slate-400">Trading 已賣出 + POOL 結算淨利</div>
+  </div>
+  <div class="panel p-4">
+    <div class="text-xs font-semibold text-slate-400">固定成本 &amp; 抽佣 (HK$)</div>
+    <div id="kpiFixedCostComm" class="num mt-2 font-mono text-2xl font-black text-rose-400">HK$ 0</div>
+    <div id="kpiMonthlyRentSub" class="mt-1.5 text-[11px] text-slate-400">場地租金 + 店舖/員工佣金</div>
+  </div>
+  <div class="panel p-4">
+    <div class="text-xs font-semibold text-slate-400">累計總淨利潤 (HK$)</div>
+    <div id="kpiTotalProfit" class="num mt-2 font-mono text-2xl font-black text-emerald-400">+HK$ 0</div>
+    <div id="kpiTotalMargin" class="mt-1.5 text-xs font-bold text-emerald-400">Trading 已賣出 + POOL 淨利</div>
+  </div>
+  <div class="panel p-4">
+    <div class="text-xs font-semibold text-slate-400">總在庫資產估算市值 (HK$)</div>
+    <div id="kpiStockMarket" class="num mt-2 font-mono text-2xl font-black text-purple-400">HK$ 0</div>
+    <div id="kpiStockCount" class="mt-1.5 font-mono text-[11px] text-slate-400">總成本 HK$ 0 · 0 張在庫</div>
+  </div>
+</div>
+
 
       </div>
 
