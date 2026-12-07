@@ -314,7 +314,8 @@
         <button type="button" id="tab-dashboard" onclick="switchTab('dashboard')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">📊 總覽儀表板</button>
         <button type="button" id="tab-inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🎴 卡牌資產庫</button>
         <button type="button" id="tab-pools" onclick="switchTab('pools')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🎰 福袋 POOL 管理</button>
-        <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🔄 Trade Card 管理</button>
+                <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🔄 Trade Card 管理</button>
+        <button type="button" id="tab-commissions" onclick="switchTab('commissions')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">👤 員工佣金/ 店鋪佣金</button>
         <button type="button" id="tab-ledger" onclick="switchTab('ledger')" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-extrabold transition">🧾 交易流水紀錄</button>
       </nav>
     </div>
@@ -361,27 +362,7 @@
           <div id="kpiStockCount" class="num mt-1 font-mono text-[11px] text-slate-400">總成本 HK$ 0 · 0 張在庫</div>
         </div>
       </div>
-<div class="panel border-amber-500/30 p-4 sm:p-5">
-  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <h2 class="text-sm font-extrabold text-white sm:text-base">🤝 抽佣分帳明細（已埋數待分佣金）</h2>
-      <span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-amber-300">獨立於可用現金流</span>
-    </div>
-    <div class="text-[11px] text-slate-400">按下「完結 POOL 並埋數」即鎖定打入，不計入公司可用現金流</div>
-  </div>
-  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-    <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
-      <div class="text-[11px] font-semibold text-slate-400">👤 員工抽佣（已埋數）</div>
-      <div id="kpiSettledStaffComm" class="num mt-1 font-mono text-xl font-black text-amber-300">HK$ 0</div>
-      <div class="mt-0.5 text-[10px] text-slate-500">需分發予員工之抽佣金額</div>
-    </div>
-    <div class="rounded-xl border border-borderline bg-obsidian p-3.5">
-      <div class="text-[11px] font-semibold text-slate-400">🏪 店舖抽佣（已埋數）</div>
-      <div id="kpiSettledStoreComm" class="num mt-1 font-mono text-xl font-black text-amber-300">HK$ 0</div>
-      <div class="mt-0.5 text-[10px] text-slate-500">需分發予格仔舖／店舖之抽佣金額</div>
-    </div>
-  </div>
-</div>
+
 
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
       <div class="panel border-emerald-500/30 p-5 sm:p-6">
@@ -1098,9 +1079,41 @@
       </div>
     </section>
 
+       <!-- =================================================================== -->
+    <!-- 分頁 5：👤 員工佣金/ 店鋪佣金                                      -->
     <!-- =================================================================== -->
-    <!-- 分頁 5：🧾 交易流水紀錄                                              -->
-    <!-- =================================================================== -->
+    <section id="view-commissions" class="hidden space-y-6">
+      <div class="panel p-5 sm:p-6">
+        <div class="flex flex-col justify-between gap-3 border-b border-borderline pb-4 lg:flex-row lg:items-center">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-extrabold text-white">👤 員工佣金/ 店鋪佣金</h2>
+              <span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">埋數不預扣員佣 · 手動出糧歸零</span>
+            </div>
+            <p class="mt-0.5 text-xs text-slate-400">每個 POOL 埋數時唔會預先扣走員工佣金，成條淨數打落可用現金流；呢度按員工名分開顯示「現時未出糧佣金」、「按月明細」同「長期累積佣金」，手動出糧後未出糧歸零並扣可用現金流。</p>
+          </div>
+          <div class="num rounded-xl border border-gold-500/35 bg-gold-500/10 px-3.5 py-2 font-mono text-xs font-black text-gold-400">
+            全場現時未出糧員工佣金：<span id="staffTotalUnpaidBadge" class="text-white">HK$ 0</span>
+          </div>
+        </div>
+
+        <div id="staffCommissionContainer" class="mt-4 space-y-4"></div>
+      </div>
+
+      <div class="panel p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3.5">
+          <div>
+            <h3 class="text-base font-extrabold text-white">🏪 店舖佣金明細</h3>
+            <p class="mt-0.5 text-xs text-slate-400">按 POOL 顯示各場地／店舖佣金金額。</p>
+          </div>
+          <div class="num font-mono text-xs font-black text-purple-300">
+            累計店舖佣金：<span id="storeCommTotalBadge" class="text-white">HK$ 0</span>
+          </div>
+        </div>
+        <div id="storeCommissionContainer" class="mt-4"></div>
+      </div>
+    </section>
+
     <section id="view-ledger" class="hidden space-y-6">
       <div class="rounded-2xl border border-purple-500/35 bg-gradient-to-r from-purple-500/15 via-cardbg to-emerald-500/15 p-4 text-xs leading-relaxed text-slate-200">
         <strong class="text-purple-300">📌 交易流水資料來源：</strong>
@@ -9491,12 +9504,12 @@ async function saveState() {
 
          const totalPutInMarket = entries.reduce((s, e) => s + Number(e.cardMarketPrice ?? e.cardCost ?? 0), 0);
 
-   // 客人拎走卡不扣可用現金流；現金流只計回卡、AR回收、店佣及員佣
-   const cashExpense = buybackCashTotal + arTotalCost + storeCommCost + staffCommCost;
+     // 員工佣金唔預先喺 POOL 現金流扣除，改為獨立累積及手動出糧時扣可用現金流
+   const cashExpense = buybackCashTotal + arTotalCost + storeCommCost;
    const cashNetProfit = drawRevenue - cashExpense;
 
-   // 帳面總支出與盈利（包含客人領取卡成本，方便清楚列明 Pool 盈利）
-   const totalExpense = takenLossCost + cashExpense;
+   // 帳面總支出與盈利（包含客人領取卡成本與員佣，方便清楚列明 Pool 盈利）
+   const totalExpense = takenLossCost + cashExpense + staffCommCost;
    const netProfit = drawRevenue - totalExpense;
 
    const progressPct = Math.min(100, Math.round((soldDraws / totalDraws) * 100));
@@ -9520,11 +9533,12 @@ async function saveState() {
     // =========================================================================
     // 8. 分頁切換與全局重繪
     // =========================================================================
-    function switchTab(tab) {
+        function switchTab(tab) {
       activeTab = tab;
-      ['dashboard', 'inventory', 'pools', 'trade', 'ledger'].forEach(t => {
+      ['dashboard', 'inventory', 'pools', 'trade', 'commissions', 'ledger'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tab-${t}`);
+        if (!view || !btn) return;
         if (t === tab) {
           view.classList.remove('hidden');
           btn.className = 'tab-btn shrink-0 rounded-lg bg-gradient-to-r from-purple-600 to-emerald-500 px-3.5 py-2 text-xs font-black text-white shadow-md transition';
@@ -9535,6 +9549,7 @@ async function saveState() {
       });
       renderAll();
     }
+
 
     function jumpToInventoryFilter(statusLabel) {
       invFilter = statusLabel;
@@ -9548,13 +9563,10 @@ async function saveState() {
       syncPoolStatusFilterUI();
     }
 
-    function jumpToStaffCommissionSummary() {
-      switchTab('dashboard');
-      setTimeout(() => {
-        const el = document.getElementById('staffCommissionSection');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
+        function jumpToStaffCommissionSummary() {
+      switchTab('commissions');
     }
+
 
     function renderAll() {
       renderVenueUI();
@@ -9585,162 +9597,258 @@ async function saveState() {
       );
     }
 
+        function payStaffCommission(staffName, amount) {
+      const payAmt = Math.max(0, Math.round(Number(amount || 0)));
+      if (payAmt <= 0) {
+        showToast('此員工現時冇未出糧佣金', 'warn');
+        return;
+      }
+      askConfirm(
+        '💸 確認手動出糧畀員工',
+        `確認已派發佣金 ${fmtHKD(payAmt)} 畀「${staffName}」？確認後會將佢現時未出糧佣金歸零，並從「💵 可用現金流」扣除 ${fmtHKD(payAmt)} 及寫入交易流水紀錄（長期累積佣金會繼續保留）。`,
+        () => {
+          const cleanName = String(staffName || '未命名員工').trim();
+          state.ledger.unshift({
+            id: `led-${Date.now()}`,
+            date: todayISO(),
+            source: 'manual',
+            title: `員工佣金出糧：${cleanName}`,
+            sub: '手動出糧結算（未出糧歸零）',
+            flowType: 'expense',
+            amount: payAmt,
+            refId: `staff-payout:${cleanName}`
+          });
+          saveState();
+          renderAll();
+          showToast(`💸 已出糧 ${fmtHKD(payAmt)} 畀「${cleanName}」，未出糧已歸零！`, 'success');
+        }
+      );
+    }
+
     function renderStaffCommissionSummary() {
       const container = document.getElementById('staffCommissionContainer');
       const unpaidBadge = document.getElementById('staffTotalUnpaidBadge');
+      const storeContainer = document.getElementById('storeCommissionContainer');
+      const storeBadge = document.getElementById('storeCommTotalBadge');
       if (!container) return;
 
-      // 依員工名稱分組，但嚴格逐個 POOL 獨立計算（該 POOL 實際抽獎流水 × 該期員工佣金 %）
       const staffMap = new Map();
-      let grandTotalUnpaid = 0;
+      let storeTotal = 0;
+      const storeLines = [];
 
       for (const pool of state.pools) {
         const m = calcPoolMetrics(pool);
+
+        if (m.storeCommEnabled && m.storeCommCost > 0) {
+          storeTotal += m.storeCommCost;
+          storeLines.push({
+            poolName: pool.name,
+            location: pool.location,
+            status: pool.status,
+            drawRevenue: m.drawRevenue,
+            commPct: m.storeCommPct,
+            commAmount: m.storeCommCost
+          });
+        }
+
         if (!m.staffCommEnabled) continue;
 
         const nameKey = m.staffName || '未命名員工';
         if (!staffMap.has(nameKey)) {
           staffMap.set(nameKey, {
             staffName: nameKey,
-            settledTotal: 0,
-            activeTotal: 0,
-            combinedTotal: 0,
+            longTermEarned: 0,
+            paidOutTotal: 0,
             unpaidTotal: 0,
+            monthMap: new Map(),
             poolLines: []
           });
         }
 
         const rec = staffMap.get(nameKey);
-        const commAmt = m.staffCommCost; // 已按單一 POOL 流水 × 該 POOL 百分比計算
-        const isCompleted = pool.status === 'completed';
+        const commAmt = m.staffCommCost;
+        const monthKey = String(pool.completedAt || pool.createdAt || todayISO()).slice(0, 7);
 
-        if (isCompleted) rec.settledTotal += commAmt;
-        else rec.activeTotal += commAmt;
+        rec.longTermEarned += commAmt;
 
-        rec.combinedTotal += commAmt;
-        if (!m.staffCommPaid) {
-          rec.unpaidTotal += commAmt;
-          grandTotalUnpaid += commAmt;
+        if (!rec.monthMap.has(monthKey)) {
+          rec.monthMap.set(monthKey, { month: monthKey, earned: 0, poolCount: 0 });
         }
+        const mRec = rec.monthMap.get(monthKey);
+        mRec.earned += commAmt;
+        mRec.poolCount += 1;
 
         rec.poolLines.push({
           poolId: pool.id,
           poolName: pool.name,
           location: pool.location,
+          monthKey,
           status: pool.status,
           soldDraws: m.soldDraws,
           totalDraws: m.totalDraws,
           drawRevenue: m.drawRevenue,
           commPct: m.staffCommPct,
-          commAmount: commAmt,
-          isPaid: m.staffCommPaid
+          commAmount: commAmt
         });
       }
 
+      let grandTotalUnpaid = 0;
+      for (const [nameKey, rec] of staffMap.entries()) {
+        const paidOut = state.ledger
+          .filter(l => l.flowType === 'expense' && l.refId === `staff-payout:${nameKey}`)
+          .reduce((s, l) => s + Number(l.amount || 0), 0);
+        rec.paidOutTotal = paidOut;
+        rec.unpaidTotal = Math.max(0, rec.longTermEarned - paidOut);
+        grandTotalUnpaid += rec.unpaidTotal;
+      }
+
       if (unpaidBadge) unpaidBadge.textContent = fmtHKD(grandTotalUnpaid);
+      if (storeBadge) storeBadge.textContent = fmtHKD(storeTotal);
 
       if (staffMap.size === 0) {
         container.innerHTML = `
           <div class="rounded-xl border border-dashed border-borderline py-8 text-center text-xs text-slate-500">
-            目前未有啟用「👤 員工佣金」的福袋 POOL，於開池或展開 POOL 時剔選「員工佣金」並填寫員工名稱及 % 即可自動彙總。
+            目前未有啟用「👤 員工佣金」的福袋 POOL，於開池或展開 POOL 時剔選「員工佣金」並填寫員工名稱及 % 即可自動累積。
           </div>
         `;
-        return;
-      }
+      } else {
+        const staffList = Array.from(staffMap.values()).sort((a, b) => b.unpaidTotal - a.unpaidTotal || b.longTermEarned - a.longTermEarned);
 
-      const staffList = Array.from(staffMap.values()).sort((a, b) => b.combinedTotal - a.combinedTotal);
+        container.innerHTML = staffList.map(st => {
+          const monthsSorted = Array.from(st.monthMap.values()).sort((a, b) => b.month.localeCompare(a.month));
+          const monthsHtml = monthsSorted.map(mo => `
+            <div class="rounded-xl border border-borderline bg-cardbg px-3.5 py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-purple-300">${escHtml(mo.month)}</span>
+                <span class="rounded bg-obsidian px-1.5 py-0.5 font-mono text-[10px] text-slate-400">${mo.poolCount} 個 POOL</span>
+              </div>
+              <div class="num mt-1 font-mono text-sm font-black text-white">${fmtHKD(mo.earned)}</div>
+            </div>
+          `).join('');
 
-      container.innerHTML = staffList.map(st => {
-        const linesHtml = st.poolLines.map(line => {
-          const isDone = line.status === 'completed';
-          const statusBadge = isDone
-            ? `<span class="rounded-md bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold text-purple-300">🏁 已完結埋數</span>`
-            : `<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">🟢 進行中</span>`;
+          const linesHtml = st.poolLines.map(line => {
+            const isDone = line.status === 'completed';
+            const statusBadge = isDone
+              ? `<span class="rounded-md bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold text-purple-300">🏁 已埋數</span>`
+              : `<span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">🟢 進行中</span>`;
+
+            return `
+              <tr class="hover:bg-white/[0.02]">
+                <td class="py-2.5 pr-3 align-middle">
+                  <div class="font-bold text-white">${escHtml(line.poolName)}</div>
+                  <div class="mt-0.5 text-[11px] text-slate-400">📍 ${escHtml(line.location)} · ${escHtml(line.monthKey)} · 已售 ${line.soldDraws}/${line.totalDraws} 抽</div>
+                </td>
+                <td class="py-2.5 pr-3 align-middle">${statusBadge}</td>
+                <td class="num py-2.5 pr-3 text-right align-middle font-mono text-xs text-slate-300">${fmtHKD(line.drawRevenue)}</td>
+                <td class="num py-2.5 pr-3 text-right align-middle font-mono text-xs font-bold text-purple-300">${line.commPct}%</td>
+                <td class="num py-2.5 text-right align-middle font-mono text-xs font-black text-emerald-400">${fmtHKD(line.commAmount)}</td>
+              </tr>
+            `;
+          }).join('');
 
           return `
-            <tr class="hover:bg-white/[0.02] ${line.isPaid ? 'opacity-65' : ''}">
-              <td class="py-2.5 pr-3 align-middle">
-                <div class="font-bold text-white">${escHtml(line.poolName)}</div>
-                <div class="mt-0.5 text-[11px] text-slate-400">📍 ${escHtml(line.location)} · 已售 ${line.soldDraws}/${line.totalDraws} 抽</div>
-              </td>
-              <td class="py-2.5 pr-3 align-middle">${statusBadge}</td>
-              <td class="num py-2.5 pr-3 text-right align-middle font-mono text-xs text-slate-300">${fmtHKD(line.drawRevenue)}</td>
-              <td class="num py-2.5 pr-3 text-right align-middle font-mono text-xs font-bold text-purple-300">${line.commPct}%</td>
-              <td class="num py-2.5 pr-3 text-right align-middle font-mono text-xs font-black text-emerald-400">${fmtHKD(line.commAmount)}</td>
-              <td class="py-2.5 text-right align-middle">
-                <button
-                  type="button"
-                  onclick="togglePoolStaffPaid('${line.poolId}')"
-                  class="rounded-lg border px-2.5 py-1.5 text-[11px] font-extrabold transition ${
-                    line.isPaid
-                      ? 'border-emerald-500/45 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
-                      : 'border-gold-500/45 bg-gold-500/15 text-gold-400 hover:bg-gold-500/25'
-                  }"
-                >
-                  ${line.isPaid ? '✅ 已出糧' : '✅ 標記已出糧'}
-                </button>
-              </td>
-            </tr>
+            <div class="rounded-2xl border border-borderline bg-obsidian p-4 sm:p-5">
+              <div class="flex flex-col justify-between gap-3 border-b border-borderline pb-3.5 lg:flex-row lg:items-center">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-sm font-black text-emerald-300">
+                    👤
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm font-black text-white sm:text-base">${escHtml(st.staffName)}</h3>
+                      <span class="rounded bg-cardbg px-2 py-0.5 font-mono text-[10px] font-bold text-slate-400">共 ${st.poolLines.length} 個 POOL</span>
+                    </div>
+                    <div class="num mt-0.5 font-mono text-[11px] text-slate-400">
+                      已手動出糧：<strong class="text-emerald-300">${fmtHKD(st.paidOutTotal)}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <div class="num grid grid-cols-2 gap-2.5 font-mono text-xs">
+                    <div class="rounded-xl border border-gold-500/45 bg-gold-500/10 px-3.5 py-2">
+                      <div class="text-[10px] font-bold text-gold-400">現時未出糧佣金</div>
+                      <div class="mt-0.5 text-sm font-black ${st.unpaidTotal > 0 ? 'text-white' : 'text-emerald-400'}">${fmtHKD(st.unpaidTotal)}</div>
+                    </div>
+                    <div class="rounded-xl border border-purple-500/35 bg-cardbg px-3.5 py-2">
+                      <div class="text-[10px] text-purple-300">長期累積佣金</div>
+                      <div class="mt-0.5 text-sm font-black text-purple-300">${fmtHKD(st.longTermEarned)}</div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="payStaffCommission('${escHtml(st.staffName).replace(/'/g, "\\'")}', ${st.unpaidTotal})"
+                    ${st.unpaidTotal <= 0 ? 'disabled' : ''}
+                    class="rounded-xl px-4 py-2.5 text-xs font-black transition ${
+                      st.unpaidTotal > 0
+                        ? 'bg-emerald-500 text-obsidian shadow-md shadow-emerald-500/20 hover:bg-emerald-400'
+                        : 'cursor-not-allowed border border-borderline bg-cardbg text-slate-500'
+                    }"
+                  >
+                    ${st.unpaidTotal > 0 ? '💸 手動出糧（歸零）' : '✅ 已清零'}
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-3.5">
+                <div class="mb-2 text-[11px] font-extrabold text-slate-300">📅 每月佣金分開明細</div>
+                <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">${monthsHtml}</div>
+              </div>
+
+              <div class="mt-4 overflow-x-auto">
+                <table class="w-full min-w-[580px] border-collapse text-left">
+                  <thead>
+                    <tr class="border-b border-borderline text-[11px] text-slate-400">
+                      <th class="py-2 pr-3 font-semibold">POOL 名稱 &amp; 場地</th>
+                      <th class="py-2 pr-3 font-semibold">狀態</th>
+                      <th class="py-2 pr-3 text-right font-semibold">該期抽獎流水</th>
+                      <th class="py-2 pr-3 text-right font-semibold">佣金 %</th>
+                      <th class="py-2 text-right font-semibold">本期佣金 (HK$)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-borderline/60">${linesHtml}</tbody>
+                </table>
+              </div>
+            </div>
           `;
         }).join('');
+      }
 
-        return `
-          <div class="rounded-2xl border border-borderline bg-obsidian p-4 sm:p-5">
-            <!-- 員工個人總結頂欄 -->
-            <div class="flex flex-col justify-between gap-3 border-b border-borderline pb-3.5 lg:flex-row lg:items-center">
-              <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-sm font-black text-emerald-300">
-                  👤
-                </div>
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="text-sm font-black text-white sm:text-base">${escHtml(st.staffName)}</h3>
-                    <span class="rounded bg-cardbg px-2 py-0.5 font-mono text-[10px] font-bold text-slate-400">負責 ${st.poolLines.length} 個 POOL</span>
-                  </div>
-                  <div class="num mt-0.5 font-mono text-[11px] text-gold-400">
-                    尚未出糧結欠：<strong class="font-black">${fmtHKD(st.unpaidTotal)}</strong>
-                  </div>
-                </div>
-              </div>
-
-    
-          <!-- 3 個獨立計算匯總數字 -->
-              <div class="num grid grid-cols-3 gap-2.5 font-mono text-xs">
-                <div class="rounded-xl border border-purple-500/30 bg-cardbg px-3 py-2">
-                  <div class="text-[10px] text-purple-300">已完結埋數應出</div>
-                  <div class="mt-0.5 text-sm font-black text-white">${fmtHKD(st.settledTotal)}</div>
-                </div>
-                <div class="rounded-xl border border-emerald-500/30 bg-cardbg px-3 py-2">
-                  <div class="text-[10px] text-emerald-300">進行中暫計佣金</div>
-                  <div class="mt-0.5 text-sm font-black text-emerald-400">${fmtHKD(st.activeTotal)}</div>
-                </div>
-                <div class="rounded-xl border border-gold-500/40 bg-gold-500/10 px-3 py-2">
-                  <div class="text-[10px] font-bold text-gold-400">夾埋總佣金</div>
-                  <div class="mt-0.5 text-sm font-black text-gold-400">${fmtHKD(st.combinedTotal)}</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 逐個 POOL 明細拆解表 -->
-            <div class="mt-3 overflow-x-auto">
-              <table class="w-full min-w-[640px] border-collapse text-left">
+      if (storeContainer) {
+        if (!storeLines.length) {
+          storeContainer.innerHTML = `<div class="rounded-xl border border-dashed border-borderline py-6 text-center text-xs text-slate-500">目前未有啟用「🏪 店舖抽佣」的 POOL。</div>`;
+        } else {
+          storeContainer.innerHTML = `
+            <div class="overflow-x-auto rounded-xl border border-borderline bg-obsidian p-3">
+              <table class="w-full min-w-[540px] border-collapse text-left text-xs">
                 <thead>
                   <tr class="border-b border-borderline text-[11px] text-slate-400">
-                    <th class="py-2 pr-3 font-semibold">POOL 名稱 &amp; 場地</th>
+                    <th class="py-2 pr-3 font-semibold">POOL &amp; 場地</th>
                     <th class="py-2 pr-3 font-semibold">狀態</th>
-                    <th class="py-2 pr-3 text-right font-semibold">該期抽獎流水</th>
-                    <th class="py-2 pr-3 text-right font-semibold">佣金 %</th>
-                    <th class="py-2 pr-3 text-right font-semibold">本期佣金 (HK$)</th>
-                    <th class="py-2 text-right font-semibold">出糧狀態</th>
+                    <th class="py-2 pr-3 text-right font-semibold">抽獎流水</th>
+                    <th class="py-2 pr-3 text-right font-semibold">店佣 %</th>
+                    <th class="py-2 text-right font-semibold">店舖佣金 (HK$)</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-borderline/60">${linesHtml}</tbody>
+                <tbody class="divide-y divide-borderline/60">
+                  ${storeLines.map(sl => `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-bold text-white">${escHtml(sl.poolName)} <span class="text-[11px] font-normal text-slate-400">· 📍 ${escHtml(sl.location)}</span></td>
+                      <td class="py-2.5 pr-3">${sl.status === 'completed' ? '<span class="rounded bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300">🏁 已埋數</span>' : '<span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">🟢 進行中</span>'}</td>
+                      <td class="num py-2.5 pr-3 text-right font-mono text-slate-300">${fmtHKD(sl.drawRevenue)}</td>
+                      <td class="num py-2.5 pr-3 text-right font-mono font-bold text-purple-300">${sl.commPct}%</td>
+                      <td class="num py-2.5 text-right font-mono font-black text-purple-300">${fmtHKD(sl.commAmount)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
               </table>
             </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }
+      }
     }
+
 
     function quickAdjustCashFlow(flowType) {
       const cat = document.getElementById('dashAdjCategory').value;
@@ -9849,21 +9957,19 @@ async function saveState() {
 
       // 核心公式：可用現金流 = Trade Card 現金淨流 + 已確認收款 POOL 淨現金流 ± 手動租金與雜項
       
-let settledStaffCommTotal = 0;
 let settledStoreCommTotal = 0;
 for (const p of state.pools) {
   if (p.status === 'completed') {
     const _m = calcPoolMetrics(p);
-    settledStaffCommTotal += Number(p.settledStaffComm ?? _m.staffCommCost ?? 0);
     settledStoreCommTotal += Number(p.settledStoreComm ?? _m.storeCommCost ?? 0);
   }
 }
-const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet - settledStaffCommTotal - settledStoreCommTotal;
 
-const staffCommEl = document.getElementById('kpiSettledStaffComm');
-if (staffCommEl) staffCommEl.textContent = fmtHKD(settledStaffCommTotal);
-const storeCommEl = document.getElementById('kpiSettledStoreComm');
-if (storeCommEl) storeCommEl.textContent = fmtHKD(settledStoreCommTotal);
+const staffPayoutTotal = state.ledger
+  .filter(l => l.flowType === 'expense' && String(l.refId || '').startsWith('staff-payout:'))
+  .reduce((s, l) => s + Number(l.amount || 0), 0);
+
+const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet - settledStoreCommTotal - staffPayoutTotal;
 
 
       const totalRev = tradeRev + poolRev;
