@@ -356,6 +356,7 @@
   <button type="button" id="tab-pools" onclick="switchTab('pools')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">福袋 POOL</button>
   <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">Trade Card</button>
   <button type="button" id="tab-commissions" onclick="switchTab('commissions')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">佣金</button>
+  <button type="button" id="tab-investor" onclick="switchTab('investor')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">🤝 投資者</button>
   <button type="button" id="tab-ledger" onclick="switchTab('ledger')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">流水</button>
 </nav>
     </div>
@@ -1154,6 +1155,27 @@
     <div id="storeCommissionContainer" class="mt-3"></div>
   </div>
 
+    </section>
+
+    <section id="view-investor" class="hidden space-y-6">
+      <div class="panel border-amber-500/40 p-4 sm:p-5">
+        <h2 class="text-sm font-extrabold text-white sm:text-base">🤝 投資者專頁</h2>
+        <p class="mt-1 text-[11px] text-slate-400">本金 $60,000 · 佢出晒成本 · 純盈利分成 投資者40% / 我50% / 員工10% · 輸錢要追返晒先分錢</p>
+        <div id="invPageSummary" class="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4"></div>
+        <button type="button" onclick="distributeInvestorProfit()" class="mt-3 rounded-xl bg-amber-400 px-4 py-2 text-xs font-black text-obsidian transition hover:bg-amber-300">確認分錢（我嗰份入現金流）</button>
+      </div>
+      <div class="panel p-4 sm:p-5">
+        <h3 class="text-sm font-extrabold text-white">佢嘅 POOL</h3>
+        <div id="invPagePools" class="mt-3 space-y-2"></div>
+      </div>
+      <div class="panel p-4 sm:p-5">
+        <h3 class="text-sm font-extrabold text-white">佢嘅卡存貨</h3>
+        <div id="invPageCards" class="mt-3 space-y-2"></div>
+      </div>
+      <div class="panel p-4 sm:p-5">
+        <h3 class="text-sm font-extrabold text-white">分錢紀錄</h3>
+        <div id="invPageDistributions" class="mt-3 space-y-2"></div>
+      </div>
     </section>
 
     <section id="view-ledger" class="hidden space-y-6">
@@ -2233,9 +2255,37 @@
       showToast(`🤝 已分錢，我嗰份 ${fmtHKD(myShare)} 入咗現金流`, 'success');
     }
 
+    function renderInvestorPage() {
+      const sumEl = document.getElementById('invPageSummary');
+      if (!sumEl) return;
+      if (!state.investor) state.investor = { capital: 60000, distributedBase: 0, distributions: [], purchases: 0 };
+      let cum = 0, cashIn = 0, takenCost = 0;
+      const poolRows = [];
+      for (const p of state.pools) {
+        if (!p.investor) continue;
+        const m = calcPoolMetrics(p);
+        const pure = m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost - m.takenLossCost;
+        cashIn += m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost;
+        takenCost += m.takenLossCost;
+        if (p.status === 'completed') cum += pure;
+        poolRows.push(`<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-obsidian p-3 text-xs"><span class="font-bold text-white">${escHtml(p.location)} · ${escHtml(p.name)} <span class="text-slate-400">${p.status === 'completed' ? '已完結' : '進行中'} · 賣 ${m.soldDraws}/${m.totalDraws} 口</span></span><span class="font-mono font-black ${pure >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedHKD(pure)}</span></div>`);
+      }
+      const purchases = Number(state.investor.purchases || 0);
+      const cashBal = Number(state.investor.capital || 60000) - purchases + cashIn;
+      const inventoryVal = Math.max(0, purchases - takenCost);
+      const distributable = Math.max(0, cum - Number(state.investor.distributedBase || 0));
+      const box = (label, val, cls) => `<div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">${label}</div><div class="num mt-1 font-mono text-base font-black ${cls}">${val}</div></div>`;
+      sumEl.innerHTML = box('現金結餘', fmtHKD(cashBal), 'text-amber-300') + box('卡存貨（成本）', fmtHKD(inventoryVal), 'text-purple-300') + box('累計盈虧', fmtSignedHKD(cum), cum >= 0 ? 'text-emerald-400' : 'text-rose-400') + box('可分盈利', fmtHKD(distributable), 'text-emerald-400');
+      document.getElementById('invPagePools').innerHTML = poolRows.length ? poolRows.join('') : '<p class="text-xs text-slate-500">未有投資者池</p>';
+      const invCards = state.cards.filter(c => c.investor);
+      document.getElementById('invPageCards').innerHTML = invCards.length ? invCards.map(c => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-obsidian p-3 text-xs"><span class="font-bold text-white">${escHtml(c.notes || c.number)} <span class="text-slate-400">${escHtml(c.number)} · ${escHtml(c.grade)} · ${escHtml(c.status)}</span></span><span class="font-mono font-black text-amber-300">${fmtHKD(c.cost)}</span></div>`).join('') : '<p class="text-xs text-slate-500">未有投資者卡</p>';
+      const dists = state.investor.distributions || [];
+      document.getElementById('invPageDistributions').innerHTML = dists.length ? dists.map(d => `<div class="rounded-xl border border-borderline bg-obsidian p-3 text-xs text-slate-300">${escHtml(d.date)} · 可分 ${fmtHKD(d.distributable)} · 投資者 ${fmtHKD(d.invShare)} · 我 ${fmtHKD(d.myShare)} · 員工 ${fmtHKD(d.staffShare)}</div>`).join('') : '<p class="text-xs text-slate-500">未分過錢</p>';
+    }
+
         function switchTab(tab) {
       activeTab = tab;
-      ['dashboard', 'inventory', 'pools', 'trade', 'commissions', 'ledger'].forEach(t => {
+      ['dashboard', 'inventory', 'pools', 'trade', 'commissions', 'investor', 'ledger'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tab-${t}`);
         if (!view || !btn) return;
@@ -2277,6 +2327,7 @@
       recalcCreatePoolSummary();
       renderPools();
       renderTradePage();
+      renderInvestorPage();
       renderLedger();
     }
 
