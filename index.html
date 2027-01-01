@@ -407,6 +407,21 @@
       </div>
 
 
+      <!-- 投資者專區（獨立本金，唔入可用現金流） -->
+      <div class="panel border-amber-500/40 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-white sm:text-base">🤝 投資者專區</h2>
+          <span class="text-[11px] text-slate-400">本金 $60,000 · 純盈利分成 投資者40% / 我50% / 員工10% · 輸錢要追返先分</span>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">本金結餘</div><div id="invCapital" class="num mt-1 font-mono text-base font-black text-amber-300">HK$ 60,000</div></div>
+          <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">累計盈虧（已完結池）</div><div id="invCumProfit" class="num mt-1 font-mono text-base font-black text-white">HK$ 0</div></div>
+          <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">而家可分盈利</div><div id="invDistributable" class="num mt-1 font-mono text-base font-black text-emerald-400">HK$ 0</div><div id="invSplitHint" class="mt-0.5 text-[10px] text-slate-500"></div></div>
+          <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">進行中投資者池</div><div id="invActive" class="num mt-1 font-mono text-base font-black text-purple-300">0 池</div></div>
+        </div>
+        <button type="button" id="invDistributeBtn" onclick="distributeInvestorProfit()" class="mt-3 rounded-xl bg-amber-400 px-4 py-2 text-xs font-black text-obsidian transition hover:bg-amber-300 disabled:opacity-40">確認分錢（我嗰份入現金流）</button>
+      </div>
+
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
       <div class="panel border-emerald-500/35 p-4 sm:p-5">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
@@ -779,6 +794,10 @@
         <label for="cpName" class="mb-1 block text-xs font-semibold text-slate-300">POOL 名稱 / 期數</label>
         <input id="cpName" type="text" placeholder="例如：第 15 期 皮卡丘狂歡池" class="v-input w-full px-3 py-2 text-xs font-bold placeholder-slate-500" />
       </div>
+        <label class="mt-3 flex cursor-pointer items-center gap-2 text-xs font-bold text-amber-300">
+          <input id="cpInvestorToggle" type="checkbox" class="h-4 w-4 accent-amber-400" />
+          <span>投資者池（成本由投資者本金出，唔入我現金流）</span>
+        </label>
     </div>
 
     <!-- 區塊 2：抽數與定價設定 -->
@@ -2194,6 +2213,26 @@
     // =========================================================================
     // 8. 分頁切換與全局重繪
     // =========================================================================
+    function distributeInvestorProfit() {
+      if (!state.investor) state.investor = { capital: 60000, distributedBase: 0, distributions: [] };
+      let cum = 0;
+      for (const p of state.pools) {
+        if (!p.investor || p.status !== 'completed') continue;
+        const m = calcPoolMetrics(p);
+        cum += m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost - m.takenLossCost;
+      }
+      const distributable = Math.max(0, cum - Number(state.investor.distributedBase || 0));
+      if (distributable <= 0) { showToast('未有可分盈利，要追返晒先分得', 'warn'); return; }
+      const invShare = Math.round(distributable * 0.4), myShare = Math.round(distributable * 0.5), staffShare = distributable - invShare - myShare;
+      if (!confirm(`確認分錢？可分盈利 ${fmtHKD(distributable)}\n投資者 40%：${fmtHKD(invShare)}\n我 50%：${fmtHKD(myShare)}（入可用現金流）\n員工 10%：${fmtHKD(staffShare)}`)) return;
+      state.investor.distributedBase = Number(state.investor.distributedBase || 0) + distributable;
+      state.investor.distributions = state.investor.distributions || [];
+      state.investor.distributions.unshift({ date: todayISO(), distributable, invShare, myShare, staffShare });
+      state.ledger.unshift({ id: `led-${Date.now()}`, date: todayISO(), title: '投資者池盈利分成（我 50%）', sub: `可分盈利 ${fmtHKD(distributable)} · 投資者 ${fmtHKD(invShare)} · 員工 ${fmtHKD(staffShare)}`, amount: myShare, source: 'manual', flowType: 'income', refId: 'investor-split' });
+      saveState(); renderAll();
+      showToast(`🤝 已分錢，我嗰份 ${fmtHKD(myShare)} 入咗現金流`, 'success');
+    }
+
         function switchTab(tab) {
       activeTab = tab;
       ['dashboard', 'inventory', 'pools', 'trade', 'commissions', 'ledger'].forEach(t => {
@@ -2586,6 +2625,7 @@
       state.venues.forEach(v => { venueStats[v.name] = { rev: 0, profit: 0, count: 0 }; });
 
       for (const p of state.pools) {
+        if (p.investor) continue;
         const m = calcPoolMetrics(p);
         poolRev += m.drawRevenue;
         poolExpense += m.totalExpense;
@@ -2634,6 +2674,7 @@
       
 let settledStoreCommTotal = 0;
 for (const p of state.pools) {
+  if (p.investor) continue;
   if (p.status === 'completed') {
     const _m = calcPoolMetrics(p);
     settledStoreCommTotal += Number(p.settledStoreComm ?? _m.storeCommCost ?? 0);
@@ -2706,6 +2747,28 @@ const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet
       if (cfUnsettledNoteEl) {
         cfUnsettledNoteEl.textContent = `🎰 進行中未埋數：${unsettledPoolCount} 池 (${fmtSignedHKD(unsettledPoolCash)})`;
       }
+
+      // 投資者專區計算（獨立本金，高水位分成）
+      if (!state.investor) state.investor = { capital: 60000, distributedBase: 0, distributions: [] };
+      let invCum = 0, invActiveCount = 0, invActiveCash = 0;
+      for (const p of state.pools) {
+        if (!p.investor) continue;
+        const m = calcPoolMetrics(p);
+        const pure = m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost - m.takenLossCost;
+        if (p.status === 'completed') invCum += pure;
+        else { invActiveCount += 1; invActiveCash += pure; }
+      }
+      const invBase = Number(state.investor.distributedBase || 0);
+      const invDistributable = Math.max(0, invCum - invBase);
+      const invCapitalBal = Number(state.investor.capital || 60000) + Math.min(0, invCum);
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('invCapital', fmtHKD(invCapitalBal));
+      setTxt('invCumProfit', fmtSignedHKD(invCum));
+      setTxt('invDistributable', fmtHKD(invDistributable));
+      setTxt('invSplitHint', invDistributable > 0 ? `投資者 ${fmtHKD(Math.round(invDistributable*0.4))} · 我 ${fmtHKD(Math.round(invDistributable*0.5))} · 員工 ${fmtHKD(Math.round(invDistributable*0.1))}` : (invCum < invBase ? `仲差 ${fmtHKD(invBase - invCum)} 先追平` : '未有可分盈利'));
+      setTxt('invActive', `${invActiveCount} 池 (${fmtSignedHKD(invActiveCash)})`);
+      const invBtn = document.getElementById('invDistributeBtn');
+      if (invBtn) invBtn.disabled = invDistributable <= 0;
 
           const combinedRealizedProfit = Number(tradeProfit || 0) + Number(poolProfit || 0);
     const mpEl = document.getElementById('kpiMonthProfit');
@@ -3258,7 +3321,7 @@ if (totalCost > 0) {
         soldDraws: 0, arUnitPrice: 10, arCount: 0,
         storeCommEnabled, storeCommPct,
         staffCommEnabled, staffName, staffCommPct,
-        staffCommPaid: false,
+        staffCommPaid: false, investor: document.getElementById('cpInvestorToggle').checked,
         status: 'active', cashReleased: false, receivedAt: '', createdAt: todayISO(), completedAt: '', entries
       });
 
