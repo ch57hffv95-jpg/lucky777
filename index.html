@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-HK" class="dark">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -8,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.4.0 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.4.1 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,6 +88,7 @@
     .border-borderline { border-color: #e8e0d2 !important; }
     .v-input { background-color: #fbf8f2 !important; border-color: #e0d6c4 !important; color: #26221c !important; }
     header { background: rgba(250,246,239,0.92) !important; }
+    #kpiPendingPayoutHint, #kpiUnsettledPoolHint { font-size: 11px !important; line-height: 1.5 !important; }
     .tab-btn { font-size: 13px !important; padding: 9px 14px !important; border-radius: 12px !important; }
     section.space-y-6 > * + * { margin-top: 14px !important; }
     .v-input {
@@ -356,7 +358,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.0</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.1</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -4364,7 +4366,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.4.0_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.4.1_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
