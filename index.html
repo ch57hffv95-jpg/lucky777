@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v3.9.9 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.0.0 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -330,7 +330,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v3.9.9</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.0.0</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -408,6 +408,14 @@
       </div>
 
 
+
+      <div class="panel p-4 sm:p-5">
+        <h2 class="text-sm font-extrabold text-white sm:text-base">📊 數據一覽</h2>
+        <div class="mt-3 text-[11px] font-bold text-slate-400">錢喺邊</div>
+        <div id="chartCash" class="mt-1.5 space-y-1.5"></div>
+        <div class="mt-4 text-[11px] font-bold text-slate-400">各場地 POOL 利潤</div>
+        <div id="chartVenues" class="mt-1.5 space-y-1.5"></div>
+      </div>
 
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
       <div class="panel border-emerald-500/35 p-4 sm:p-5">
@@ -2814,6 +2822,15 @@ const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet
       setTxt('invDistributable', fmtHKD(invDistributable));
       setTxt('invSplitHint', invDistributable > 0 ? `投資者 ${fmtHKD(Math.round(invDistributable*0.4))} · 我 ${fmtHKD(Math.round(invDistributable*0.5))} · 員工 ${fmtHKD(Math.round(invDistributable*0.1))}` : (invCum < invBase ? `仲差 ${fmtHKD(invBase - invCum)} 先追平` : '未有可分盈利'));
       setTxt('invActive', `${invActiveCount} 池 (${fmtSignedHKD(invActiveCash)})`);
+      const barRow = (label, val, max, color) => `<div class="flex items-center gap-2 text-[11px]"><span class="w-24 shrink-0 truncate text-slate-300">${label}</span><div class="h-3.5 flex-1 overflow-hidden rounded bg-slate-800"><div class="h-full rounded ${color}" style="width:${max>0?Math.max(2,Math.round(Math.abs(val)/max*100)):0}%"></div></div><span class="num w-24 shrink-0 text-right font-mono font-bold ${val>=0?'text-emerald-400':'text-rose-400'}">${fmtSignedHKD(val)}</span></div>`;
+      const cashRows = [['可用現金流', availableCashFlow, availableCashFlow>=0?'bg-emerald-500':'bg-rose-500'],['待收款', pendingPayoutCash, 'bg-amber-400'],['進行中暫計', unsettledPoolCash, 'bg-purple-500']];
+      const cashMax = Math.max(...cashRows.map(r=>Math.abs(r[1])),1);
+      const chartCashEl = document.getElementById('chartCash');
+      if (chartCashEl) chartCashEl.innerHTML = cashRows.map(r=>barRow(r[0],r[1],cashMax,r[2])).join('');
+      const venueRows = Object.entries(venueStats).filter(([,v])=>v.count>0).sort((a,b)=>b[1].profit-a[1].profit);
+      const venueMax = Math.max(...venueRows.map(([,v])=>Math.abs(v.profit)),1);
+      const chartVenuesEl = document.getElementById('chartVenues');
+      if (chartVenuesEl) chartVenuesEl.innerHTML = venueRows.map(([name,v])=>barRow(escHtml(name),v.profit,venueMax,v.profit>=0?'bg-emerald-500':'bg-rose-500')).join('') || '<p class="text-[11px] text-slate-500">未有數據</p>';
       const invBtn = document.getElementById('invDistributeBtn');
       if (invBtn) invBtn.disabled = invDistributable <= 0;
 
@@ -4310,7 +4327,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v3.9.9_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.0.0_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
