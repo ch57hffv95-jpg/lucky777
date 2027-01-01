@@ -414,7 +414,7 @@
           <span class="text-[11px] text-slate-400">本金 $60,000 · 純盈利分成 投資者40% / 我50% / 員工10% · 輸錢要追返先分</span>
         </div>
         <div class="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">本金結餘</div><div id="invCapital" class="num mt-1 font-mono text-base font-black text-amber-300">HK$ 60,000</div></div>
+          <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">現金結餘（扣買卡成本）</div><div id="invInventoryHint" class="mt-0.5 text-[10px] text-slate-500"></div><div id="invCapital" class="num mt-1 font-mono text-base font-black text-amber-300">HK$ 60,000</div></div>
           <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">累計盈虧（已完結池）</div><div id="invCumProfit" class="num mt-1 font-mono text-base font-black text-white">HK$ 0</div></div>
           <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">而家可分盈利</div><div id="invDistributable" class="num mt-1 font-mono text-base font-black text-emerald-400">HK$ 0</div><div id="invSplitHint" class="mt-0.5 text-[10px] text-slate-500"></div></div>
           <div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">進行中投資者池</div><div id="invActive" class="num mt-1 font-mono text-base font-black text-purple-300">0 池</div></div>
@@ -2760,9 +2760,19 @@ const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet
       }
       const invBase = Number(state.investor.distributedBase || 0);
       const invDistributable = Math.max(0, invCum - invBase);
-      const invCapitalBal = Number(state.investor.capital || 60000) + Math.min(0, invCum);
+      let invCashIn = 0, invTakenCost = 0;
+      for (const p of state.pools) {
+        if (!p.investor) continue;
+        const m = calcPoolMetrics(p);
+        invCashIn += m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost;
+        invTakenCost += m.takenLossCost;
+      }
+      const invPurchases = Number(state.investor.purchases || 0);
+      const invCapitalBal = Number(state.investor.capital || 60000) - invPurchases + invCashIn;
+      const invInventory = Math.max(0, invPurchases - invTakenCost);
       const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
       setTxt('invCapital', fmtHKD(invCapitalBal));
+      setTxt('invInventoryHint', `已買卡成本 ${fmtHKD(invPurchases)} · 剩低卡存貨約 ${fmtHKD(invInventory)}`);
       setTxt('invCumProfit', fmtSignedHKD(invCum));
       setTxt('invDistributable', fmtHKD(invDistributable));
       setTxt('invSplitHint', invDistributable > 0 ? `投資者 ${fmtHKD(Math.round(invDistributable*0.4))} · 我 ${fmtHKD(Math.round(invDistributable*0.5))} · 員工 ${fmtHKD(Math.round(invDistributable*0.1))}` : (invCum < invBase ? `仲差 ${fmtHKD(invBase - invCum)} 先追平` : '未有可分盈利'));
