@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.2.0 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.2.1 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,6 +63,14 @@
       border: 1px solid #26263a;
       border-radius: 20px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    @media (max-width: 640px) {
+      body { overflow-x: hidden; }
+      main { padding-left: 10px !important; padding-right: 10px !important; padding-top: 12px !important; }
+      .panel { border-radius: 16px; }
+      nav { scrollbar-width: none; }
+      nav::-webkit-scrollbar { display: none; }
+      .num { letter-spacing: -0.02em; }
     }
     .tab-btn { font-size: 13px !important; padding: 9px 14px !important; border-radius: 12px !important; }
     section.space-y-6 > * + * { margin-top: 14px !important; }
@@ -333,7 +341,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.2.0</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.2.1</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -375,7 +383,7 @@
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
       <!-- 頂部 5 張核心 KPI（含獨立「可用現金流」欄位） -->
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div class="grid grid-cols-2 gap-2.5 xl:grid-cols-5">
   <div class="panel relative overflow-hidden border-emerald-500/45 bg-gradient-to-br from-emerald-500/[0.12] via-cardbg to-cardbg p-4 shadow-lg shadow-emerald-500/10">
     <div class="flex items-center justify-between gap-2">
       <span class="text-xs font-extrabold text-emerald-300">可用現金流 (HK$)</span>
@@ -4337,7 +4345,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.2.0_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.2.1_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
