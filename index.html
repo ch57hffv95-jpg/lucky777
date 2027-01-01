@@ -2288,7 +2288,7 @@
           btn.className = 'tab-btn shrink-0 rounded-lg bg-gradient-to-r from-purple-600 to-emerald-500 px-3.5 py-2 text-xs font-black text-white shadow-md transition';
         } else {
           view.classList.add('hidden');
-          btn.className = 'tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition';
+          btn.className = 'tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition' + (['trade','commissions','ledger'].includes(t) ? ' hidden' : '');
         }
       });
       renderAll();
