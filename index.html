@@ -2693,7 +2693,7 @@ const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet
       const totalProfit = tradeProfit + poolProfit + manualRentAndMiscNet;
       const totalRoi = totalCostAndComm > 0 ? (totalProfit / totalCostAndComm) * 100 : 0;
 
-      const inStock = state.cards.filter(c => c.status === '在庫中');
+      const inStock = state.cards.filter(c => c.status === '在庫中' && !c.investor);
       const inPool = state.cards.filter(c => c.status === '已放 POOL');
       const tradeSold = state.cards.filter(c => c.status === 'Trading 售出');
       const takenPool = state.cards.filter(c => c.status === 'POOL 客領取');
@@ -3011,7 +3011,8 @@ if (totalCost > 0) {
       box.innerHTML = filtered.map(c => {
         const pnl = Number(c.marketPrice || 0) - Number(c.cost || 0);
         let badge = '';
-        if (c.status === '在庫中') badge = `<span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">🟢 在庫中${c.buybackCount > 0 ? ` · 曾回卡 ${c.buybackCount} 次` : ''}</span>`;
+        if (c.investor) badge = `<span class="rounded-md border border-amber-500/50 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">🤝 投資者存貨</span>`;
+        else if (c.status === '在庫中') badge = `<span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">🟢 在庫中${c.buybackCount > 0 ? ` · 曾回卡 ${c.buybackCount} 次` : ''}</span>`;
         else if (c.status === '已放 POOL') badge = `<span class="rounded-md border border-purple-500/40 bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold text-purple-300">🎰 ${escHtml(c.poolLocation)} · ${escHtml(c.poolName)} (${escHtml(c.poolTier)})</span>`;
         else if (c.status === 'Trading 售出') badge = `<span class="rounded-md border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-extrabold text-sky-300">🔄 Trading 售出${c.soldPrice > 0 ? ` (${fmtHKD(c.soldPrice)})` : ''}</span>`;
         else badge = `<span class="rounded-md border border-gold-500/40 bg-gold-500/15 px-2 py-0.5 text-[10px] font-extrabold text-gold-400">📦 POOL 客領取 (${escHtml(c.takenPoolLabel || 'POOL')})</span>`;
