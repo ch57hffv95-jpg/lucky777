@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.3.0 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.3.1 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -346,7 +346,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.3.0</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.3.1</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -428,7 +428,7 @@
       <div class="panel p-4 sm:p-5">
         <h2 class="text-sm font-extrabold text-white sm:text-base">📊 數據一覽</h2>
         <div class="mt-3 text-[11px] font-bold text-slate-400">各場地 POOL 利潤</div>
-        <div id="chartVenues" class="mt-1.5 space-y-1.5"></div>
+        <div class="mt-2 flex items-center gap-4"><div id="chartDonut" class="h-28 w-28 shrink-0 rounded-full" style="background:#23232f"></div><div id="chartVenues" class="flex-1 space-y-1.5"></div></div>
       </div>
 
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
@@ -2851,7 +2851,13 @@ const availableCashFlow = tradeCashNet + receivedPoolCash + manualRentAndMiscNet
       const venueRows = Object.entries(venueStats).filter(([,v])=>v.count>0).sort((a,b)=>b[1].profit-a[1].profit);
       const venueMax = Math.max(...venueRows.map(([,v])=>Math.abs(v.profit)),1);
       const chartVenuesEl = document.getElementById('chartVenues');
-      if (chartVenuesEl) chartVenuesEl.innerHTML = venueRows.map(([name,v])=>barRow(escHtml(name),v.profit,venueMax,v.profit>=0?'bg-emerald-500':'bg-rose-500')).join('') || '<p class="text-[11px] text-slate-500">未有數據</p>';
+      const donutColors = ['#10b981','#8b5cf6','#f59e0b','#38bdf8','#f43f5e','#a3e635','#fb923c'];
+      const posTotal = venueRows.reduce((sum,[,v])=>sum+Math.max(0,v.profit),0) || 1;
+      let acc = 0; const segs = [];
+      venueRows.forEach(([name,v],i)=>{ const pct = Math.max(0,v.profit)/posTotal*100; segs.push(`${donutColors[i%donutColors.length]} ${acc}% ${acc+pct}%`); acc += pct; });
+      const donutEl = document.getElementById('chartDonut');
+      if (donutEl) donutEl.style.background = `conic-gradient(${segs.join(',')})`;
+      if (chartVenuesEl) chartVenuesEl.innerHTML = venueRows.map(([name,v],i)=>`<div class="flex items-center gap-2 text-[11px]"><span class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background:${donutColors[i%donutColors.length]}"></span><span class="flex-1 truncate text-slate-300">${escHtml(name)}</span><span class="num font-mono font-bold ${v.profit>=0?'text-emerald-400':'text-rose-400'}">${fmtSignedHKD(v.profit)}</span><span class="w-10 text-right text-slate-500">${Math.round(Math.max(0,v.profit)/posTotal*100)}%</span></div>`).join('') || '<p class="text-[11px] text-slate-500">未有數據</p>';
       const invBtn = document.getElementById('invDistributeBtn');
       if (invBtn) invBtn.disabled = invDistributable <= 0;
 
@@ -4348,7 +4354,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.3.0_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.3.1_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
