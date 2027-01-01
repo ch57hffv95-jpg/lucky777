@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.3.1 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.4.0 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -77,6 +77,16 @@
     @media (max-width: 640px) {
       .panel .num { font-size: 20px !important; }
     }
+    body { background: #faf6ef !important; color: #26221c !important; }
+    .panel { background-color: #ffffff !important; border-color: #e8e0d2 !important; box-shadow: 0 2px 10px rgba(90,70,40,0.06) !important; }
+    .text-white { color: #26221c !important; }
+    .text-slate-300 { color: #4a443a !important; }
+    .text-slate-400 { color: #7a7264 !important; }
+    .text-slate-500 { color: #9a9284 !important; }
+    .bg-obsidian { background-color: #f5efe4 !important; }
+    .border-borderline { border-color: #e8e0d2 !important; }
+    .v-input { background-color: #fbf8f2 !important; border-color: #e0d6c4 !important; color: #26221c !important; }
+    header { background: rgba(250,246,239,0.92) !important; }
     .tab-btn { font-size: 13px !important; padding: 9px 14px !important; border-radius: 12px !important; }
     section.space-y-6 > * + * { margin-top: 14px !important; }
     .v-input {
@@ -346,7 +356,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.3.1</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.0</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -4354,7 +4364,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.3.1_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.4.0_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
