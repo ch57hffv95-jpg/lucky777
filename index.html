@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.1.0 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.1.1 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -330,7 +330,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.1.0</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.1.1</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -355,9 +355,9 @@
   <button type="button" id="tab-investor" onclick="switchTab('investor')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">🤝 投資者</button>
   <button type="button" id="tab-inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">卡牌庫</button>
   <button type="button" id="tab-pools" onclick="switchTab('pools')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">福袋 POOL</button>
-  <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn hidden shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">Trade Card</button>
-  <button type="button" id="tab-commissions" onclick="switchTab('commissions')" class="tab-btn hidden shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">佣金</button>
-  <button type="button" id="tab-ledger" onclick="switchTab('ledger')" class="tab-btn hidden shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">流水</button>
+  <button type="button" id="tab-trade" onclick="switchTab('trade')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">Trade Card</button>
+  <button type="button" id="tab-commissions" onclick="switchTab('commissions')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">佣金</button>
+  <button type="button" id="tab-ledger" onclick="switchTab('ledger')" class="tab-btn shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition">流水</button>
 </nav>
     </div>
   </header>
@@ -383,16 +383,16 @@
     <div id="kpiUnsettledPoolHint" class="num mt-0.5 font-mono text-[10px] font-semibold text-slate-400">進行中 POOL 暫計：HK$ 0</div>
   </div>
   <div class="panel p-4">
-    <div class="text-xs font-semibold text-slate-400">本月盈利 (HK$)</div>
+    <div class="text-xs font-semibold text-slate-400">本月總利潤 (HK$)</div>
     <div id="kpiMonthProfit" class="num mt-2 font-mono text-2xl font-black text-emerald-400">HK$ 0</div>
     <div id="kpiMonthProfitSub" class="mt-1.5 text-[11px] text-slate-400">Trading 已賣出 + POOL 結算淨利</div>
   </div>
-  <div class="panel hidden p-4">
+  <div class="panel p-4">
     <div class="text-xs font-semibold text-slate-400">固定成本 &amp; 抽佣 (HK$)</div>
     <div id="kpiFixedCostComm" class="num mt-2 font-mono text-2xl font-black text-rose-400">HK$ 0</div>
     <div id="kpiMonthlyRentSub" class="mt-1.5 text-[11px] text-slate-400">場地租金 + 店舖/員工佣金</div>
   </div>
-  <div class="panel hidden p-4">
+  <div class="panel p-4">
     <div class="text-xs font-semibold text-slate-400">累計總淨利潤 (HK$)</div>
     <div id="kpiTotalProfit" class="num mt-2 font-mono text-2xl font-black text-emerald-400">+HK$ 0</div>
     <div id="kpiTotalMargin" class="mt-1.5 text-xs font-bold text-emerald-400">Trading 已賣出 + POOL 淨利</div>
@@ -418,7 +418,7 @@
       </div>
 
       <!-- 💵 可用現金流組成明細 ＋ 手動場地租金／雜項加減控制台 -->
-      <div class="panel hidden border-emerald-500/35 p-4 sm:p-5">
+      <div class="panel border-emerald-500/35 p-4 sm:p-5">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-3">
     <div class="flex flex-wrap items-center gap-2">
       <h2 class="text-sm font-extrabold text-white sm:text-base">可用現金流明細 &amp; 手動加減</h2>
@@ -2288,7 +2288,7 @@
           btn.className = 'tab-btn shrink-0 rounded-lg bg-gradient-to-r from-purple-600 to-emerald-500 px-3.5 py-2 text-xs font-black text-white shadow-md transition';
         } else {
           view.classList.add('hidden');
-          btn.className = 'tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition' + (['trade','commissions','ledger'].includes(t) ? ' hidden' : '');
+          btn.className = 'tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition';
         }
       });
       renderAll();
@@ -4327,7 +4327,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.1.0_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.1.1_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
