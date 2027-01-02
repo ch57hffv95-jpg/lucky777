@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.4.1 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.4.2 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -358,7 +358,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.1</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.2</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -1391,7 +1391,8 @@
           cashReleased: p.status === 'completed' ? Boolean(p.cashReleased) : false,
           receivedAt: p.receivedAt || ''
         })) : [],
-        ledger: Array.isArray(parsed?.ledger) ? parsed.ledger : []
+        ledger: Array.isArray(parsed?.ledger) ? parsed.ledger : [],
+        investor: parsed?.investor || { capital: 60000, distributedBase: 0, distributions: [], purchases: 0 }
       };
     }
 
@@ -1402,7 +1403,8 @@
         cards: Array.isArray(src.cards) ? src.cards : [],
         trades: Array.isArray(src.trades) ? src.trades : [],
         pools: Array.isArray(src.pools) ? src.pools : [],
-        ledger: Array.isArray(src.ledger) ? src.ledger : []
+        ledger: Array.isArray(src.ledger) ? src.ledger : [],
+        investor: src.investor || { capital: 60000, distributedBase: 0, distributions: [], purchases: 0 }
       };
     }
     // 相容舊名稱
@@ -4366,7 +4368,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.4.1_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.4.2_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
