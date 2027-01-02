@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.7.4 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.7.5 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -175,7 +175,7 @@ header,nav{display:none!important}
 .poolProg i{display:block;height:100%;background:#2ea6ff}
 </style>
 <style>.panel{background:#fff!important;color:#111!important}.panel .bg-slate-900,.panel [class*="bg-slate-8"],.panel [class*="bg-slate-9"]{background:#f3f4f6!important;color:#111!important}.panel [class*="text-slate-"]{color:#555!important}.panel .text-white{color:#111!important}</style><style>[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}[class*="text-emerald-3"],[class*="text-teal-3"]{color:#059669!important}button{color:#111}.bg-purple-600,.bg-violet-600{color:#fff!important}</style><style id="contrastFix458">
-/* v4.7.4 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
+/* v4.7.5 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
 body{background:#f6f6f4!important;color:#111827!important}
 main,section,.panel,form{background-color:transparent;color:#111827}
 .panel{background:#fff!important;color:#111827!important;border-color:#e5e7eb!important}
@@ -466,7 +466,7 @@ label{color:#1f2937!important}
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.7.4</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.7.5</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -508,11 +508,11 @@ label{color:#1f2937!important}
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
 <div id="shopTop">
- <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.7.4</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.7.5</span></div>
  <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
  <div id="searchResults" style="font-size:13px"></div>
  <div class="shopMetrics" id="shopMetrics"></div>
- <div style="display:flex;justify-content:space-between;align-items:center"><div id="shopChartTitle" style="font-size:12px;color:#aaa">每日銷售收入</div><div><button onclick="shopRange='d';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">日</button> <button onclick="shopRange='m';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">月</button> <button onclick="shopRange='y';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">年</button></div></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><div id="shopChartTitle" style="font-size:12px;color:#aaa">每日銷售收入</div><div><button onclick="shopRange='d';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">日</button> <button onclick="shopRange='w';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">週</button> <button onclick="shopRange='m';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">月</button> <button onclick="shopRange='y';renderShopify()" style="background:#222;color:#fff;border-radius:999px;padding:4px 10px">年</button></div></div>
  <div id="shopBars"></div><div id="shopAxis" style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:4px"></div>
 </div>
 <div style="font-weight:800;margin:4px 2px 12px">以下係你嘅活動</div>
@@ -4536,7 +4536,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.7.4_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.7.5_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
@@ -4627,12 +4627,14 @@ function renderShopify(){
   myPools.forEach(p=>{const m=calcPoolMetrics(p);if(p.status==='completed'&&!p.cashReleased){pending+=m.cashNetProfit;venuePending[p.location]=(venuePending[p.location]||0)+m.cashNetProfit}});
   const metrics=[['可用現金流',avail],['待收款',fmtHKD(pending)],['今日賣出',todayLed.reduce((a,l)=>a+parseDraws(l),0)+'口'],['投資者可用',fmtHKD(invAvail)],['投資者待收',fmtHKD(invPending)],['投資者今日賣出','0口']];
   document.getElementById('shopMetrics').innerHTML=metrics.map((m,i)=>`<div class="shopMetric ${i===shopSel?'sel':''}" onclick="shopSel=${i};renderShopify()"><small>${m[0]}</small><b style="color:${String(m[1]).includes('-')?'#f87171':String(m[1]).includes('+')?'#34d399':'#fff'}">${m[1]}</b></div>`).join('');
-  document.getElementById('shopChartTitle').textContent=(shopSel>=3?'投資者':'我')+(shopRange==='d'?'最近14日':shopRange==='m'?'最近12個月':'最近5年')+'銷售收入（撳棒睇金額）';
+  document.getElementById('shopChartTitle').textContent=(shopSel>=3?'投資者':'我')+(shopRange==='d'?'最近14日':shopRange==='w'?'最近12週（每週一至日）':shopRange==='m'?'最近12個月':'最近5年')+'銷售收入（撳棒睇金額）';
   let days=[],labels=[];
   if(shopRange==='d'){for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));labels.push((+days[days.length-1].slice(8))+'日')}}
+  else if(shopRange==='w'){const now=new Date();now.setHours(0,0,0,0);const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));for(let i=11;i>=0;i--){const st=new Date(mon);st.setDate(mon.getDate()-i*7);const en=new Date(st);en.setDate(st.getDate()+6);const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');days.push(f(st)+'~'+f(en));labels.push(st.getDate()+'/'+(st.getMonth()+1))}}
   else if(shopRange==='m'){for(let i=11;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);const k=d.toISOString().slice(0,7);days.push(k);labels.push((+k.slice(5))+'月')}}
   else{for(let i=4;i>=0;i--){const k=String(new Date().getFullYear()-i);days.push(k);labels.push(k)}}
-  const sums=days.map(d=>shopSel>=3?invPools.filter(p=>String(p.completedDate||p.startDate||'').startsWith(d)).reduce((a,p)=>a+calcPoolMetrics(p).drawRevenue,0):led.filter(l=>String(l.date||'').startsWith(d)&&l.flowType==='income'&&(l.source==='pool'||l.source==='trade')&&!String(l.refId||'').startsWith('rent-')).reduce((a,l)=>a+Math.abs(l.amount||0),0));
+  const inR=(dt,d)=>d.includes('~')?(dt>=d.slice(0,10)&&dt<=d.slice(11)):dt.startsWith(d);
+  const sums=days.map(d=>shopSel>=3?invPools.filter(p=>inR(String(p.completedDate||p.startDate||''),d)).reduce((a,p)=>a+calcPoolMetrics(p).drawRevenue,0):led.filter(l=>inR(String(l.date||''),d)&&l.flowType==='income'&&(l.source==='pool'||l.source==='trade')&&!String(l.refId||'').startsWith('rent-')).reduce((a,l)=>a+Math.abs(l.amount||0),0));
   const mx=Math.max(...sums,1);
   document.getElementById('shopBars').innerHTML=sums.map((v,i)=>`<div onclick="document.getElementById('shopChartTitle').textContent='${labels[i]} 銷售 HK$${v.toLocaleString()}'" style="height:${Math.max(2,v/mx*100)}%;cursor:pointer"></div>`).join('');
   const ax=document.getElementById('shopAxis');if(ax)ax.innerHTML=labels.map(t=>`<span style="flex:1;text-align:center;font-size:9px">${t}</span>`).join('');
@@ -4664,7 +4666,7 @@ window.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:t
 window.addEventListener('touchend',e=>{if(touchY!==null&&window.scrollY===0&&e.changedTouches[0].clientY-touchY>60){document.getElementById('shopChartTitle').textContent='更新緊…';loadStateAsync().then(()=>{renderAll();renderShopify()})}touchY=null},{passive:true});
 </script>
 <script>
-/* v4.7.4 全站盈利/虧損上色：+HK$ 綠、-HK$ 紅、無符號 HK$ 保持原色（黑） */
+/* v4.7.5 全站盈利/虧損上色：+HK$ 綠、-HK$ 紅、無符號 HK$ 保持原色（黑） */
 (function(){
   var RE=/([+\-\u2212])\s*HK\$\s*[\d,]+(?:\.\d+)?|HK\$\s*([+\-\u2212])\s*[\d,]+(?:\.\d+)?/g;
   var timer=null,busy=false;
