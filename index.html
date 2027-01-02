@@ -7,9 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="LUCKY 777" />{renderAll();renderShopify();this.textContent='🔄 更新'})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button>" />
+<meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.6.4 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.6.5 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -175,7 +175,7 @@ header,nav{display:none!important}
 .poolProg i{display:block;height:100%;background:#2ea6ff}
 </style>
 <style>.panel{background:#fff!important;color:#111!important}.panel .bg-slate-900,.panel [class*="bg-slate-8"],.panel [class*="bg-slate-9"]{background:#f3f4f6!important;color:#111!important}.panel [class*="text-slate-"]{color:#555!important}.panel .text-white{color:#111!important}</style><style>[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}[class*="text-emerald-3"],[class*="text-teal-3"]{color:#059669!important}button{color:#111}.bg-purple-600,.bg-violet-600{color:#fff!important}</style><style id="contrastFix458">
-/* v4.6.4 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
+/* v4.6.5 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
 body{background:#f6f6f4!important;color:#111827!important}
 main,section,.panel,form{background-color:transparent;color:#111827}
 .panel{background:#fff!important;color:#111827!important;border-color:#e5e7eb!important}
@@ -466,7 +466,7 @@ label{color:#1f2937!important}
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.6.4</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.6.5</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -508,7 +508,7 @@ label{color:#1f2937!important}
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
 <div id="shopTop">
- <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.6.4</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.6.5</span></div>
  <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
  <div id="searchResults" style="font-size:13px"></div>
  <div class="shopMetrics" id="shopMetrics"></div>
@@ -4489,7 +4489,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.6.4_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.6.5_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
