@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.4.3 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.4.4 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -358,7 +358,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.3</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.4</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -2282,13 +2282,13 @@
       const sumEl = document.getElementById('invPageSummary');
       if (!sumEl) return;
       if (!state.investor) state.investor = { capital: 60000, distributedBase: 0, distributions: [], purchases: 0 };
-      let cum = 0, cashIn = 0, takenCost = 0;
+      let cum = 0, cashIn = 0, takenCost = 0, pendingPayout = 0;
       const poolRows = [];
       for (const p of state.pools) {
         if (!p.investor) continue;
         const m = calcPoolMetrics(p);
         const pure = m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost - m.takenLossCost;
-        if (p.cashReleased) cashIn += m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost;
+        if (p.cashReleased) cashIn += m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost; else pendingPayout += m.drawRevenue - m.buybackCashTotal - m.arTotalCost - m.storeCommCost;
         takenCost += m.takenLossCost;
         if (p.status === 'completed') cum += pure;
         poolRows.push(`<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderline bg-obsidian p-3 text-xs"><span class="font-bold text-white">${escHtml(p.location)} · ${escHtml(p.name)} <span class="text-slate-400">${p.status === 'completed' ? '已完結' : '進行中'} · 賣 ${m.soldDraws}/${m.totalDraws} 口</span></span><span class="font-mono font-black ${pure >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtSignedHKD(pure)}</span></div>`);
@@ -2298,7 +2298,7 @@
       const inventoryVal = Math.max(0, purchases - takenCost);
       const distributable = Math.max(0, cum - Number(state.investor.distributedBase || 0));
       const box = (label, val, cls) => `<div class="rounded-xl border border-borderline bg-obsidian p-3"><div class="text-[11px] text-slate-400">${label}</div><div class="num mt-1 font-mono text-base font-black ${cls}">${val}</div></div>`;
-      sumEl.innerHTML = box('現金結餘', fmtHKD(cashBal), 'text-amber-300') + box('卡存貨（成本）', fmtHKD(inventoryVal), 'text-purple-300') + box('累計盈虧', fmtSignedHKD(cum), cum >= 0 ? 'text-emerald-400' : 'text-rose-400') + box('可分盈利', fmtHKD(distributable), 'text-emerald-400');
+      sumEl.innerHTML = box('現金結餘', fmtHKD(cashBal), 'text-amber-300') + box('卡存貨（成本）', fmtHKD(inventoryVal), 'text-purple-300') + box('累計盈虧', fmtSignedHKD(cum), cum >= 0 ? 'text-emerald-400' : 'text-rose-400') + box('可分盈利', fmtHKD(distributable), 'text-emerald-400') + box('石門未提款（待收款）', fmtHKD(pendingPayout), 'text-sky-400');
       const invChartEl = document.getElementById('invPageChart');
       if (invChartEl) {
         const rows = [['現金', cashBal, 'bg-amber-400'], ['卡存貨', inventoryVal, 'bg-purple-500'], ['累計盈虧', cum, cum>=0?'bg-emerald-500':'bg-rose-500']];
@@ -4368,7 +4368,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.4.3_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.4.4_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
