@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.4.4 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.5.0 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -145,6 +145,35 @@
     ::-webkit-scrollbar-thumb { background: #2e2e47; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
   </style>
+
+<style id="shopify-css">
+body{background:#f6f6f4!important;color:#111!important;padding-bottom:84px}
+header,nav{display:none!important}
+.panel{background:#fff!important;border-color:#e5e5e0!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important;color:#111}
+.text-white{color:#111!important}.text-slate-300{color:#333!important}.text-slate-400,.text-slate-500{color:#777!important}
+.bg-obsidian{background:#f6f6f4!important}.border-borderline{border-color:#e5e5e0!important}
+.v-input{background:#fff!important;border-color:#ddd!important;color:#111!important}
+#shopTop{background:#000;color:#fff;border-radius:20px;padding:18px 16px;margin:-6px -2px 14px}
+#shopTop .text-white{color:#fff!important}
+.shopMetrics{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding:14px 0;scrollbar-width:none}
+.shopMetrics::-webkit-scrollbar{display:none}
+.shopMetric{cursor:pointer;min-width:max-content}.shopMetric small{color:#aaa;font-size:11px;display:block}
+.shopMetric b{font-size:19px}.shopMetric.sel{background:#222;border-radius:14px;padding:6px 10px;margin:-6px 0}
+#shopBars{display:flex;align-items:flex-end;gap:3px;height:96px;padding-top:8px}
+#shopBars div{flex:1;background:#2ea6ff;border-radius:3px 3px 0 0;min-height:2px}
+.actGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actCard{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.actCard small{color:#777}.actCard b{display:block;margin-top:6px}
+#bottomNav{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;border-radius:999px;box-shadow:0 4px 24px rgba(0,0,0,.18);display:flex;justify-content:space-around;padding:10px 4px}
+#bottomNav button{font-size:20px;padding:4px 10px;border-radius:999px;color:#333}
+#bottomNav button.on{background:#eee}
+#shopMenu{position:fixed;inset:0;z-index:70;background:#000;color:#fff;padding:28px 22px;display:none;overflow:auto}
+#shopMenu.open{display:block}
+#shopMenu button{display:block;width:100%;text-align:left;padding:16px 12px;font-size:18px;font-weight:700;border-radius:14px;color:#fff}
+#shopMenu button:hover{background:#222}
+.poolProg{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-top:8px}
+.poolProg i{display:block;height:100%;background:#2ea6ff}
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-200">
   <!-- 登入閘門：未登入唔顯示任何業務數據 -->
@@ -358,7 +387,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.4.4</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.5.0</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -399,6 +428,19 @@
     <!-- 分頁 1：📊 總覽儀表板                                                -->
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
+<div id="shopTop">
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777</b><span style="color:#888;font-size:11px">v4.5.0</span></div>
+ <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
+ <div id="searchResults" style="font-size:13px"></div>
+ <div class="shopMetrics" id="shopMetrics"></div>
+ <div id="shopChartTitle" style="font-size:12px;color:#aaa">最近30日銷售</div>
+ <div id="shopBars"></div>
+</div>
+<div style="font-weight:800;margin:4px 2px 12px">以下係你嘅活動</div>
+<div class="actGrid" id="actGrid"></div>
+<div class="actCard" style="margin-top:10px"><small>今日賣出明細</small><div id="todaySales" style="margin-top:6px;font-size:13px">今日未有賣出</div></div>
+<div style="height:14px"></div>
+
       <!-- 頂部 5 張核心 KPI（含獨立「可用現金流」欄位） -->
       <div class="grid grid-cols-2 gap-2.5 xl:grid-cols-5">
   <div class="panel relative overflow-hidden border-emerald-500/45 bg-gradient-to-br from-emerald-500/[0.12] via-cardbg to-cardbg p-4 shadow-lg shadow-emerald-500/10">
@@ -4368,7 +4410,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.4.4_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.5.0_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
@@ -4413,5 +4455,83 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       switchTab('dashboard');
     });
   </script>
+
+<div id="bottomNav">
+<button data-t="dashboard" onclick="switchTab('dashboard')">⌂</button>
+<button data-t="investor" onclick="switchTab('investor')">🤝</button>
+<button data-t="inventory" onclick="switchTab('inventory')">🏷️</button>
+<button data-t="pools" onclick="switchTab('pools')">📦</button>
+<button onclick="document.getElementById('shopMenu').classList.add('open')">☰</button>
+</div>
+<div id="shopMenu">
+<button onclick="closeMenu();switchTab('dashboard')">⌂ 總覽</button>
+<button onclick="closeMenu();switchTab('investor')">🤝 投資者</button>
+<button onclick="closeMenu();switchTab('inventory')">🏷️ 卡牌庫</button>
+<button onclick="closeMenu();switchTab('pools')">📦 福袋 POOL</button>
+<button onclick="closeMenu();switchTab('trade')">🔁 Trade Card</button>
+<button onclick="closeMenu();switchTab('commissions')">💰 佣金</button>
+<button onclick="closeMenu();switchTab('ledger')">🧾 流水</button>
+<div style="color:#888;margin:22px 12px 4px">⚙️ 設定</div>
+<button onclick="exportBackupJson()">備份</button>
+<button onclick="document.getElementById('jsonRestoreInput').click()">還原</button>
+<button onclick="handleChangePassword()">改密碼</button>
+<button onclick="handleLogout()">登出</button>
+<button style="color:#ff6b6b" onclick="confirmClearAllData()">清空</button>
+<button onclick="closeMenu()" style="text-align:center;margin-top:18px">✕ 關閉</button>
+</div>
+<script>
+function closeMenu(){document.getElementById('shopMenu').classList.remove('open')}
+let shopSel=0;
+function shopSearch(q){q=(q||'').trim().toLowerCase();const el=document.getElementById('searchResults');if(!q){el.innerHTML='';return}
+ const pools=(state.pools||[]).filter(p=>((p.location||'')+(p.name||'')).toLowerCase().includes(q)).slice(0,5);
+ const cards=(state.cards||[]).filter(c=>((c.notes||'')+(c.number||'')).toLowerCase().includes(q)).slice(0,5);
+ el.innerHTML=pools.map(p=>`<div onclick="switchTab('pools')" style="padding:8px 4px;cursor:pointer">📦 ${escHtml(p.location||'')} ${escHtml(p.name||'')}</div>`).join('')+cards.map(c=>`<div onclick="switchTab('inventory')" style="padding:8px 4px;cursor:pointer">🏷️ ${escHtml(c.notes||c.number||'')}</div>`).join('')||'<div style="padding:8px">搵唔到</div>'}
+function renderShopify(){
+ try{
+  const today=todayISO();
+  const led=state.ledger||[];
+  const todayLed=led.filter(l=>l.date===today&&l.flowType==='income');
+  const parseDraws=l=>{const m=String(l.sub||l.title||'').match(/(\d+)\s*口/);return m?+m[1]:0};
+  const invPools=(state.pools||[]).filter(p=>p.investor), myPools=(state.pools||[]).filter(p=>!p.investor);
+  let invPending=0,invCashIn=0;
+  invPools.forEach(p=>{const m=calcPoolMetrics(p);const v=m.drawRevenue-m.buybackCashTotal-m.arTotalCost-m.storeCommCost;if(p.cashReleased)invCashIn+=v;else invPending+=v});
+  const invAvail=(state.investor?state.investor.capital-(state.investor.purchases||0):0)+invCashIn;
+  const avail=document.getElementById('kpiAvailableCash')?.textContent||'HK$ 0';
+  let pending=0;const venuePending={};
+  myPools.forEach(p=>{const m=calcPoolMetrics(p);if(p.status==='completed'&&!p.cashReleased){pending+=m.cashNetProfit;venuePending[p.location]=(venuePending[p.location]||0)+m.cashNetProfit}});
+  const metrics=[['可用現金流',avail],['待收款',fmtHKD(pending)],['今日賣出',todayLed.reduce((a,l)=>a+parseDraws(l),0)+'口'],['投資者可用',fmtHKD(invAvail)],['投資者待收',fmtHKD(invPending)],['投資者今日賣出','0口']];
+  document.getElementById('shopMetrics').innerHTML=metrics.map((m,i)=>`<div class="shopMetric ${i===shopSel?'sel':''}" onclick="shopSel=${i};renderShopify()"><small>${m[0]}</small><b>${m[1]}</b></div>`).join('');
+  document.getElementById('shopChartTitle').textContent='最近30日銷售 · '+metrics[shopSel][0];
+  const days=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}
+  const sums=days.map(d=>led.filter(l=>l.date===d&&l.flowType==='income'&&(l.source==='pool'||l.source==='trade')).reduce((a,l)=>a+Math.abs(l.amount||0),0));
+  const mx=Math.max(...sums,1);
+  document.getElementById('shopBars').innerHTML=sums.map((v,i)=>`<div title="${days[i]} HK$${v}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('');
+  const active=myPools.filter(p=>p.status!=='completed').length+invPools.filter(p=>p.status!=='completed').length;
+  let unpaid=0;(state.pools||[]).forEach(p=>{if(p.staffCommEnabled&&!p.staffCommPaid)unpaid+=calcPoolMetrics(p).staffCommCost});
+  const stock=(state.cards||[]).filter(c=>c.status==='在庫中'&&!c.investor).length;
+  const venueHtml=Object.entries(venuePending).map(([k,v])=>`${escHtml(k)} ${fmtHKD(v)}`).join('<br>')||'HK$ 0';
+  document.getElementById('actGrid').innerHTML=
+   `<div class="actCard"><small>各場地待收</small><b style="font-size:13px;line-height:1.7">${venueHtml}</b></div>`+
+   `<div class="actCard" onclick="switchTab('pools')"><small>進行中池</small><b>${active} 池</b></div>`+
+   `<div class="actCard" onclick="switchTab('commissions')"><small>未出佣金</small><b>${fmtHKD(unpaid)}</b></div>`+
+   `<div class="actCard" onclick="switchTab('inventory')"><small>卡存貨</small><b>${stock} 張</b></div>`;
+  document.getElementById('todaySales').innerHTML=todayLed.length?todayLed.map(l=>`<div>${escHtml(l.title||'')} · ${fmtHKD(Math.abs(l.amount||0))}</div>`).join(''):'今日未有賣出';
+  document.querySelectorAll('#bottomNav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===activeTab));
+  // hide duplicates
+  ['kpiAvailableCash','chartDonut','dashTradeRev'].forEach(id=>{let e=document.getElementById(id);let p=e;for(let i=0;i<6&&p;i++){if(p.classList&&(p.classList.contains('grid')||p.classList.contains('panel'))){p.style.display='none';break}p=p.parentElement}});
+  // pool progress injection
+  document.querySelectorAll('#view-pools .panel').forEach(card=>{
+    if(card.querySelector('.poolProg'))return;
+    const m=card.textContent.match(/(\d+)\s*\/\s*(\d+)\s*口/);if(!m)return;
+    const pct=Math.min(100,Math.round(+m[1]/Math.max(1,+m[2])*100));
+    const d=document.createElement('div');d.className='poolProg';d.innerHTML=`<i style="width:${pct}%"></i>`;card.appendChild(d);
+  });
+ }catch(e){console.warn('shopify',e)}
+}
+setInterval(renderShopify,1200);
+let touchY=null;
+window.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:true});
+window.addEventListener('touchend',e=>{if(touchY!==null&&window.scrollY===0&&e.changedTouches[0].clientY-touchY>90){loadStateAsync().then(()=>{renderAll();renderShopify()})}touchY=null},{passive:true});
+</script>
 </body>
 </html>
