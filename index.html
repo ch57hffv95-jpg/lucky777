@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.5.7 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.5.8 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -174,7 +174,86 @@ header,nav{display:none!important}
 .poolProg{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-top:8px}
 .poolProg i{display:block;height:100%;background:#2ea6ff}
 </style>
-<style>.panel{background:#fff!important;color:#111!important}.panel .bg-slate-900,.panel [class*="bg-slate-8"],.panel [class*="bg-slate-9"]{background:#f3f4f6!important;color:#111!important}.panel [class*="text-slate-"]{color:#555!important}.panel .text-white{color:#111!important}</style><style>[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}[class*="text-emerald-3"],[class*="text-teal-3"]{color:#059669!important}button{color:#111}.bg-purple-600,.bg-violet-600{color:#fff!important}</style></head>
+<style>.panel{background:#fff!important;color:#111!important}.panel .bg-slate-900,.panel [class*="bg-slate-8"],.panel [class*="bg-slate-9"]{background:#f3f4f6!important;color:#111!important}.panel [class*="text-slate-"]{color:#555!important}.panel .text-white{color:#111!important}</style><style>[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}[class*="text-emerald-3"],[class*="text-teal-3"]{color:#059669!important}button{color:#111}.bg-purple-600,.bg-violet-600{color:#fff!important}</style><style id="contrastFix458">
+/* v4.5.8 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
+body{background:#f6f6f4!important;color:#111827!important}
+main,section,.panel,form{background-color:transparent;color:#111827}
+.panel{background:#fff!important;color:#111827!important;border-color:#e5e7eb!important}
+/* 深色底 class（連 /70 /95 半透明同自訂色）→ 淺底 */
+[class*="bg-obsidian"],[class*="bg-cardbg"],[class*="bg-inputbg"],
+[class*="bg-slate-7"],[class*="bg-slate-8"],[class*="bg-slate-9"],
+[class*="bg-zinc-7"],[class*="bg-zinc-8"],[class*="bg-zinc-9"],
+[class*="bg-gray-7"],[class*="bg-gray-8"],[class*="bg-gray-9"],
+[class*="bg-neutral-7"],[class*="bg-neutral-8"],[class*="bg-neutral-9"],
+[class*="bg-stone-7"],[class*="bg-stone-8"],[class*="bg-stone-9"],
+[class*="bg-black"],[class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-[#2"]{
+  background-color:#f3f4f6!important;background-image:none!important;color:#111827!important}
+[class*="via-cardbg"],[class*="to-cardbg"],[class*="from-cardbg"],
+[class*="via-obsidian"],[class*="to-obsidian"],[class*="from-obsidian"],
+[class*="via-slate-"],[class*="to-slate-"],[class*="from-slate-"]{
+  background-color:#f3f4f6!important;background-image:none!important;color:#111827!important}
+button[class*="bg-gradient"]{color:#fff!important}
+/* 淺色文字 → 深色 */
+.text-white,[class*="text-slate-"],[class*="text-zinc-"],[class*="text-gray-"],
+[class*="text-neutral-"],[class*="text-stone-"]{color:#374151!important}
+[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}
+[class*="text-emerald-2"],[class*="text-emerald-3"],[class*="text-emerald-4"],
+[class*="text-teal-2"],[class*="text-teal-3"],[class*="text-teal-4"],
+[class*="text-green-2"],[class*="text-green-3"],[class*="text-green-4"]{color:#047857!important}
+[class*="text-rose-2"],[class*="text-rose-3"],[class*="text-rose-4"],
+[class*="text-red-2"],[class*="text-red-3"],[class*="text-red-4"]{color:#be123c!important}
+[class*="text-amber-2"],[class*="text-amber-3"],[class*="text-amber-4"],
+[class*="text-yellow-2"],[class*="text-yellow-3"],[class*="text-yellow-4"],
+[class*="text-gold"]{color:#92400e!important}
+[class*="text-sky-2"],[class*="text-sky-3"],[class*="text-sky-4"],
+[class*="text-blue-2"],[class*="text-blue-3"],[class*="text-blue-4"],
+[class*="text-cyan-2"],[class*="text-cyan-3"],[class*="text-cyan-4"]{color:#0369a1!important}
+h1,h2,h3,h4,label,p,span,div,td,th,li{border-color:#e5e7eb}
+[class*="border-borderline"],[class*="border-slate-"],[class*="border-zinc-"],
+[class*="border-gray-"],[class*="border-neutral-"]{border-color:#d1d5db!important}
+/* 按鈕：預設淺底深字 */
+button{background-color:#f3f4f6;color:#111827}
+button:hover{color:#111827}
+/* 彩色主按鈕保留白字 */
+button[class*="bg-purple-5"],button[class*="bg-purple-6"],button[class*="bg-purple-7"],
+button[class*="bg-violet-5"],button[class*="bg-violet-6"],button[class*="bg-violet-7"],
+button[class*="bg-emerald-5"],button[class*="bg-emerald-6"],
+button[class*="bg-rose-5"],button[class*="bg-rose-6"],
+button[class*="bg-red-5"],button[class*="bg-red-6"],
+button[class*="bg-blue-5"],button[class*="bg-blue-6"],
+button[class*="bg-indigo-5"],button[class*="bg-indigo-6"],
+button[class*="bg-teal-5"],button[class*="bg-teal-6"],
+button[class*="bg-green-5"],button[class*="bg-green-6"],
+button[class*="bg-amber-5"],button[class*="bg-amber-6"]{color:#fff!important}
+/* 半透明彩色底（/10 /15 /25）→ 深字 */
+button[class*="/1"],button[class*="/2"]{color:#111827!important}
+/* 輸入框 */
+input,select,textarea,.v-input,[class*="v-input"]{
+  background:#fff!important;color:#111827!important;border-color:#d1d5db!important}
+input::placeholder,textarea::placeholder{color:#6b7280!important}
+label{color:#1f2937!important}
+/* 登入閘門淺底 */
+#authGate{background:#f6f6f4!important;color:#111827!important}
+/* ===== 保留區：首頁黑頂 ===== */
+#shopTop{background:#000!important;color:#fff!important}
+#shopTop div,#shopTop span,#shopTop b,#shopTop small{color:inherit}
+#shopTop .text-white,#shopTop [class*="text-slate-"]{color:#fff!important}
+#shopTop button{background:#222!important;color:#fff!important}
+#shopTop input{background:#fff!important;color:#111!important}
+#shopChartTitle{color:#aaa!important}
+#shopAxis span{color:#888!important}
+.shopMetric small{color:#aaa!important}
+.shopMetric b{color:#fff!important}
+/* ===== 保留區：底部導航 ===== */
+#bottomNav{background:#fff!important}
+#bottomNav button{background:transparent!important;color:#333!important}
+#bottomNav button.on{background:#eee!important}
+/* ===== 保留區：☰ 黑選單 ===== */
+#shopMenu{background:#000!important;color:#fff!important}
+#shopMenu div{color:#fff}
+#shopMenu button{background:transparent!important;color:#fff!important}
+#shopMenu button:hover{background:#222!important;color:#fff!important}
+</style></head>
 <body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-200">
   <!-- 登入閘門：未登入唔顯示任何業務數據 -->
   <div id="authGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#09090f] p-4">
@@ -387,7 +466,7 @@ header,nav{display:none!important}
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.5.7</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.5.8</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -429,7 +508,7 @@ header,nav{display:none!important}
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
 <div id="shopTop">
- <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777</b><span style="color:#888;font-size:11px">v4.5.7</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777</b><span style="color:#888;font-size:11px">v4.5.8</span></div>
  <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
  <div id="searchResults" style="font-size:13px"></div>
  <div class="shopMetrics" id="shopMetrics"></div>
@@ -4410,7 +4489,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.5.7_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.5.8_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
