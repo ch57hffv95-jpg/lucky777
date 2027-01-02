@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.6.7 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.6.8 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -175,7 +175,7 @@ header,nav{display:none!important}
 .poolProg i{display:block;height:100%;background:#2ea6ff}
 </style>
 <style>.panel{background:#fff!important;color:#111!important}.panel .bg-slate-900,.panel [class*="bg-slate-8"],.panel [class*="bg-slate-9"]{background:#f3f4f6!important;color:#111!important}.panel [class*="text-slate-"]{color:#555!important}.panel .text-white{color:#111!important}</style><style>[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}[class*="text-emerald-3"],[class*="text-teal-3"]{color:#059669!important}button{color:#111}.bg-purple-600,.bg-violet-600{color:#fff!important}</style><style id="contrastFix458">
-/* v4.6.7 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
+/* v4.6.8 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
 body{background:#f6f6f4!important;color:#111827!important}
 main,section,.panel,form{background-color:transparent;color:#111827}
 .panel{background:#fff!important;color:#111827!important;border-color:#e5e7eb!important}
@@ -466,7 +466,7 @@ label{color:#1f2937!important}
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.6.7</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.6.8</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -508,7 +508,7 @@ label{color:#1f2937!important}
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
 <div id="shopTop">
- <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.6.7</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.6.8</span></div>
  <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
  <div id="searchResults" style="font-size:13px"></div>
  <div class="shopMetrics" id="shopMetrics"></div>
@@ -1026,7 +1026,7 @@ label{color:#1f2937!important}
         <div id="cpGradeChips" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <div id="cpVisualGrid" class="mt-3 grid max-h-72 grid-cols-2 gap-2.5 overflow-y-auto rounded-xl border border-borderline bg-obsidian p-2.5 sm:grid-cols-3 lg:grid-cols-4"></div>
+      <div id="cpVisualGrid" class="mt-3 grid max-h-[520px] grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-borderline bg-obsidian p-2 sm:grid-cols-4 lg:grid-cols-6"></div>
 
       <div class="mt-3.5 rounded-xl border border-emerald-500/30 bg-cardbg p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-2.5">
@@ -3234,7 +3234,7 @@ if (totalCost > 0) {
         else badge = `<span class="rounded-md border border-gold-500/40 bg-gold-500/15 px-2 py-0.5 text-[10px] font-extrabold text-gold-400">📦 POOL 客領取 (${escHtml(c.takenPoolLabel || 'POOL')})</span>`;
 
         const thumb = c.image
-          ? `<img src="${imgSrc(c.image)}" onclick="openLightbox('${imgSrc(c.image)}', '${escHtml(c.number).replace(/'/g, "\\'")}', '${escHtml(c.grade)}')" class="h-20 w-14 shrink-0 cursor-zoom-in rounded-lg border border-borderline object-cover" />`
+          ? `<img src="${imgSrc(c.image)}" onclick="openLightbox('${imgSrc(c.image)}', '${escHtml(c.number).replace(/'/g, "\\'")}', '${escHtml(c.grade)}')" class="h-28 w-20 shrink-0 cursor-zoom-in rounded-lg border border-borderline object-cover" />`
           : `<div class="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg border border-dashed border-borderline bg-cardbg text-lg text-slate-600">🎴</div>`;
 
         return `
@@ -3418,15 +3418,13 @@ if (totalCost > 0) {
       gridEl.innerHTML = filtered.length ? filtered.map(c => {
         const isSel = createPoolSelected.has(c.id);
         return `
-          <button type="button" onclick="toggleCreatePoolCard('${c.id}')" class="relative flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${isSel ? 'border-emerald-400 bg-emerald-500/15 ring-1 ring-emerald-400/60' : 'border-borderline bg-cardbg hover:border-purple-500/60'}">
-            ${isSel ? `<span class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-[10px] font-black text-obsidian">✓</span>` : ''}
-            ${c.image ? `<img src="${imgSrc(c.image)}" alt="${escHtml(c.number)}" class="h-14 w-10 shrink-0 rounded-md border border-borderline object-cover" />` : `<div class="flex h-14 w-10 shrink-0 items-center justify-center rounded-md border border-dashed border-borderline bg-obsidian text-sm">🎴</div>`}
-            <div class="min-w-0 flex-1 pr-4">
-              <div class="truncate font-mono text-xs font-black text-white">${escHtml(c.number)}</div>
-              <span class="mt-0.5 inline-block rounded bg-obsidian px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-300">${escHtml(c.grade)}</span>
-              <div class="num mt-1 font-mono text-[10px] font-bold text-emerald-400">成 ${fmtHKD(c.cost)}</div>
-              <div class="num font-mono text-[10px] text-slate-400">市 ${fmtHKD(c.marketPrice)}</div>
-            </div>
+          <button type="button" onclick="toggleCreatePoolCard('${c.id}')" style="font-size:12px;line-height:1.35" class="relative flex flex-col overflow-hidden rounded-xl border p-1.5 text-left transition ${isSel ? 'border-emerald-400 bg-emerald-500/15 ring-2 ring-emerald-400' : 'border-borderline bg-cardbg'}">
+            ${isSel ? `<span class="absolute right-1 top-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-[10px] font-black text-white">✓</span>` : ''}
+            ${c.image ? `<img src="${imgSrc(c.image)}" alt="${escHtml(c.number)}" style="width:100%;aspect-ratio:3/4;object-fit:cover" class="rounded-lg" />` : `<div style="width:100%;aspect-ratio:3/4" class="flex items-center justify-center rounded-lg border border-dashed border-borderline text-2xl">🎴</div>`}
+            <div style="font-size:12px" class="mt-1 w-full truncate font-bold">${escHtml(c.notes||c.number)}</div>
+            <div style="font-size:10px" class="truncate opacity-70">${escHtml(c.number)} · ${escHtml(c.grade)}</div>
+            <div style="font-size:11px;white-space:nowrap" class="num font-bold text-emerald-600">成本 ${fmtHKD(c.cost)}</div>
+            <div style="font-size:11px;white-space:nowrap" class="num opacity-70">市價 ${fmtHKD(c.marketPrice)}</div>
           </button>
         `;
       }).join('') : `<div class="col-span-full py-8 text-center text-xs text-slate-500">找不到相符的「🟢 在庫中」卡牌。</div>`;
@@ -4489,7 +4487,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.6.7_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.6.8_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
