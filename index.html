@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.7.2 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.7.3 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -175,7 +175,7 @@ header,nav{display:none!important}
 .poolProg i{display:block;height:100%;background:#2ea6ff}
 </style>
 <style>.panel{background:#fff!important;color:#111!important}.panel .bg-slate-900,.panel [class*="bg-slate-8"],.panel [class*="bg-slate-9"]{background:#f3f4f6!important;color:#111!important}.panel [class*="text-slate-"]{color:#555!important}.panel .text-white{color:#111!important}</style><style>[class*="text-purple-2"],[class*="text-purple-3"],[class*="text-violet-2"],[class*="text-violet-3"]{color:#6d28d9!important}[class*="text-emerald-3"],[class*="text-teal-3"]{color:#059669!important}button{color:#111}.bg-purple-600,.bg-violet-600{color:#fff!important}</style><style id="contrastFix458">
-/* v4.7.2 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
+/* v4.7.3 全面對比度：除黑頂/底導航/黑選單外，全部淺底深字 */
 body{background:#f6f6f4!important;color:#111827!important}
 main,section,.panel,form{background-color:transparent;color:#111827}
 .panel{background:#fff!important;color:#111827!important;border-color:#e5e7eb!important}
@@ -466,7 +466,7 @@ label{color:#1f2937!important}
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.7.2</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.7.3</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -508,7 +508,7 @@ label{color:#1f2937!important}
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
 <div id="shopTop">
- <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.7.2</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777 <button onclick="loadStateAsync().then(()=>{renderAll();renderShopify()})" style="background:#222;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px">🔄 更新</button></b><span style="color:#888;font-size:11px">v4.7.3</span></div>
  <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
  <div id="searchResults" style="font-size:13px"></div>
  <div class="shopMetrics" id="shopMetrics"></div>
@@ -845,7 +845,18 @@ label{color:#1f2937!important}
       <div class="panel p-4 sm:p-5">
   <div class="flex flex-col justify-between gap-2.5 border-b border-borderline pb-3 lg:flex-row lg:items-center">
     <div>
-      <h2 class="text-sm font-extrabold text-white sm:text-base">卡牌資產庫清單</h2>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold text-white sm:text-base">卡牌資產庫清單</h2>
+        <div class="relative">
+          <button type="button" onclick="document.getElementById('invViewMenu').classList.toggle('hidden')" class="rounded-lg border border-borderline bg-obsidian px-3 py-1.5 text-xs font-bold text-slate-300">⊞ <span id="invViewLabel">列表</span> ▾</button>
+          <div id="invViewMenu" class="hidden absolute right-0 z-30 mt-1 w-32 overflow-hidden rounded-xl border border-borderline bg-obsidian shadow-xl">
+            <button type="button" data-invview="圖像" onclick="setInvView('圖像')" class="block w-full px-3 py-2 text-left text-xs font-bold text-slate-300 hover:bg-cardbg">圖像</button>
+            <button type="button" data-invview="列表" onclick="setInvView('列表')" class="block w-full px-3 py-2 text-left text-xs font-bold text-slate-300 hover:bg-cardbg">✓ 列表</button>
+            <button type="button" data-invview="直欄" onclick="setInvView('直欄')" class="block w-full px-3 py-2 text-left text-xs font-bold text-slate-300 hover:bg-cardbg">直欄</button>
+            <button type="button" data-invview="圖庫" onclick="setInvView('圖庫')" class="block w-full px-3 py-2 text-left text-xs font-bold text-slate-300 hover:bg-cardbg">圖庫</button>
+          </div>
+        </div>
+      </div>
       <div id="invFilterBar" class="mt-2 flex flex-wrap items-center gap-1.5"></div>
     </div>
     <div class="w-full lg:w-72">
@@ -1440,6 +1451,8 @@ label{color:#1f2937!important}
 
     let activeTab = 'pools'; // 預設開啟「🎰 福袋 POOL 管理」
     let invFilter = '在庫中';
+    let invView = '列表';
+    function setInvView(v){ invView=v; document.getElementById('invViewMenu')?.classList.add('hidden'); renderInventory(); }
     let tradeMode = 'sale';
 
     // 抽屜與開池表單開合狀態
@@ -3224,6 +3237,42 @@ if (totalCost > 0) {
         return;
       }
 
+      const vl=document.getElementById('invViewLabel'); if(vl) vl.textContent=invView;
+      document.querySelectorAll('[data-invview]').forEach(b=>{ b.textContent=(b.dataset.invview===invView?'✓ ':'')+b.dataset.invview; });
+      if (invView !== '列表') {
+        box.className = invView==='圖像' ? 'mt-3.5 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6'
+          : invView==='圖庫' ? 'mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4'
+          : 'mt-3.5 space-y-1';
+        box.innerHTML = filtered.map(c => {
+          const pnl = Number(c.marketPrice||0)-Number(c.cost||0);
+          const name = escHtml(c.notes || c.number);
+          if (invView==='直欄') {
+            return `<div class="flex items-center gap-2.5 rounded-lg border border-borderline bg-obsidian px-2.5 py-1.5">
+              ${c.image?`<img src="${imgSrc(c.image)}" class="h-10 w-8 shrink-0 rounded object-cover" />`:`<div class="flex h-10 w-8 shrink-0 items-center justify-center rounded bg-cardbg text-sm">🎴</div>`}
+              <div class="min-w-0 flex-1"><div class="truncate text-xs font-bold text-white">${name}</div>
+              <div class="font-mono text-[10px] text-slate-500">${escHtml(c.number)} · ${escHtml(c.grade)}${c.investor?' · 🤝':''}</div></div>
+              <div class="text-right font-mono"><div class="text-[11px] font-black text-emerald-400">${fmtHKD(c.cost)}</div>
+              <div class="text-[10px] font-bold ${pnl>=0?'text-emerald-400':'text-rose-400'}">${fmtSignedHKD(pnl)}</div></div>
+              <button type="button" onclick="openHistoryModal('${c.id}')" class="rounded-lg border border-borderline bg-cardbg px-2 py-1 text-[11px] font-bold text-slate-300">📜</button>
+            </div>`;
+          }
+          return `<div class="overflow-hidden rounded-xl border border-borderline bg-obsidian">
+            ${c.image?`<img src="${imgSrc(c.image)}" onclick="openLightbox('${imgSrc(c.image)}','${escHtml(c.number).replace(/'/g,"\\'")}','${escHtml(c.grade)}')" class="aspect-[3/4] w-full cursor-zoom-in object-cover" />`:`<div class="flex aspect-[3/4] w-full items-center justify-center bg-cardbg text-3xl">🎴</div>`}
+            <div class="p-2">
+              <div class="truncate text-xs font-bold text-white">${name}${c.investor?' 🤝':''}</div>
+              <div class="font-mono text-[10px] text-slate-500">${escHtml(c.number)} · ${escHtml(c.grade)}</div>
+              <div class="mt-0.5 font-mono text-[11px] font-black text-emerald-400">成本 ${fmtHKD(c.cost)}</div>
+              <div class="font-mono text-[10px]"><span class="text-purple-300">市 ${fmtHKD(c.marketPrice)}</span> <span class="font-bold ${pnl>=0?'text-emerald-400':'text-rose-400'}">${fmtSignedHKD(pnl)}</span></div>
+              <div class="mt-1.5 flex gap-1">
+                ${c.status==='在庫中'?`<button type="button" onclick="openEditCardModal('${c.id}')" class="flex-1 rounded-md border border-borderline bg-cardbg px-1 py-1 text-[10px] font-bold text-slate-300">✏️ 編輯</button>`:''}
+                <button type="button" onclick="openHistoryModal('${c.id}')" class="flex-1 rounded-md border border-borderline bg-cardbg px-1 py-1 text-[10px] font-bold text-slate-300">📜 流向</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+        return;
+      }
+      box.className = 'mt-3.5 space-y-2.5';
       box.innerHTML = filtered.map(c => {
         const pnl = Number(c.marketPrice || 0) - Number(c.cost || 0);
         let badge = '';
@@ -4487,7 +4536,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.7.2_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.7.3_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
