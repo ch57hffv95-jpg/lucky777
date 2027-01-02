@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="LUCKY 777" />
 
-  <title>LUCKY 777 BIZ PRO — v4.5.4 雙業務管理系統</title>
+  <title>LUCKY 777 BIZ PRO — v4.5.5 雙業務管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -387,7 +387,7 @@ header,nav{display:none!important}
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="truncate text-sm font-black tracking-tight text-white sm:text-base">LUCKY 777 BIZ PRO</h1>
-            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.5.4</span>
+            <span class="shrink-0 rounded-md border border-purple-500/40 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-300">v4.5.5</span>
           </div>
           <p class="truncate text-[11px] text-slate-400">TCG 散卡 × 福袋 POOL</p>
         </div>
@@ -429,7 +429,7 @@ header,nav{display:none!important}
     <!-- =================================================================== -->
     <section id="view-dashboard" class="hidden space-y-6">
 <div id="shopTop">
- <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777</b><span style="color:#888;font-size:11px">v4.5.4</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">LUCKY 777</b><span style="color:#888;font-size:11px">v4.5.5</span></div>
  <input id="globalSearch" placeholder="🔍 搜尋 Pool / 卡名" oninput="shopSearch(this.value)" style="width:100%;margin-top:12px;border-radius:999px;padding:10px 14px;color:#111;border:0">
  <div id="searchResults" style="font-size:13px"></div>
  <div class="shopMetrics" id="shopMetrics"></div>
@@ -4410,7 +4410,7 @@ pool.settledStoreComm = Number(_settledM.storeCommCost || 0);
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `LUCKY777_v4.5.4_備份_${todayISO()}.json`;
+      a.href = url; a.download = `LUCKY777_v4.5.5_備份_${todayISO()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('💾 已匯出完整備份 JSON', 'success');
     }
@@ -4501,12 +4501,12 @@ function renderShopify(){
   myPools.forEach(p=>{const m=calcPoolMetrics(p);if(p.status==='completed'&&!p.cashReleased){pending+=m.cashNetProfit;venuePending[p.location]=(venuePending[p.location]||0)+m.cashNetProfit}});
   const metrics=[['可用現金流',avail],['待收款',fmtHKD(pending)],['今日賣出',todayLed.reduce((a,l)=>a+parseDraws(l),0)+'口'],['投資者可用',fmtHKD(invAvail)],['投資者待收',fmtHKD(invPending)],['投資者今日賣出','0口']];
   document.getElementById('shopMetrics').innerHTML=metrics.map((m,i)=>`<div class="shopMetric ${i===shopSel?'sel':''}" onclick="shopSel=${i};renderShopify()"><small>${m[0]}</small><b>${m[1]}</b></div>`).join('');
-  document.getElementById('shopChartTitle').textContent='最近30日每日銷售收入（一支棒=一日，撳棒睇金額）';
-  const days=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}
+  document.getElementById('shopChartTitle').textContent='最近14日每日銷售收入（撳棒睇金額）';
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}
   const sums=days.map(d=>led.filter(l=>l.date===d&&l.flowType==='income'&&(l.source==='pool'||l.source==='trade')).reduce((a,l)=>a+Math.abs(l.amount||0),0));
   const mx=Math.max(...sums,1);
   document.getElementById('shopBars').innerHTML=sums.map((v,i)=>`<div onclick="document.getElementById('shopChartTitle').textContent='${days[i].slice(5)} 銷售 HK$${v.toLocaleString()}'" style="height:${Math.max(2,v/mx*100)}%;cursor:pointer"></div>`).join('');
-  const ax=document.getElementById('shopAxis');if(ax)ax.innerHTML=`<span>${days[0].slice(5)}</span><span>最高 HK$${mx.toLocaleString()}</span><span>今日</span>`;
+  const ax=document.getElementById('shopAxis');if(ax)ax.innerHTML=days.map(d=>`<span style="flex:1;text-align:center;font-size:9px">${+d.slice(8)}日</span>`).join('');
   const active=myPools.filter(p=>p.status!=='completed').length+invPools.filter(p=>p.status!=='completed').length;
   let unpaid=0;(state.pools||[]).forEach(p=>{if(p.staffCommEnabled&&!p.staffCommPaid)unpaid+=calcPoolMetrics(p).staffCommCost});
   const stock=(state.cards||[]).filter(c=>c.status==='在庫中'&&!c.investor).length;
